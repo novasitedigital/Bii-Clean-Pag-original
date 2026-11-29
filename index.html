@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bii Cleaning Co. · Higher Standards of Clean</title>
+<meta name="description" content="Bii Cleaning Co. — residential and commercial cleaning in Carmel, Zionsville, Westfield, Noblesville, Whitestown and North Indianapolis. Request your custom quote online.">
+<link rel="icon" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E1A3A;--navy-2:#16264F;--gold:#D8B987;--gold-d:#A8874F;--cream:#F4F0E9;--cream-2:#EBE5DA;
+  --ink:#16213A;--muted:#5F6678;--line:#E2DBCF;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;border-radius:999px;padding:.9rem 1.7rem;font-weight:500;font-size:.98rem;border:1.5px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.b-gold{background:var(--gold);color:var(--navy)}.b-gold:hover{background:#e4c897}
+.b-navy{background:var(--navy);color:#fff}.b-navy:hover{background:var(--navy-2)}
+.b-line{border-color:rgba(255,255,255,.5);color:#fff}.b-line:hover{background:rgba(255,255,255,.1)}
+.b-ghost{border-color:var(--line);background:#fff;color:var(--navy)}.b-ghost:hover{border-color:var(--navy)}
+.eyebrow{display:block;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--navy);font-weight:500}
+.eyebrow::after{content:"";display:block;width:56px;height:2px;background:var(--gold);margin-top:.9rem}
+.center .eyebrow::after{margin:.9rem auto 0}
+.h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4.2vw,3.3rem);line-height:1.08;color:var(--navy);margin:1rem 0 .8rem}
+.h2 em{font-style:italic}
+.sub{color:var(--muted);max-width:560px;font-size:1.05rem}
+.center{text-align:center}.center .sub{margin:0 auto}
+section{padding:96px 0}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid rgba(216,185,135,.18)}
+.nav{height:84px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav .logo img{height:50px;width:auto}
+.menu{display:flex;gap:2.2rem;list-style:none;font-size:.95rem}
+.menu a{color:rgba(255,255,255,.85);padding:.4rem 0;border-bottom:2px solid transparent;transition:.2s}
+.menu a:hover{color:#fff;border-color:var(--gold)}
+.nav-r{display:flex;align-items:center;gap:.8rem}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;place-items:center;cursor:pointer}
+.burger svg{width:20px;height:20px;stroke:#fff}
+.mnav{display:none;background:var(--navy);padding:4px 24px 22px;flex-direction:column}
+.mnav a{padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.1);color:#fff}
+.mnav .btn{margin-top:1rem;border-bottom:0}
+.mnav.open{display:flex}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;color:#fff;background:#2b3550 url('https://images.unsplash.com/photo-1616137356540-b13b2a04a507?auto=format&fit=crop&w=2000&q=70') center/cover;min-height:640px;display:flex;align-items:stretch}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,26,58,.86) 0%,rgba(14,26,58,.68) 42%,rgba(14,26,58,.25) 70%,rgba(14,26,58,.1) 100%)}
+.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px}
+.hero-txt{padding:90px 0}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(3rem,6.2vw,5.4rem);line-height:1;margin:1.4rem 0 1.4rem;letter-spacing:-.01em}
+.hero h1 em{font-style:italic}
+.hero .eyebrow{color:rgba(255,255,255,.88)}
+.hero p{font-size:1.18rem;font-weight:300;color:rgba(255,255,255,.9);max-width:440px}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2.2rem}
+.hero-img{align-self:end;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.hm{display:block;line-height:0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%)}
+.hero-img img{max-height:600px;width:auto;object-fit:contain;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%);mask-image:linear-gradient(180deg,transparent 0%,#000 14%)}
+
+/* STRIP */
+.strip{background:var(--cream);padding:34px 0}
+.sgrid{display:grid;grid-template-columns:repeat(5,1fr)}
+.si{text-align:center;padding:.6rem 1rem;border-right:1px solid var(--line);color:var(--navy);transition:.2s}
+.si:last-child{border-right:0}
+.si:hover{transform:translateY(-3px)}
+.si svg{width:46px;height:46px;stroke:var(--gold-d);fill:none;stroke-width:1.2;margin:0 auto .7rem}
+.si span{font-size:.98rem;line-height:1.35;display:block}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:3rem}
+.col{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.col-h{position:relative;height:200px;background:#c9c3b8 center/cover}
+.col-h::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,58,.05),rgba(14,26,58,.75))}
+.col-h div{position:absolute;left:26px;bottom:20px;z-index:1;color:#fff}
+.col-h small{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.col-h h3{font-family:var(--serif);font-weight:500;font-size:2rem;line-height:1.1}
+.col ul{list-style:none;padding:10px 26px 20px;flex:1}
+.col li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.col li:last-child{border-bottom:0}
+.col li b{display:block;font-weight:500;color:var(--navy)}
+.col li span{font-size:.9rem;color:var(--muted)}
+.col li button{flex-shrink:0;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.col li button:hover{background:var(--navy);border-color:var(--navy)}
+.col li button:hover svg{stroke:#fff}
+.col li button svg{width:16px;height:16px;stroke:var(--navy);fill:none;stroke-width:2}
+
+/* WHY */
+.why{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);padding:0}
+.why-img{min-height:520px;background:#c9c3b8 url('https://images.unsplash.com/photo-1616593871468-2a9452218369?auto=format&fit=crop&w=1200&q=70') center/cover}
+.why-txt{padding:80px 64px;max-width:640px}
+.why-txt p{color:var(--ink);margin-top:.4rem}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:2.2rem}
+.bd{display:flex;flex-direction:column;gap:.6rem;font-size:.86rem;line-height:1.35;color:var(--navy)}
+.bd svg{width:34px;height:34px;stroke:var(--gold-d);fill:none;stroke-width:1.3}
+
+/* HOW (in booking intro) */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:2.6rem 0 0}
+.st{border-top:1px solid rgba(216,185,135,.35);padding-top:1rem}
+.st i{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--gold)}
+.st b{display:block;font-weight:500;margin:.2rem 0 .2rem;color:#fff}
+.st span{font-size:.9rem;color:rgba(255,255,255,.7)}
+
+/* BOOKING */
+.book{background:var(--navy);color:#fff}
+.book .h2{color:#fff}.book .eyebrow{color:#fff}.book .sub{color:rgba(255,255,255,.75)}
+.wiz{margin-top:3rem;background:#fff;color:var(--ink);border-radius:26px;display:grid;grid-template-columns:1fr 320px;overflow:hidden}
+.wz-main{padding:2.1rem 2.3rem 1.6rem}
+.prog{display:flex;gap:6px;margin-bottom:1.6rem}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:.3s}
+.prog i.on{background:var(--gold-d)}
+.wz-step{display:none}.wz-step.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wz-step h3{font-family:var(--serif);font-weight:600;font-size:1.9rem;color:var(--navy);line-height:1.1}
+.wz-step .hint{color:var(--muted);font-size:.92rem;margin:.3rem 0 1.3rem}
+.grp{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);margin:.4rem 0 .6rem;font-weight:500}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:.6rem}
+.opt{border:1.5px solid var(--line);border-radius:14px;padding:.85rem 1rem;cursor:pointer;background:#fff;text-align:left;transition:.15s}
+.opt:hover{border-color:#cdbf9f}
+.opt.sel{border-color:var(--navy);background:var(--cream);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt b{display:block;font-weight:500;color:var(--navy);font-size:.95rem}
+.opt small{color:var(--muted);font-size:.8rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{margin-bottom:1rem}
+.fld label{display:block;font-size:.84rem;font-weight:500;color:var(--navy);margin-bottom:.4rem}
+.fld input,.fld select,.fld textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.75rem .9rem;outline:none;background:#fff;transition:.15s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--navy)}
+.counter{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.counter button{width:46px;height:46px;border:0;background:var(--cream);font-size:1.2rem;cursor:pointer;color:var(--navy)}
+.counter span{flex:1;text-align:center;font-weight:500}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chk{display:flex;align-items:center;gap:.55rem;border:1.5px solid var(--line);border-radius:12px;padding:.65rem .8rem;cursor:pointer;font-size:.9rem;user-select:none}
+.chk input{accent-color:var(--navy);width:16px;height:16px}
+.chk:has(input:checked){border-color:var(--navy);background:var(--cream)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem;max-width:460px}
+.cal-h b{font-family:var(--serif);font-size:1.3rem;color:var(--navy)}
+.cal-h button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:460px}
+.dw{text-align:center;font-size:.72rem;color:var(--muted);font-weight:500;padding-bottom:4px}
+.day{height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:500;color:var(--navy);display:grid;place-items:center;font-size:.95rem;transition:.15s}
+.day:disabled{background:var(--cream);color:#b9b1a3;border-color:transparent;cursor:not-allowed;text-decoration:line-through}
+.day.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.1rem}
+.slot{border:1.5px solid var(--line);border-radius:999px;padding:.55rem 1.1rem;background:#fff;cursor:pointer;font-weight:500;font-size:.92rem;color:var(--navy)}
+.slot.sel{background:var(--gold);border-color:var(--gold)}
+.slot:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.wz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.err{color:#b4431b;font-size:.88rem;margin-top:.6rem;min-height:1.2em}
+.wz-side{background:var(--cream);padding:2.1rem 1.7rem;display:flex;flex-direction:column}
+.wz-side h4{font-family:var(--serif);font-weight:600;color:var(--navy);font-size:1.5rem;margin-bottom:1rem}
+.sum{list-style:none;display:flex;flex-direction:column;gap:.7rem;font-size:.92rem;flex:1}
+.sum li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed rgba(14,26,58,.15);padding-bottom:.6rem}
+.sum li span{color:var(--muted)}
+.sum li b{color:var(--navy);text-align:right;font-weight:500}
+.side-note{margin-top:1.2rem;font-size:.84rem;color:var(--muted);display:flex;gap:.5rem}
+.side-note svg{width:18px;height:18px;flex-shrink:0;stroke:var(--gold-d);fill:none;stroke-width:2}
+.done{text-align:center;padding:1rem 0}
+.done .ok{width:72px;height:72px;border-radius:50%;background:var(--cream);display:grid;place-items:center;margin:0 auto 1rem}
+.done .ok svg{width:34px;height:34px;stroke:var(--gold-d);fill:none;stroke-width:2.2}
+.done p{color:var(--muted);max-width:440px;margin:.5rem auto 1.4rem}
+.done .acts{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+
+/* CHECK BOOKING */
+.chkbox{max-width:620px;margin:2rem auto 0;background:var(--cream);border-radius:22px;padding:1.6rem}
+.chkrow{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
+.chkrow input{border:1.5px solid var(--line);border-radius:12px;padding:.8rem 1rem;outline:none;background:#fff;width:100%}
+.chkrow input:focus{border-color:var(--navy)}
+.chkres{margin-top:1rem;font-size:.95rem;text-align:left}
+.pill{display:inline-block;border-radius:999px;padding:.2rem .7rem;font-size:.78rem;font-weight:500}
+.p-pending{background:#FFF1D6;color:#8A5A00}.p-confirmed{background:#E3F3E8;color:#1F6B3A}.p-completed{background:#E6ECF7;color:#25406E}.p-cancelled{background:#F7E4E1;color:#8A2D1F}
+.folio{display:inline-block;margin:.2rem 0 1rem;font-family:var(--serif);font-size:1.6rem;letter-spacing:.06em;color:var(--navy);background:var(--cream);border-radius:12px;padding:.3rem 1rem}
+.loading{color:var(--muted);font-size:.92rem;padding:1rem 0}
+@media(max-width:640px){.chkrow{grid-template-columns:1fr}}
+
+/* REVIEWS */
+.rev{position:relative;background:var(--navy);color:#fff;padding:0;overflow:hidden}
+.rev-in{display:grid;grid-template-columns:1.1fr .9fr;min-height:380px}
+.rev-txt{padding:70px 24px 60px max(24px,calc((100vw - 1200px)/2 + 24px));display:flex;flex-direction:column;justify-content:center}
+.rev .eyebrow{color:#fff}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,2.4vw,1.95rem);line-height:1.35;margin:1.6rem 0 1.2rem;max-width:560px;min-height:3em;transition:opacity .3s}
+.who b{display:block;font-weight:400}
+.who small{color:rgba(255,255,255,.65)}
+.dots{display:flex;gap:8px;margin-top:1.6rem;align-items:center}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.3);cursor:pointer;padding:0}
+.dots button.on{background:var(--gold)}
+.rev-img{background:#3a4560 url('https://images.unsplash.com/photo-1746517757473-7c88850e539b?auto=format&fit=crop&w=1200&q=70') center/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+
+/* AREAS + FAQ */
+.areas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:2rem}
+.area{display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:999px;padding:.7rem 1.3rem;color:var(--navy);background:#fff}
+.area svg{width:16px;height:16px;stroke:var(--gold-d);fill:none;stroke-width:2}
+.faq{max-width:780px;margin:2.6rem auto 0}
+details{border-bottom:1px solid var(--line);padding:1.2rem 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;font-family:var(--serif);font-weight:600;font-size:1.35rem;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-size:1.4rem;line-height:1;color:var(--gold-d);transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:.6rem}
+
+/* CTA */
+.cta{background:var(--cream);text-align:center;padding:80px 0}
+.cta .eyebrow{font-size:.74rem}.cta .eyebrow::after{margin:.9rem auto 0}
+.cta h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4vw,3rem);color:var(--navy);margin:1rem 0 .5rem}
+.cta p{color:var(--ink);margin-bottom:1.8rem}
+.cta .acts{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;font-size:.93rem}
+.ft{display:grid;grid-template-columns:auto 1fr auto;gap:2.5rem;align-items:center;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ft .logo img{height:58px;width:auto}
+.fnav{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;padding-left:2.5rem;border-left:1px solid rgba(216,185,135,.35)}
+.fnav a:hover{color:var(--gold)}
+.soc{display:flex;gap:.7rem}
+.soc a{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:.2s}
+.soc a:hover{background:var(--gold)}
+.soc svg{width:18px;height:18px;fill:var(--navy)}
+.fc{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;padding:22px 0 6px}
+.fc a:hover{color:var(--gold)}
+.tagline{text-align:center;letter-spacing:.26em;text-transform:uppercase;font-size:.8rem;color:#fff;padding:14px 0 18px}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem;color:rgba(255,255,255,.5)}
+.fb a{color:var(--gold)}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:10px}
+.fab a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.22);transition:.2s}
+.fab a:hover{transform:scale(1.07)}
+.fab .sms{background:var(--gold)}.fab .sms svg{stroke:var(--navy)}
+.fab .wa{background:#25D366}
+.fab svg{width:24px;height:24px}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1020px){
+  .menu{display:none}.nav-r .btn{display:none}.burger{display:grid}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-txt{padding:70px 0 10px}
+  .hero-img img{max-height:440px}
+  .hm{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%)}
+  .sgrid{grid-template-columns:repeat(3,1fr);row-gap:18px}
+  .si:nth-child(3){border-right:0}
+  .svc-grid{grid-template-columns:1fr}
+  .why{grid-template-columns:1fr}.why-img{min-height:320px}
+  .why-txt{padding:60px 24px;max-width:none}
+  .badges{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .wiz{grid-template-columns:1fr}
+  .rev-in{grid-template-columns:1fr}.rev-img{display:none}
+  .rev-txt{padding:70px 24px}
+  .ft{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .fnav{border-left:0;padding-left:0}
+}
+@media(max-width:640px){
+  section{padding:72px 0}
+  .nav{height:72px}.nav .logo img{height:42px}
+  .hero{background-position:30% center}
+  .hero::before{background:linear-gradient(180deg,rgba(14,26,58,.85),rgba(14,26,58,.6) 60%,rgba(14,26,58,.4))}
+  .hero-txt{padding:56px 0 0}
+  .hero-img img{max-height:380px}
+  .sgrid{grid-template-columns:1fr 1fr}
+  .si{border-right:0}
+  .si:last-child{grid-column:1/-1}
+  .col-h{height:160px}.col ul{padding:6px 18px 14px}
+  .badges{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .wz-main{padding:1.5rem 1.2rem}
+  .opts{grid-template-columns:1fr 1fr}
+  .extras{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr;gap:0}
+  .wz-side{padding:1.5rem 1.2rem}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Bii Cleaning Co."><img src="assets/logo-h.png" alt="Bii Cleaning Co."></a>
+    <ul class="menu">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="btn b-gold" href="#book">Get a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav">
+    <a href="#top">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#status">My booking</a><a href="#contact">Contact</a>
+    <a class="btn b-gold" href="#book">Get a Quote</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="eyebrow">Residential &amp; Commercial Cleaning</span>
+      <h1>Higher Standards<br>of <em>Clean.</em></h1>
+      <p>Immaculate spaces. Peace of mind.<br>That's the Bii difference.</p>
+      <div class="hero-btns">
+        <a href="#book" class="btn b-gold">Get a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="tel:+13179700156" class="btn b-line">Call (317) 970-0156</a>
+      </div>
+    </div>
+    <div class="hero-img"><span class="hm"><img src="assets/hero.jpg" alt="Bii Cleaning Co. team member in uniform"></span></div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="wrap sgrid">
+    <a class="si" href="#services"><svg viewBox="0 0 48 48"><path d="M8 22L24 9l16 13M12 19v20h24V19M20 39V28h8v11"/></svg><span>Residential<br>Cleaning</span></a>
+    <a class="si" href="#services"><svg viewBox="0 0 48 48"><path d="M10 40h28M14 40V10h14v30M28 18h8v22M18 15h2M22 15h2M18 20h2M22 20h2M18 25h2M22 25h2M18 30h2M22 30h2M31 24h2M31 29h2M31 34h2"/></svg><span>Commercial<br>Cleaning</span></a>
+    <a class="si" href="#services"><svg viewBox="0 0 48 48"><path d="M22 8l3.5 9.5L35 21l-9.5 3.5L22 34l-3.5-9.5L9 21l9.5-3.5z"/><path d="M36 30l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></svg><span>Deep<br>Cleaning</span></a>
+    <a class="si" href="#services"><svg viewBox="0 0 48 48"><path d="M24 7l15 8v18l-15 8-15-8V15z"/><path d="M9 15l15 8 15-8M24 23v18M16.5 11l15 8"/></svg><span>Move In / Move Out<br>Cleaning</span></a>
+    <a class="si" href="#services"><svg viewBox="0 0 48 48"><path d="M27 13l8-5 5 5-5 8z"/><path d="M30 17L10 37a2.8 2.8 0 0 0 4 4l20-20"/></svg><span>Post-Construction<br>Cleaning</span></a>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">Our Services</span>
+      <h2 class="h2">Every space, <em>one standard.</em></h2>
+      <p class="sub">Whether it's your home or your business, every Bii clean is held to the same high standard.</p>
+    </div>
+    <div class="svc-grid rv">
+      <div class="col">
+        <div class="col-h" style="background-image:url('https://images.unsplash.com/photo-1616593871468-2a9452218369?auto=format&fit=crop&w=1000&q=70')"><div><small>For homes</small><h3>Residential</h3></div></div>
+        <ul id="list-home"></ul>
+      </div>
+      <div class="col">
+        <div class="col-h" style="background-image:url('https://images.unsplash.com/photo-1715593949345-50d3304cff4b?auto=format&fit=crop&w=1000&q=70')"><div><small>For businesses</small><h3>Commercial</h3></div></div>
+        <ul id="list-biz"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="about">
+  <div class="why-img rv" role="img" aria-label="Clean, elegant living room"></div>
+  <div class="why-txt rv">
+    <span class="eyebrow">Why Choose Bii Cleaning Co.</span>
+    <h2 class="h2">More Than Cleaning.<br>It's a <em>Feeling.</em></h2>
+    <p>We bring more than just a clean space — we bring peace of mind. Our professional, reliable and detail-oriented team is committed to delivering exceptional results, with attention to detail in every corner.</p>
+    <div class="badges">
+      <div class="bd"><svg viewBox="0 0 40 40"><path d="M20 4l13 5v10c0 8-6 14-13 17C13 33 7 27 7 19V9z"/></svg>Insured &amp; Background Checked</div>
+      <div class="bd"><svg viewBox="0 0 40 40"><path d="M8 32C8 18 18 8 33 7c0 15-10 25-24 25z"/><path d="M8 32l14-14"/></svg>Safe, Effective Products</div>
+      <div class="bd"><svg viewBox="0 0 40 40"><path d="M20 33S6 25 6 15a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 10-14 18-14 18z"/></svg>Reliable &amp; Detail-Oriented</div>
+      <div class="bd"><svg viewBox="0 0 40 40"><path d="M20 5l3.8 11.2L35 20l-11.2 3.8L20 35l-3.8-11.2L5 20l11.2-3.8z"/></svg>Your Satisfaction Matters</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">Get a Quote</span>
+      <h2 class="h2">Book in <em>minutes.</em></h2>
+      <p class="sub">Tell us about your space and pick an open time. We'll send you a custom quote before anything is confirmed.</p>
+    </div>
+    <div class="steps rv">
+      <div class="st"><i>01</i><b>Tell us about your space</b><span>Home or business, size and extras.</span></div>
+      <div class="st"><i>02</i><b>Pick a day and time</b><span>Only open times are shown.</span></div>
+      <div class="st"><i>03</i><b>Receive your quote</b><span>Confirmed once you agree to the price.</span></div>
+      <div class="st"><i>04</i><b>Relax</b><span>Reminder the day before your clean.</span></div>
+    </div>
+
+    <div class="wiz rv" id="wiz">
+      <div class="wz-main">
+        <div class="prog" id="prog"><i></i><i></i><i></i><i></i><i></i></div>
+
+        <div class="wz-step on" data-s="1">
+          <h3>What do you need?</h3>
+          <p class="hint">Choose the type of cleaning.</p>
+          <div class="grp">For homes</div><div class="opts" id="o-home"></div>
+          <div class="grp">For businesses</div><div class="opts" id="o-biz"></div>
+        </div>
+
+        <div class="wz-step" data-s="2">
+          <h3>Tell us about the space</h3>
+          <p class="hint">This helps us prepare an accurate quote.</p>
+          <div id="home-fields" class="row">
+            <div class="fld"><label>Bedrooms</label><div class="counter" data-k="bed"><button type="button" data-d="-1">−</button><span>2</span><button type="button" data-d="1">+</button></div></div>
+            <div class="fld"><label>Bathrooms</label><div class="counter" data-k="bath"><button type="button" data-d="-1">−</button><span>2</span><button type="button" data-d="1">+</button></div></div>
+          </div>
+          <div id="biz-fields" class="fld"><label for="f-biz">Type of space</label>
+            <select id="f-biz"><option>Office</option><option>Retail store</option><option>Medical / dental office</option><option>Restaurant</option><option>Gym / studio</option><option>Other</option></select></div>
+          <div class="fld"><label for="f-sqft">Approx. square feet <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+            <select id="f-sqft"><option value="">Not sure</option><option>Under 1,000</option><option>1,000 – 2,000</option><option>2,000 – 3,000</option><option>3,000 – 5,000</option><option>5,000+</option></select></div>
+          <div class="fld"><label>Extras</label><div class="extras" id="extras"></div></div>
+        </div>
+
+        <div class="wz-step" data-s="3">
+          <h3>How often?</h3>
+          <p class="hint">Recurring cleanings keep the same day and time.</p>
+          <div class="opts" id="o-freq"></div>
+        </div>
+
+        <div class="wz-step" data-s="4">
+          <h3>Pick a day and time</h3>
+          <p class="hint">Only open times are shown.</p>
+          <div class="cal-h"><button type="button" id="prevM" aria-label="Previous month">‹</button><b id="mLabel"></b><button type="button" id="nextM" aria-label="Next month">›</button></div>
+          <div class="days" id="days"></div>
+          <div class="slots" id="slots"></div>
+        </div>
+
+        <div class="wz-step" data-s="5">
+          <h3>Your details</h3>
+          <p class="hint">We'll send your quote here.</p>
+          <div class="row">
+            <div class="fld"><label for="c-name">Full name</label><input id="c-name" autocomplete="name" placeholder="Jane Smith"></div>
+            <div class="fld"><label for="c-phone">Mobile phone</label><input id="c-phone" type="tel" autocomplete="tel" placeholder="(317) 555-0123"></div>
+          </div>
+          <div class="row">
+            <div class="fld"><label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" placeholder="jane@email.com"></div>
+            <div class="fld"><label for="c-zip">ZIP code</label><input id="c-zip" inputmode="numeric" autocomplete="postal-code" placeholder="46032"></div>
+          </div>
+          <div class="fld" id="company-fld" style="display:none"><label for="c-company">Company name</label><input id="c-company" autocomplete="organization" placeholder="Company LLC"></div>
+          <div class="fld"><label for="c-addr">Address</label><input id="c-addr" autocomplete="street-address" placeholder="123 Main St"></div>
+          <div class="fld"><label for="c-notes">Anything we should know? <span style="color:var(--muted);font-weight:400">(optional)</span></label><textarea id="c-notes" rows="2" placeholder="Pets, gate code, access hours…"></textarea></div>
+          <div class="fld"><label>Send my quote by</label><div class="opts" id="o-via" style="grid-template-columns:1fr 1fr"></div></div>
+        </div>
+
+        <div class="wz-step" data-s="6">
+          <div class="done">
+            <div class="ok"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h3>Request received</h3>
+            <p style="margin-bottom:.6rem">Your booking number is</p>
+            <div class="folio" id="folio">—</div>
+            <p>Your time is held while we prepare your custom quote. You'll receive it by text shortly, and your cleaning is confirmed once you agree to the price. Save your booking number to check your status anytime.</p>
+            <div class="acts">
+              <button class="btn b-navy" type="button" id="ics">Add to my calendar</button>
+              <a class="btn b-ghost" id="textus" href="sms:+13179700156">Text us</a>
+              <button class="btn b-ghost" type="button" id="again">Book another</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="err" id="err"></div>
+        <div class="wz-nav" id="wznav">
+          <button class="btn b-ghost" type="button" id="back">Back</button>
+          <button class="btn b-navy" type="button" id="next">Continue</button>
+        </div>
+      </div>
+      <aside class="wz-side">
+        <h4>Your request</h4>
+        <ul class="sum" id="sum"></ul>
+        <div class="side-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Nothing is charged now. You'll receive a custom quote before your cleaning is confirmed.</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="rev" id="reviews">
+  <div class="rev-in">
+    <div class="rev-txt">
+      <span class="eyebrow">What Our Clients Say</span>
+      <p class="quote" id="quote"></p>
+      <div class="who"><b id="qwho"></b><small id="qtype"></small></div>
+      <div class="dots" id="qdots"></div>
+    </div>
+    <div class="rev-img" role="img" aria-label="Clean, bright interior"></div>
+  </div>
+</section>
+
+<!-- AREAS + FAQ -->
+<section id="contact">
+  <div class="wrap center rv">
+    <span class="eyebrow">Service Areas</span>
+    <h2 class="h2">Serving the <em>Indianapolis</em> area</h2>
+    <p class="sub">Homes and businesses in these communities. Not sure if we cover yours? Send us a text.</p>
+    <div class="areas" id="areasList"></div>
+  </div>
+  <div class="wrap center rv" id="status" style="margin-top:90px">
+    <span class="eyebrow">My Booking</span>
+    <h2 class="h2">Check your <em>booking status</em></h2>
+    <p class="sub">Enter your booking number and the last 4 digits of your phone.</p>
+    <form class="chkbox" id="chkform">
+      <div class="chkrow">
+        <input id="k-folio" placeholder="BII-XXXXX" autocomplete="off" aria-label="Booking number">
+        <input id="k-last4" placeholder="Last 4 of phone" inputmode="numeric" maxlength="4" aria-label="Last 4 digits of phone">
+        <button class="btn b-navy" type="submit">Check</button>
+      </div>
+      <div class="chkres" id="k-res"></div>
+    </form>
+  </div>
+  <div class="wrap" style="margin-top:90px">
+    <div class="center rv"><span class="eyebrow">FAQ</span><h2 class="h2">Questions, <em>answered.</em></h2></div>
+    <div class="faq rv">
+      <details><summary>How much does a cleaning cost?</summary><p>Every space is different, so we prepare a custom quote based on its size, the type of cleaning and any extras. You'll see the price before your cleaning is confirmed.</p></details>
+      <details><summary>Do you clean offices and commercial spaces?</summary><p>Yes. We clean offices, retail spaces and other commercial properties, including after-hours and recurring service. Choose "For businesses" when you request your quote.</p></details>
+      <details><summary>When is my appointment confirmed?</summary><p>When you book, your time is held for you. We send your quote, and once you agree to the price your cleaning is confirmed. You can check your status anytime in <a href="#status" style="text-decoration:underline">My booking</a>.</p></details>
+      <details><summary>Can I set up recurring cleanings?</summary><p>Yes. Choose weekly, every 2 weeks or monthly and we'll keep the same day and time for you.</p></details>
+      <details><summary>Can I change or cancel an appointment?</summary><p>Yes. Text or call us and we'll move or cancel it. Changing one visit doesn't affect the rest of your recurring plan.</p></details>
+      <details><summary>Will I get a reminder?</summary><p>Yes. You'll get an email reminder the day before, and you can add the appointment to your phone's calendar with an alert.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap rv">
+    <span class="eyebrow center" style="display:inline-block">Clean Spaces for a Brighter Tomorrow</span>
+    <h2>Ready for a Cleaner Space?</h2>
+    <p>Let us take care of the cleaning, so you can focus on what matters most.</p>
+    <div class="acts">
+      <a class="btn b-gold" href="#book">Get a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn b-ghost" href="sms:+13179700156">Text us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <a href="#top" class="logo"><img src="assets/logo-h.png" alt="Bii Cleaning Co."></a>
+      <nav class="fnav"><a href="#top">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#status">My booking</a><a href="#contact">Contact</a></nav>
+      <div class="soc">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 9V7c0-.8.6-1 1-1h2V2h-3c-3 0-4 2.2-4 4.4V9H7v4h3v9h4v-9h3l.5-4z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.4 2.2 2.2 4.4 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.5 2.3 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.5-.1 5.7-2.3 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.5-2.3-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg></a>
+      </div>
+    </div>
+    <div class="fc"><a href="tel:+13179700156">(317) 970-0156</a><a href="mailto:office@biicleaning.com">office@biicleaning.com</a><span>Mon–Fri · 7am–7pm</span></div>
+    <div class="tagline">Higher Standards of Clean.</div>
+    <div class="fb"><span>© <span id="yr"></span> Bii Cleaning Co. All rights reserved.</span><span>Website by <a href="#">NovaSite Digital</a></span></div>
+  </div>
+</footer>
+
+<div class="fab">
+  <a class="sms" href="sms:+13179700156" aria-label="Text us"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+  <a class="wa" href="https://wa.me/13179700156" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.8L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg></a>
+</div>
+
+<script>
+const PHONE='13179700156';
+const API='https://rwikgjzvrpncdesqeunn.supabase.co/rest/v1/rpc/';
+const KEY='sb_publishable_806bpchduA7SCDUoT_IzdA_zsF_zSyn';
+async function rpc(fn,body){
+  const r=await fetch(API+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  if(!r.ok)throw new Error('net');return r.json();
+}
+let CFG=null;
+const SVC=[
+ {id:'std',n:'Standard Residential',d:'Regular upkeep for every room.',home:1},
+ {id:'deep',n:'Deep Cleaning',d:'Top to bottom, every detail.',home:1},
+ {id:'in',n:'Move-In Cleaning',d:'Fresh before the boxes arrive.',home:1},
+ {id:'out',n:'Move-Out Cleaning',d:'Spotless for the next owner.',home:1},
+ {id:'empty',n:'Empty Home Cleaning',d:'Listings, rentals and new builds.',home:1},
+ {id:'occ',n:'Occupied Home Cleaning',d:'A spotless home for your everyday life.',home:1},
+ {id:'com',n:'Commercial Cleaning',d:'Retail, studios and common areas.',home:0},
+ {id:'off',n:'Office Cleaning',d:'Desks, kitchens, restrooms and floors.',home:0},
+ {id:'post',n:'Post-Construction',d:'Dust and debris after a build or remodel.',home:0}
+];
+const EXTRAS_HOME=['Inside fridge','Inside oven','Inside cabinets','Interior windows','Baseboards','Laundry','Pets in home'];
+const EXTRAS_BIZ=['Interior windows','Restroom restock','Kitchen / break room','Floor care','After-hours service','Trash removal'];
+const FREQ=[{n:'One time',d:'A single cleaning',k:'once'},{n:'Weekly',d:'Same day every week',k:'weekly'},{n:'Every 2 weeks',d:'Same day every 2 weeks',k:'biweekly'},{n:'Monthly',d:'Every 4 weeks',k:'monthly'}];
+const label=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`};
+const VIA=[{n:'Text message',d:'SMS to my phone'},{n:'WhatsApp',d:'Message on WhatsApp'}];
+const AREAS=['Carmel','Zionsville','Westfield','Noblesville','Whitestown','North Indianapolis'];
+const REVIEWS=[
+ {q:'Your client’s review will appear here.',w:'Client name',t:'Residential client'},
+ {q:'A review from one of your business clients will appear here.',w:'Client name',t:'Commercial client'},
+ {q:'Your client’s review will appear here.',w:'Client name',t:'Move-out cleaning'}
+];
+const $=id=>document.getElementById(id);
+const arrow='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const pin='<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+const li=s=>`<li><div><b>${s.n}</b><span>${s.d}</span></div><button type="button" data-book="${s.id}" aria-label="Book ${s.n}">${arrow}</button></li>`;
+$('list-home').innerHTML=SVC.filter(s=>s.home).map(li).join('');
+$('list-biz').innerHTML=SVC.filter(s=>!s.home).map(li).join('')+
+ `<li><div><b>Recurring service plans</b><span>Weekly, every 2 weeks or monthly for any space.</span></div><button type="button" data-book="off" aria-label="Book recurring service">${arrow}</button></li>`;
+$('areasList').innerHTML=AREAS.map(a=>`<span class="area">${pin}${a}</span>`).join('');
+
+// Reviews slider
+let qi=0;
+$('qdots').innerHTML=REVIEWS.map((_,i)=>`<button type="button" aria-label="Review ${i+1}" data-i="${i}"></button>`).join('');
+function showQ(i){qi=i;const r=REVIEWS[i];$('quote').textContent='“'+r.q+'”';$('qwho').textContent='— '+r.w;$('qtype').textContent=r.t;
+  $('qdots').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i))}
+$('qdots').onclick=e=>{const b=e.target.closest('button');if(b)showQ(+b.dataset.i)};
+showQ(0);setInterval(()=>showQ((qi+1)%REVIEWS.length),7000);
+
+// Wizard state
+const S={step:1,svc:null,bed:2,bath:2,sqft:'',biz:'Office',extras:[],freq:null,date:null,time:null,via:'Text message'};
+const svcObj=()=>SVC.find(s=>s.id===S.svc);
+function optList(el,list,key){
+  $(el).innerHTML=list.map(x=>`<button type="button" class="opt" data-v="${x.id||x.n}"><b>${x.n}</b><small>${x.d}</small></button>`).join('');
+}
+optList('o-home',SVC.filter(s=>s.home),'svc');optList('o-biz',SVC.filter(s=>!s.home),'svc');optList('o-freq',FREQ);optList('o-via',VIA);
+const mark=(els,v)=>els.forEach(el=>$(el).querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.dataset.v===v)));
+const bindOpts=(els,key)=>els.forEach(el=>$(el).onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S[key]=b.dataset.v;mark(els,b.dataset.v);if(key==='svc')setExtras();summary();$('err').textContent=''});
+bindOpts(['o-home','o-biz'],'svc');bindOpts(['o-freq'],'freq');bindOpts(['o-via'],'via');mark(['o-via'],S.via);
+
+function setExtras(){
+  const list=svcObj()&&!svcObj().home?EXTRAS_BIZ:EXTRAS_HOME;
+  S.extras=S.extras.filter(e=>list.includes(e));
+  $('extras').innerHTML=list.map(e=>`<label class="chk"><input type="checkbox" value="${e}" ${S.extras.includes(e)?'checked':''}>${e}</label>`).join('');
+}
+setExtras();
+document.querySelectorAll('.counter').forEach(c=>c.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const k=c.dataset.k;
+  S[k]=Math.max(k==='bed'?0:1,Math.min(8,S[k]+ +b.dataset.d));c.querySelector('span').textContent=k==='bed'&&S[k]===0?'Studio':S[k];summary();
+});
+$('extras').onchange=()=>{S.extras=[...$('extras').querySelectorAll('input:checked')].map(i=>i.value);summary()};
+$('f-sqft').onchange=e=>{S.sqft=e.target.value;summary()};
+$('f-biz').onchange=e=>{S.biz=e.target.value;summary()};
+
+// Calendar — live availability from the booking system
+let view=new Date();view.setDate(1);
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const nowLocal=()=>CFG?new Date(String(CFG.now).replace(' ','T').slice(0,19)):new Date();
+function slotOpen(ds,t){
+  if(!CFG)return false;
+  if((CFG.full||[]).some(f=>f.d===ds&&f.t===t))return false;
+  const dt=new Date(ds+'T'+t+':00');
+  const min=new Date(nowLocal().getTime()+CFG.min_notice_hours*3600e3);
+  return dt>=min;
+}
+function dayOpen(dt){
+  if(!CFG)return false;
+  const ds=key(dt),today=new Date(CFG.today+'T00:00:00');
+  const max=new Date(today);max.setDate(max.getDate()+CFG.max_days_ahead);
+  if(dt<today||dt>max)return false;
+  if(!CFG.work_days.includes(dt.getDay()))return false;
+  if((CFG.blocked||[]).includes(ds))return false;
+  return CFG.slots.some(s=>slotOpen(ds,s.t));
+}
+async function loadCfg(){
+  try{CFG=await rpc('public_config');}catch(e){CFG=null}
+  if(S.step===4)cal();
+}
+function cal(){
+  if(!CFG){$('days').innerHTML='';$('slots').innerHTML='<p class="loading">Online booking is loading… If this takes too long, text us at (317) 970-0156.</p>';return}
+  const y=view.getFullYear(),m=view.getMonth();
+  $('mLabel').textContent=view.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  const first=new Date(y,m,1).getDay(),len=new Date(y,m+1,0).getDate();
+  let h=['S','M','T','W','T','F','S'].map(x=>`<div class="dw">${x}</div>`).join('');
+  for(let i=0;i<first;i++)h+='<div></div>';
+  for(let d=1;d<=len;d++){
+    const dt=new Date(y,m,d);
+    h+=`<button type="button" class="day${S.date===key(dt)?' sel':''}" data-d="${key(dt)}" ${dayOpen(dt)?'':'disabled'}>${d}</button>`;
+  }
+  $('days').innerHTML=h;
+  const t0=new Date(CFG.today+'T00:00:00');
+  $('prevM').disabled=y===t0.getFullYear()&&m===t0.getMonth();
+  slots();
+}
+function slots(){
+  if(!S.date){$('slots').innerHTML='<span style="color:var(--muted);font-size:.92rem">Select a day to see open times.</span>';return}
+  $('slots').innerHTML=CFG.slots.map(s=>`<button type="button" class="slot${S.time===s.t?' sel':''}" data-t="${s.t}" ${slotOpen(S.date,s.t)?'':'disabled'}>${label(s.t)}</button>`).join('');
+}
+$('days').onclick=e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;S.date=b.dataset.d;S.time=null;cal();summary();$('err').textContent=''};
+$('slots').onclick=e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;S.time=b.dataset.t;slots();summary();$('err').textContent=''};
+$('prevM').onclick=()=>{view.setMonth(view.getMonth()-1);cal()};
+$('nextM').onclick=()=>{view.setMonth(view.getMonth()+1);cal()};
+
+const fmtDate=()=>S.date?new Date(S.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'—';
+function summary(){
+  const s=svcObj();const rows=[['Service',s?s.n:'—']];
+  if(s&&s.home)rows.push(['Home',`${S.bed===0?'Studio':S.bed+' bed'} · ${S.bath} bath`]);
+  if(s&&!s.home)rows.push(['Space',S.biz]);
+  if(S.sqft)rows.push(['Size',S.sqft+' sq ft']);
+  if(S.extras.length)rows.push(['Extras',S.extras.join(', ')]);
+  rows.push(['Frequency',S.freq||'—'],['Date',fmtDate()],['Time',S.time?label(S.time):'—']);
+  $('sum').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('');
+}
+function go(n){
+  S.step=n;const s=svcObj(),home=!s||s.home;
+  document.querySelectorAll('.wz-step').forEach(x=>x.classList.toggle('on',+x.dataset.s===n));
+  document.querySelectorAll('#prog i').forEach((x,i)=>x.classList.toggle('on',i<n));
+  $('back').style.visibility=n===1?'hidden':'visible';
+  $('next').textContent=n===5?'Send request':'Continue';
+  $('wznav').style.display=n===6?'none':'flex';
+  $('home-fields').style.display=home?'grid':'none';
+  $('biz-fields').style.display=home?'none':'block';
+  $('company-fld').style.display=home?'none':'block';
+  if(n===4)cal();
+  $('err').textContent='';
+}
+function valid(){
+  const v=id=>$(id).value.trim();
+  if(S.step===1&&!S.svc)return 'Choose a service to continue.';
+  if(S.step===3&&!S.freq)return 'Choose how often.';
+  if(S.step===4&&(!S.date||!S.time))return 'Pick a day and an open time.';
+  if(S.step===5){
+    if(!v('c-name'))return 'Enter your name.';
+    if(v('c-phone').replace(/\D/g,'').length<10)return 'Enter a valid mobile phone.';
+    if(!/^\S+@\S+\.\S+$/.test(v('c-email')))return 'Enter a valid email.';
+    if(!/^\d{5}$/.test(v('c-zip')))return 'Enter a 5-digit ZIP code.';
+    if(!v('c-addr'))return 'Enter the service address.';
+  }
+  return '';
+}
+$('next').onclick=()=>{const e=valid();if(e){$('err').textContent=e;return}if(S.step<5)return go(S.step+1);send()};
+$('back').onclick=()=>go(Math.max(1,S.step-1));
+let busy=false;
+async function send(){
+  if(busy)return;busy=true;
+  const v=id=>$(id).value.trim(),s=svcObj();
+  const details=s.home?{bed:S.bed,bath:S.bath,sqft:S.sqft,extras:S.extras}:{space:S.biz,sqft:S.sqft,extras:S.extras};
+  const body={service:s.id,frequency:FREQ.find(f=>f.n===S.freq).k,day:S.date,time:S.time,details,
+    name:v('c-name'),phone:v('c-phone'),email:v('c-email'),zip:v('c-zip'),address:v('c-addr'),
+    company:s.home?'':v('c-company'),notes:v('c-notes'),via:S.via};
+  $('next').textContent='Sending…';$('next').disabled=true;
+  let res;
+  try{res=await rpc('create_booking',{p:body});}catch(e){res={error:'net'}}
+  busy=false;$('next').disabled=false;$('next').textContent='Send request';
+  if(res&&res.ok){
+    $('folio').textContent=res.folio;
+    const msg=`Hi Bii Cleaning Co.! I just requested a quote online. Booking #${res.folio} – ${s.n}, ${fmtDate()} at ${label(S.time)}. – ${v('c-name')}`;
+    $('textus').href=S.via==='WhatsApp'?`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`:`sms:+${PHONE}?&body=${encodeURIComponent(msg)}`;
+    if(S.via==='WhatsApp'){$('textus').target='_blank';$('textus').textContent='Message us on WhatsApp'}
+    go(6);loadCfg();return;
+  }
+  const E={taken:'Sorry, that time was just taken. Please pick another one.',unavailable:'That time is no longer available. Please pick another one.',
+    limit:'You already have open requests with us. Text us at (317) 970-0156 and we\u2019ll help you.',
+    phone:'Enter a valid 10-digit US mobile phone.',email:'Enter a valid email.',zip:'Enter a 5-digit ZIP code.',name:'Enter your name.',address:'Enter the service address.',
+    net:'We couldn\u2019t send your request. Check your connection and try again, or text us at (317) 970-0156.'};
+  if(res&&(res.error==='taken'||res.error==='unavailable')){S.time=null;await loadCfg();go(4);$('err').textContent=E[res.error];summary();return}
+  $('err').textContent=E[res&&res.error]||E.net;
+}
+$('ics').onclick=()=>{
+  const [y,m,d]=S.date.split('-').map(Number);
+  let [hh,mm]=S.time.split(':').map(Number);
+  const p=n=>String(n).padStart(2,'0');
+  const st=`${y}${p(m)}${p(d)}T${p(hh)}${p(mm)}00`,en=`${y}${p(m)}${p(d)}T${p(Math.min(hh+3,23))}${p(mm)}00`;
+  const rr={Weekly:'FREQ=WEEKLY','Every 2 weeks':'FREQ=WEEKLY;INTERVAL=2',Monthly:'FREQ=MONTHLY'}[S.freq];
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bii Cleaning Co//EN','BEGIN:VEVENT',`UID:${$('folio').textContent}@biicleaning.com`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z`,`DTSTART;TZID=America/Indiana/Indianapolis:${st}`,`DTEND;TZID=America/Indiana/Indianapolis:${en}`,
+    rr?`RRULE:${rr}`:'',`SUMMARY:${svcObj().n} – Bii Cleaning Co.`,`LOCATION:${$('c-addr').value}`,
+    'DESCRIPTION:Questions? Call or text (317) 970-0156','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Bii Cleaning tomorrow','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='bii-cleaning.ics';a.click();
+};
+$('again').onclick=()=>{['c-name','c-phone','c-email','c-zip','c-addr','c-company','c-notes'].forEach(i=>$(i).value='');Object.assign(S,{svc:null,freq:null,date:null,time:null,extras:[]});mark(['o-home','o-biz','o-freq'],'');setExtras();summary();go(1)};
+const pick=id=>{S.svc=id;mark(['o-home','o-biz'],id);setExtras();summary();go(2);$('book').scrollIntoView({behavior:'smooth'})};
+document.querySelectorAll('#list-home,#list-biz').forEach(l=>l.onclick=e=>{const b=e.target.closest('[data-book]');if(b)pick(b.dataset.book)});
+summary();go(1);loadCfg();
+
+// My booking
+const SVCN=Object.fromEntries(SVC.map(s=>[s.id,s.n]));
+const FQN={once:'One time',weekly:'Weekly',biweekly:'Every 2 weeks',monthly:'Every 4 weeks'};
+const STN={pending:'Pending quote',confirmed:'Confirmed',completed:'Completed',cancelled:'Cancelled'};
+$('chkform').onsubmit=async e=>{
+  e.preventDefault();const out=$('k-res');
+  const f=$('k-folio').value.trim(),l=$('k-last4').value.trim();
+  if(!f||!/^\d{4}$/.test(l)){out.innerHTML='<span style="color:#b4431b">Enter your booking number and the last 4 digits of your phone.</span>';return}
+  out.innerHTML='<span class="loading">Checking…</span>';
+  let r;try{r=await rpc('check_booking',{p_folio:f,p_last4:l})}catch(_){r={error:'net'}}
+  if(!r||r.error){out.innerHTML='<span style="color:#b4431b">'+(r&&r.error==='net'?'Connection error. Try again.':'We couldn\u2019t find that booking. Check the number and try again.')+'</span>';return}
+  const d=new Date(r.day+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  out.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><b style="color:var(--navy)">${r.folio}</b><span class="pill p-${r.status}">${STN[r.status]}</span></div>
+   <div style="margin-top:.6rem;color:var(--ink)">${SVCN[r.service]||r.service} · ${FQN[r.frequency]||''}<br>${d} at ${label(r.slot_time)}${r.price!=null&&r.status!=='pending'?`<br>Price: <b>$${Number(r.price).toFixed(2)}</b>`:''}</div>
+   ${r.status==='pending'?'<p style="color:var(--muted);margin-top:.5rem;font-size:.88rem">We\u2019re preparing your quote. You\u2019ll receive it by text soon.</p>':''}`;
+};
+
+// Menu + reveal
+const mn=$('mnav');$('burger').onclick=()=>mn.classList.toggle('open');
+mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+$('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
