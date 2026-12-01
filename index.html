@@ -68,7 +68,7 @@ header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px
 
 /* STRIP */
 .strip{background:var(--cream);padding:34px 0}
-.sgrid{display:grid;grid-template-columns:repeat(5,1fr)}
+.sgrid{display:grid;grid-template-columns:repeat(6,1fr)}
 .si{text-align:center;padding:.6rem 1rem;border-right:1px solid var(--line);color:var(--navy);transition:.2s}
 .si:last-child{border-right:0}
 .si:hover{transform:translateY(-3px)}
@@ -92,6 +92,14 @@ header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px
 .col li button:hover{background:var(--navy);border-color:var(--navy)}
 .col li button:hover svg{stroke:#fff}
 .col li button svg{width:16px;height:16px;stroke:var(--navy);fill:none;stroke-width:2}
+
+/* DOGS */
+.dogs{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.dogs-img{border-radius:26px;min-height:460px;background:#c9c3b8 url('https://images.unsplash.com/photo-1621682877540-edd7c9dae368?auto=format&fit=crop&w=1200&q=70') center/cover}
+.dogs ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.6rem 0 2rem}
+.dogs li{display:flex;gap:.7rem;align-items:flex-start;font-size:.98rem;color:var(--ink)}
+.dogs li svg{width:22px;height:22px;stroke:var(--gold-d);fill:none;stroke-width:1.6;flex-shrink:0;margin-top:2px}
+.dogs .btns{display:flex;gap:.8rem;flex-wrap:wrap}
 
 /* WHY */
 .why{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);padding:0}
@@ -245,7 +253,9 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
   .hero-img img{max-height:440px}
   .hm{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%)}
   .sgrid{grid-template-columns:repeat(3,1fr);row-gap:18px}
+  .sgrid{grid-template-columns:repeat(3,1fr)}
   .si:nth-child(3){border-right:0}
+  .dogs{grid-template-columns:1fr;gap:32px}.dogs-img{min-height:300px}
   .svc-grid{grid-template-columns:1fr}
   .why{grid-template-columns:1fr}.why-img{min-height:320px}
   .why-txt{padding:60px 24px;max-width:none}
@@ -266,7 +276,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
   .hero-img img{max-height:380px}
   .sgrid{grid-template-columns:1fr 1fr}
   .si{border-right:0}
-  .si:last-child{grid-column:1/-1}
+  .dogs ul{grid-template-columns:1fr}
   .col-h{height:160px}.col ul{padding:6px 18px 14px}
   .badges{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr}
@@ -286,6 +296,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
     <ul class="menu">
       <li><a href="#top">Home</a></li>
       <li><a href="#services">Services</a></li>
+      <li><a href="#dogs">Dog Sitting</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#reviews">Reviews</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -296,7 +307,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
     </div>
   </div>
   <nav class="mnav" id="mnav">
-    <a href="#top">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#status">My booking</a><a href="#contact">Contact</a>
+    <a href="#top">Home</a><a href="#services">Services</a><a href="#dogs">Dog Sitting</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#status">My booking</a><a href="#contact">Contact</a>
     <a class="btn b-gold" href="#book">Get a Quote</a>
   </nav>
 </header>
@@ -325,6 +336,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
     <a class="si" href="#services"><svg viewBox="0 0 48 48"><path d="M22 8l3.5 9.5L35 21l-9.5 3.5L22 34l-3.5-9.5L9 21l9.5-3.5z"/><path d="M36 30l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></svg><span>Deep<br>Cleaning</span></a>
     <a class="si" href="#services"><svg viewBox="0 0 48 48"><path d="M24 7l15 8v18l-15 8-15-8V15z"/><path d="M9 15l15 8 15-8M24 23v18M16.5 11l15 8"/></svg><span>Move In / Move Out<br>Cleaning</span></a>
     <a class="si" href="#services"><svg viewBox="0 0 48 48"><path d="M27 13l8-5 5 5-5 8z"/><path d="M30 17L10 37a2.8 2.8 0 0 0 4 4l20-20"/></svg><span>Post-Construction<br>Cleaning</span></a>
+    <a class="si" href="#dogs"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="8" ry="7"/><ellipse cx="13" cy="21" rx="3.4" ry="4.4"/><ellipse cx="20" cy="14" rx="3.4" ry="4.4"/><ellipse cx="28" cy="14" rx="3.4" ry="4.4"/><ellipse cx="35" cy="21" rx="3.4" ry="4.4"/></svg><span>Dog<br>Sitting</span></a>
   </div>
 </div>
 
@@ -344,6 +356,28 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
       <div class="col">
         <div class="col-h" style="background-image:url('https://images.unsplash.com/photo-1715593949345-50d3304cff4b?auto=format&fit=crop&w=1000&q=70')"><div><small>For businesses</small><h3>Commercial</h3></div></div>
         <ul id="list-biz"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOG SITTING -->
+<section id="dogs">
+  <div class="wrap dogs">
+    <div class="dogs-img rv" role="img" aria-label="A happy dog relaxing on a clean white couch"></div>
+    <div class="rv">
+      <span class="eyebrow">Dog Sitting</span>
+      <h2 class="h2">Your pup, in <em>caring hands.</em></h2>
+      <p class="sub">Going to work, running errands or out of town? We'll look after your dog at home, so they stay comfortable in their own space while you're away.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>In-home visits</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Walks and playtime</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Fresh food and water</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Photo updates for you</li>
+      </ul>
+      <div class="btns">
+        <button class="btn b-gold" type="button" data-book="dog">Book dog sitting <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a class="btn b-ghost" href="sms:+13179700156">Ask a question</a>
       </div>
     </div>
   </div>
@@ -389,6 +423,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
           <p class="hint">Choose the type of cleaning.</p>
           <div class="grp">For homes</div><div class="opts" id="o-home"></div>
           <div class="grp">For businesses</div><div class="opts" id="o-biz"></div>
+          <div class="grp">For pets</div><div class="opts" id="o-pet"></div>
         </div>
 
         <div class="wz-step" data-s="2">
@@ -398,9 +433,15 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
             <div class="fld"><label>Bedrooms</label><div class="counter" data-k="bed"><button type="button" data-d="-1">−</button><span>2</span><button type="button" data-d="1">+</button></div></div>
             <div class="fld"><label>Bathrooms</label><div class="counter" data-k="bath"><button type="button" data-d="-1">−</button><span>2</span><button type="button" data-d="1">+</button></div></div>
           </div>
+          <div id="pet-fields">
+            <div class="row">
+              <div class="fld"><label>Number of dogs</label><div class="counter" data-k="dogs"><button type="button" data-d="-1">−</button><span>1</span><button type="button" data-d="1">+</button></div></div>
+              <div class="fld"><label for="f-dogsize">Dog size</label><select id="f-dogsize"><option>Small (under 25 lb)</option><option>Medium (25–60 lb)</option><option>Large (over 60 lb)</option><option>Mixed sizes</option></select></div>
+            </div>
+          </div>
           <div id="biz-fields" class="fld"><label for="f-biz">Type of space</label>
             <select id="f-biz"><option>Office</option><option>Retail store</option><option>Medical / dental office</option><option>Restaurant</option><option>Gym / studio</option><option>Other</option></select></div>
-          <div class="fld"><label for="f-sqft">Approx. square feet <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+          <div class="fld" id="sqft-fld"><label for="f-sqft">Approx. square feet <span style="color:var(--muted);font-weight:400">(optional)</span></label>
             <select id="f-sqft"><option value="">Not sure</option><option>Under 1,000</option><option>1,000 – 2,000</option><option>2,000 – 3,000</option><option>3,000 – 5,000</option><option>5,000+</option></select></div>
           <div class="fld"><label>Extras</label><div class="extras" id="extras"></div></div>
         </div>
@@ -442,7 +483,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
             <h3>Request received</h3>
             <p style="margin-bottom:.6rem">Your booking number is</p>
             <div class="folio" id="folio">—</div>
-            <p>Your time is held while we prepare your custom quote. You'll receive it by text shortly, and your cleaning is confirmed once you agree to the price. Save your booking number to check your status anytime.</p>
+            <p>Your time is held while we prepare your custom quote. You'll receive it by text shortly, and your booking is confirmed once you agree to the price. Save your booking number to check your status anytime.</p>
             <div class="acts">
               <button class="btn b-navy" type="button" id="ics">Add to my calendar</button>
               <a class="btn b-ghost" id="textus" href="sms:+13179700156">Text us</a>
@@ -530,7 +571,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
   <div class="wrap">
     <div class="ft">
       <a href="#top" class="logo"><img src="assets/logo-h.png" alt="Bii Cleaning Co."></a>
-      <nav class="fnav"><a href="#top">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#status">My booking</a><a href="#contact">Contact</a></nav>
+      <nav class="fnav"><a href="#top">Home</a><a href="#services">Services</a><a href="#dogs">Dog Sitting</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#status">My booking</a><a href="#contact">Contact</a></nav>
       <div class="soc">
         <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 9V7c0-.8.6-1 1-1h2V2h-3c-3 0-4 2.2-4 4.4V9H7v4h3v9h4v-9h3l.5-4z"/></svg></a>
         <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.4 2.2 2.2 4.4 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.5 2.3 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.5-.1 5.7-2.3 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.5-2.3-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg></a>
@@ -565,11 +606,13 @@ const SVC=[
  {id:'occ',n:'Occupied Home Cleaning',d:'A spotless home for your everyday life.',home:1},
  {id:'com',n:'Commercial Cleaning',d:'Retail, studios and common areas.',home:0},
  {id:'off',n:'Office Cleaning',d:'Desks, kitchens, restrooms and floors.',home:0},
- {id:'post',n:'Post-Construction',d:'Dust and debris after a build or remodel.',home:0}
+ {id:'post',n:'Post-Construction',d:'Dust and debris after a build or remodel.',home:0},
+ {id:'dog',n:'Dog Sitting',d:'Care for your dog at home.',home:0,pet:1}
 ];
 const EXTRAS_HOME=['Inside fridge','Inside oven','Inside cabinets','Interior windows','Baseboards','Laundry','Pets in home'];
+const EXTRAS_PET=['Walk','Feeding','Playtime','Medication','Photo updates'];
 const EXTRAS_BIZ=['Interior windows','Restroom restock','Kitchen / break room','Floor care','After-hours service','Trash removal'];
-const FREQ=[{n:'One time',d:'A single cleaning',k:'once'},{n:'Weekly',d:'Same day every week',k:'weekly'},{n:'Every 2 weeks',d:'Same day every 2 weeks',k:'biweekly'},{n:'Monthly',d:'Every 4 weeks',k:'monthly'}];
+const FREQ=[{n:'One time',d:'A single visit',k:'once'},{n:'Weekly',d:'Same day every week',k:'weekly'},{n:'Every 2 weeks',d:'Same day every 2 weeks',k:'biweekly'},{n:'Monthly',d:'Every 4 weeks',k:'monthly'}];
 const label=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`};
 const VIA=[{n:'Text message',d:'SMS to my phone'},{n:'WhatsApp',d:'Message on WhatsApp'}];
 const AREAS=['Carmel','Zionsville','Westfield','Noblesville','Whitestown','North Indianapolis'];
@@ -597,28 +640,29 @@ $('qdots').onclick=e=>{const b=e.target.closest('button');if(b)showQ(+b.dataset.
 showQ(0);setInterval(()=>showQ((qi+1)%REVIEWS.length),7000);
 
 // Wizard state
-const S={step:1,svc:null,bed:2,bath:2,sqft:'',biz:'Office',extras:[],freq:null,date:null,time:null,via:'Text message'};
+const S={step:1,svc:null,bed:2,bath:2,dogs:1,dogsize:'Small (under 25 lb)',sqft:'',biz:'Office',extras:[],freq:null,date:null,time:null,via:'Text message'};
 const svcObj=()=>SVC.find(s=>s.id===S.svc);
 function optList(el,list,key){
   $(el).innerHTML=list.map(x=>`<button type="button" class="opt" data-v="${x.id||x.n}"><b>${x.n}</b><small>${x.d}</small></button>`).join('');
 }
-optList('o-home',SVC.filter(s=>s.home),'svc');optList('o-biz',SVC.filter(s=>!s.home),'svc');optList('o-freq',FREQ);optList('o-via',VIA);
+optList('o-home',SVC.filter(s=>s.home),'svc');optList('o-biz',SVC.filter(s=>!s.home&&!s.pet),'svc');optList('o-pet',SVC.filter(s=>s.pet),'svc');optList('o-freq',FREQ);optList('o-via',VIA);
 const mark=(els,v)=>els.forEach(el=>$(el).querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.dataset.v===v)));
-const bindOpts=(els,key)=>els.forEach(el=>$(el).onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S[key]=b.dataset.v;mark(els,b.dataset.v);if(key==='svc')setExtras();summary();$('err').textContent=''});
-bindOpts(['o-home','o-biz'],'svc');bindOpts(['o-freq'],'freq');bindOpts(['o-via'],'via');mark(['o-via'],S.via);
+const bindOpts=(els,key)=>els.forEach(el=>$(el).onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S[key]=b.dataset.v;mark(key==='svc'?['o-home','o-biz','o-pet']:els,b.dataset.v);if(key==='svc')setExtras();summary();$('err').textContent=''});
+bindOpts(['o-home','o-biz','o-pet'],'svc');bindOpts(['o-freq'],'freq');bindOpts(['o-via'],'via');mark(['o-via'],S.via);
 
 function setExtras(){
-  const list=svcObj()&&!svcObj().home?EXTRAS_BIZ:EXTRAS_HOME;
+  const s=svcObj();const list=s&&s.pet?EXTRAS_PET:s&&!s.home?EXTRAS_BIZ:EXTRAS_HOME;
   S.extras=S.extras.filter(e=>list.includes(e));
   $('extras').innerHTML=list.map(e=>`<label class="chk"><input type="checkbox" value="${e}" ${S.extras.includes(e)?'checked':''}>${e}</label>`).join('');
 }
 setExtras();
 document.querySelectorAll('.counter').forEach(c=>c.onclick=e=>{
   const b=e.target.closest('button');if(!b)return;const k=c.dataset.k;
-  S[k]=Math.max(k==='bed'?0:1,Math.min(8,S[k]+ +b.dataset.d));c.querySelector('span').textContent=k==='bed'&&S[k]===0?'Studio':S[k];summary();
+  S[k]=Math.max(k==='bed'?0:1,Math.min(k==='dogs'?6:8,S[k]+ +b.dataset.d));c.querySelector('span').textContent=k==='bed'&&S[k]===0?'Studio':S[k];summary();
 });
 $('extras').onchange=()=>{S.extras=[...$('extras').querySelectorAll('input:checked')].map(i=>i.value);summary()};
 $('f-sqft').onchange=e=>{S.sqft=e.target.value;summary()};
+$('f-dogsize').onchange=e=>{S.dogsize=e.target.value;summary()};
 $('f-biz').onchange=e=>{S.biz=e.target.value;summary()};
 
 // Calendar — live availability from the booking system
@@ -674,22 +718,26 @@ const fmtDate=()=>S.date?new Date(S.date+'T12:00').toLocaleDateString('en-US',{w
 function summary(){
   const s=svcObj();const rows=[['Service',s?s.n:'—']];
   if(s&&s.home)rows.push(['Home',`${S.bed===0?'Studio':S.bed+' bed'} · ${S.bath} bath`]);
-  if(s&&!s.home)rows.push(['Space',S.biz]);
-  if(S.sqft)rows.push(['Size',S.sqft+' sq ft']);
+  if(s&&s.pet)rows.push(['Dogs',`${S.dogs} · ${S.dogsize.split(' (')[0]}`]);
+  if(s&&!s.home&&!s.pet)rows.push(['Space',S.biz]);
+  if(S.sqft&&!(s&&s.pet))rows.push(['Size',S.sqft+' sq ft']);
   if(S.extras.length)rows.push(['Extras',S.extras.join(', ')]);
   rows.push(['Frequency',S.freq||'—'],['Date',fmtDate()],['Time',S.time?label(S.time):'—']);
   $('sum').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('');
 }
 function go(n){
-  S.step=n;const s=svcObj(),home=!s||s.home;
+  S.step=n;const s=svcObj(),home=!s||s.home,pet=!!(s&&s.pet),biz=!home&&!pet;
   document.querySelectorAll('.wz-step').forEach(x=>x.classList.toggle('on',+x.dataset.s===n));
   document.querySelectorAll('#prog i').forEach((x,i)=>x.classList.toggle('on',i<n));
   $('back').style.visibility=n===1?'hidden':'visible';
   $('next').textContent=n===5?'Send request':'Continue';
   $('wznav').style.display=n===6?'none':'flex';
   $('home-fields').style.display=home?'grid':'none';
-  $('biz-fields').style.display=home?'none':'block';
-  $('company-fld').style.display=home?'none':'block';
+  $('biz-fields').style.display=biz?'block':'none';
+  $('pet-fields').style.display=pet?'block':'none';
+  $('sqft-fld').style.display=pet?'none':'block';
+  $('company-fld').style.display=biz?'block':'none';
+  document.querySelector('.wz-step[data-s="2"] h3').textContent=pet?'Tell us about your dog':'Tell us about the space';
   if(n===4)cal();
   $('err').textContent='';
 }
@@ -713,10 +761,10 @@ let busy=false;
 async function send(){
   if(busy)return;busy=true;
   const v=id=>$(id).value.trim(),s=svcObj();
-  const details=s.home?{bed:S.bed,bath:S.bath,sqft:S.sqft,extras:S.extras}:{space:S.biz,sqft:S.sqft,extras:S.extras};
+  const details=s.home?{bed:S.bed,bath:S.bath,sqft:S.sqft,extras:S.extras}:s.pet?{dogs:S.dogs,dog_size:S.dogsize,extras:S.extras}:{space:S.biz,sqft:S.sqft,extras:S.extras};
   const body={service:s.id,frequency:FREQ.find(f=>f.n===S.freq).k,day:S.date,time:S.time,details,
     name:v('c-name'),phone:v('c-phone'),email:v('c-email'),zip:v('c-zip'),address:v('c-addr'),
-    company:s.home?'':v('c-company'),notes:v('c-notes'),via:S.via};
+    company:s.home||s.pet?'':v('c-company'),notes:v('c-notes'),via:S.via};
   $('next').textContent='Sending…';$('next').disabled=true;
   let res;
   try{res=await rpc('create_booking',{p:body});}catch(e){res={error:'net'}}
@@ -747,9 +795,9 @@ $('ics').onclick=()=>{
     'DESCRIPTION:Questions? Call or text (317) 970-0156','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Bii Cleaning tomorrow','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='bii-cleaning.ics';a.click();
 };
-$('again').onclick=()=>{['c-name','c-phone','c-email','c-zip','c-addr','c-company','c-notes'].forEach(i=>$(i).value='');Object.assign(S,{svc:null,freq:null,date:null,time:null,extras:[]});mark(['o-home','o-biz','o-freq'],'');setExtras();summary();go(1)};
-const pick=id=>{S.svc=id;mark(['o-home','o-biz'],id);setExtras();summary();go(2);$('book').scrollIntoView({behavior:'smooth'})};
-document.querySelectorAll('#list-home,#list-biz').forEach(l=>l.onclick=e=>{const b=e.target.closest('[data-book]');if(b)pick(b.dataset.book)});
+$('again').onclick=()=>{['c-name','c-phone','c-email','c-zip','c-addr','c-company','c-notes'].forEach(i=>$(i).value='');Object.assign(S,{svc:null,freq:null,date:null,time:null,extras:[]});mark(['o-home','o-biz','o-pet','o-freq'],'');setExtras();summary();go(1)};
+const pick=id=>{S.svc=id;mark(['o-home','o-biz','o-pet'],id);setExtras();summary();go(2);$('book').scrollIntoView({behavior:'smooth'})};
+document.querySelectorAll('#list-home,#list-biz,#dogs').forEach(l=>l.onclick=e=>{const b=e.target.closest('[data-book]');if(b)pick(b.dataset.book)});
 summary();go(1);loadCfg();
 
 // My booking

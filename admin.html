@@ -303,7 +303,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let H=sessionStorage.getItem('bii_h')||'';
 let D=null,EMP=[],SET=null;
 
-const SVC={std:'Standard Residential',deep:'Deep Cleaning',in:'Move-In Cleaning',out:'Move-Out Cleaning',empty:'Empty Home Cleaning',occ:'Occupied Home Cleaning',com:'Commercial Cleaning',off:'Office Cleaning',post:'Post-Construction'};
+const SVC={std:'Standard Residential',deep:'Deep Cleaning',in:'Move-In Cleaning',out:'Move-Out Cleaning',empty:'Empty Home Cleaning',occ:'Occupied Home Cleaning',com:'Commercial Cleaning',off:'Office Cleaning',post:'Post-Construction',dog:'Dog Sitting'};
 const FQ={once:'Una vez',weekly:'Semanal',biweekly:'Cada 2 semanas',monthly:'Cada 4 semanas'};
 const FQ_EN={once:'',weekly:' every week',biweekly:' every 2 weeks',monthly:' every 4 weeks'};
 const ST={pending:'Por cotizar',confirmed:'Confirmada',completed:'Completada',cancelled:'Cancelada'};
@@ -402,6 +402,7 @@ function renderHome(){
 function detailsTxt(a){
   const d=a.details||{},x=[];
   if(d.bed!=null)x.push(`${d.bed===0?'Estudio':d.bed+' rec.'} · ${d.bath} baños`);
+  if(d.dogs!=null)x.push(`${d.dogs} ${d.dogs==1?'perro':'perros'} · ${String(d.dog_size||'').split(' (')[0]}`);
   if(d.space)x.push(d.space);
   if(d.sqft)x.push(d.sqft+' sq ft');
   return x.join(' · ');
@@ -457,8 +458,8 @@ const T={
   confirm:(a,price)=>`Hi ${first(a.customer.name)}! This is Bii Cleaning Co. Your ${SVC[a.service]} is confirmed for ${fEN(a.day)} at ${lbl(a.slot_time)}. Your price is ${money(price)}${a.frequency!=='once'?' per visit,'+FQ_EN[a.frequency]:''}. Booking #${a.folio}.\n\nReply to this message if you have any questions. Thank you for choosing Bii!`,
   remind:a=>`Hi ${first(a.customer.name)}! Friendly reminder from Bii Cleaning Co.: your ${SVC[a.service]} is tomorrow, ${fEN(a.day)} at ${lbl(a.slot_time)}. See you soon!`,
   decline:a=>`Hi ${first(a.customer.name)}, this is Bii Cleaning Co. Thank you for your request! Unfortunately we're not able to take ${fEN(a.day)} at ${lbl(a.slot_time)}. Would another day work for you? Reply here and we'll find a time.`,
-  moved:a=>`Hi ${first(a.customer.name)}, this is Bii Cleaning Co. Your cleaning has been moved to ${fEN(a.day)} at ${lbl(a.slot_time)}. Booking #${a.folio}. Reply if you have any questions!`,
-  cancel:a=>`Hi ${first(a.customer.name)}, this is Bii Cleaning Co. Your cleaning on ${fEN(a.day)} at ${lbl(a.slot_time)} has been cancelled. Reply here if you'd like to reschedule.`
+  moved:a=>`Hi ${first(a.customer.name)}, this is Bii Cleaning Co. Your appointment has been moved to ${fEN(a.day)} at ${lbl(a.slot_time)}. Booking #${a.folio}. Reply if you have any questions!`,
+  cancel:a=>`Hi ${first(a.customer.name)}, this is Bii Cleaning Co. Your ${SVC[a.service]} on ${fEN(a.day)} at ${lbl(a.slot_time)} has been cancelled. Reply here if you'd like to reschedule.`
 };
 
 // ---------- modals ----------
