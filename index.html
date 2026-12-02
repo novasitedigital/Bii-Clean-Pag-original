@@ -734,6 +734,7 @@ function petDayOpen(dt){
   const max=new Date(today);max.setDate(max.getDate()+CFG.max_days_ahead);
   const min=new Date(nowLocal().getTime()+CFG.min_notice_hours*3600e3);min.setHours(0,0,0,0);
   if(dt<min||dt>max)return false;
+  if(!CFG.work_days.includes(dt.getDay()))return false;
   return !(CFG.blocked||[]).includes(ds);
 }
 async function loadCfg(){
