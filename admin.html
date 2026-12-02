@@ -303,7 +303,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let H=sessionStorage.getItem('bii_h')||'';
 let D=null,EMP=[],SET=null;
 
-const SVC={std:'Standard Residential',deep:'Deep Cleaning',in:'Move-In Cleaning',out:'Move-Out Cleaning',empty:'Empty Home Cleaning',occ:'Occupied Home Cleaning',com:'Commercial Cleaning',off:'Office Cleaning',post:'Post-Construction',dog:'Dog Sitting'};
+const SVC={std:'Standard Residential',deep:'Deep Cleaning',in:'Move-In Cleaning',out:'Move-Out Cleaning',empty:'Empty Home Cleaning',occ:'Occupied Home Cleaning',com:'Commercial Cleaning',off:'Office Cleaning',post:'Post-Construction',dog:'Dog Sitting',dogday:'Daytime Dog Sitting',dognight:'Overnight Dog Sitting',dogwalk:'Dog Walking'};
+const WIN={'08:00':'Mañana','12:00':'Mediodía','15:00':'Tarde','18:00':'Noche','20:00':'Toda la noche'};
+const WIN_EN={'08:00':'in the morning','12:00':'at midday','15:00':'in the afternoon','18:00':'in the evening','20:00':'overnight'};
+const isPet=a=>String(a.service||'').startsWith('dog');
+const num=f=>String(f||'').replace('BII-','');
+const TL=a=>isPet(a)&&WIN[a.slot_time]?WIN[a.slot_time]:lbl(a.slot_time);
+const TLEN=a=>isPet(a)&&WIN_EN[a.slot_time]?WIN_EN[a.slot_time]:'at '+lbl(a.slot_time);
+const rangeES=a=>a.end_day&&a.end_day!==a.day?` al ${fESs(a.end_day)}`:'';
+const rangeEN=a=>a.end_day&&a.end_day!==a.day?` through ${fEN(a.end_day)}`:'';
 const FQ={once:'Una vez',weekly:'Semanal',biweekly:'Cada 2 semanas',monthly:'Cada 4 semanas'};
 const FQ_EN={once:'',weekly:' every week',biweekly:' every 2 weeks',monthly:' every 4 weeks'};
 const ST={pending:'Por cotizar',confirmed:'Confirmada',completed:'Completada',cancelled:'Cancelada'};
@@ -378,7 +386,7 @@ const mondayOf=s=>{const d=pd(s);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-
 function apRow(a,opts={}){
   const c=a.customer||{},e=a.employee;
   return `<div class="ap" data-ap="${a.id}">
-    <div class="tm">${lbl(a.slot_time)}${opts.date?`<small>${fESs(a.day)}</small>`:''}</div>
+    <div class="tm">${TL(a)}${opts.date?`<small>${fESs(a.day)}</small>`:''}</div>
     <div class="bar" style="background:${e?esc(e.color):'var(--line)'}"></div>
     <div class="inf"><b>${esc(c.name)}${c.company?` · ${esc(c.company)}`:''}</b><span>${SVC[a.service]||a.service}${a.frequency!=='once'?' · '+FQ[a.frequency]:''}${e?' · '+esc(e.name):''}</span></div>
     <div class="rt"><span class="pill p-${a.status}">${ST[a.status]}</span>${a.price!=null?`<em>${money(a.price)}</em>`:''}</div></div>`;
@@ -392,15 +400,21 @@ function renderHome(){
   const tod=(D.range||[]).filter(a=>a.day===D.today&&a.status!=='pending');
   $('todayCount').textContent=tod.length+(tod.length===1?' limpieza':' limpiezas');
   $('l-today').innerHTML=tod.length?tod.map(a=>apRow(a)).join(''):'<p class="empty">No hay limpiezas hoy.</p>';
-  $('l-tom').innerHTML=(D.tomorrow||[]).length?D.tomorrow.map(a=>`<div class="ap" data-ap="${a.id}"><div class="tm">${lbl(a.slot_time)}</div><div class="bar" style="background:${a.employee?esc(a.employee.color):'var(--line)'}"></div>
+  $('l-tom').innerHTML=(D.tomorrow||[]).length?D.tomorrow.map(a=>`<div class="ap" data-ap="${a.id}"><div class="tm">${TL(a)}</div><div class="bar" style="background:${a.employee?esc(a.employee.color):'var(--line)'}"></div>
      <div class="inf"><b>${esc(a.customer.name)}</b><span>${a.reminder_sent_at?'✓ Recordatorio enviado':'Recordatorio pendiente'}${a.email_reminder_sent_at?' · ✓ correo automático':''}</span></div>
      <div class="rt"><button class="btn ${a.reminder_sent_at?'b-line':'b-gold'} b-sm" data-remind="${a.id}">${a.reminder_sent_at?'Reenviar':'Enviar recordatorio'}</button></div></div>`).join(''):'<p class="empty">No hay limpiezas confirmadas para mañana.</p>';
   const p=(D.pending||[]).slice(0,4);
   $('l-pend').innerHTML=p.length?p.map(a=>apRow(a,{date:1})).join(''):'<p class="empty">No hay solicitudes nuevas. ¡Todo al día!</p>';
 }
 
+function petInfo(a){
+  if(!isPet(a))return '';const d=a.details||{};
+  const it=[['Caminata',d.walk],['Salud / medicinas',d.medical],['Contacto de emergencia',[d.emergency_name,d.emergency_phone].filter(Boolean).join(' · ')],['Veterinario',d.vet]];
+  return it.filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span>${esc(x[1])}</div>`).join('')+(d.meet_greet_ack?'<div><span>Meet-and-greet</span>Aceptado por el cliente</div>':'');
+}
 function detailsTxt(a){
   const d=a.details||{},x=[];
+  if(d.pets!=null)x.push(`${d.pets} ${d.pets==1?'mascota':'mascotas'}${d.pet_names?': '+d.pet_names:''}`,[d.breed,d.age,d.weight].filter(Boolean).join(' · '));
   if(d.bed!=null)x.push(`${d.bed===0?'Estudio':d.bed+' rec.'} · ${d.bath} baños`);
   if(d.dogs!=null)x.push(`${d.dogs} ${d.dogs==1?'perro':'perros'} · ${String(d.dog_size||'').split(' (')[0]}`);
   if(d.space)x.push(d.space);
@@ -410,12 +424,13 @@ function detailsTxt(a){
 function renderReq(){
   const L=D.pending||[];
   $('reqList').innerHTML=L.length?L.map(a=>{const c=a.customer,d=a.details||{};return `<div class="req">
-    <div class="req-h"><div><b>${esc(c.name)}${c.company?' · '+esc(c.company):''}</b><small>#${a.folio} · recibida ${new Date(a.created_at).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</small></div><span class="pill p-pending">Por cotizar</span></div>
+    <div class="req-h"><div><b>${esc(c.name)}${c.company?' · '+esc(c.company):''}</b><small>#${num(a.folio)} · recibida ${new Date(a.created_at).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</small></div><span class="pill p-pending">Por cotizar</span></div>
     <div class="kv">
       <div><span>Servicio</span>${SVC[a.service]}</div>
-      <div><span>Fecha</span>${fESs(a.day)} · ${lbl(a.slot_time)}</div>
+      <div><span>Fecha</span>${fESs(a.day)}${rangeES(a)} · ${TL(a)}</div>
       <div><span>Frecuencia</span>${FQ[a.frequency]}</div>
-      <div><span>Espacio</span>${esc(detailsTxt(a))||'—'}</div>
+      <div><span>${isPet(a)?'Mascota':'Espacio'}</span>${esc(detailsTxt(a))||'—'}</div>
+      ${petInfo(a)}
       ${(d.extras||[]).length?`<div><span>Extras</span>${esc(d.extras.join(', '))}</div>`:''}
       <div><span>Dirección</span>${esc(c.address)}, ${esc(c.zip)}</div>
       <div><span>Contacto</span>${phoneFmt(c.phone)}<br>${esc(c.email)}</div>
@@ -455,11 +470,11 @@ function wireSend(phone,ta,after){
   });
 }
 const T={
-  confirm:(a,price)=>`Hi ${first(a.customer.name)}! This is Bii Cleaning Co. Your ${SVC[a.service]} is confirmed for ${fEN(a.day)} at ${lbl(a.slot_time)}. Your price is ${money(price)}${a.frequency!=='once'?' per visit,'+FQ_EN[a.frequency]:''}. Booking #${a.folio}.\n\nReply to this message if you have any questions. Thank you for choosing Bii!`,
-  remind:a=>`Hi ${first(a.customer.name)}! Friendly reminder from Bii Cleaning Co.: your ${SVC[a.service]} is tomorrow, ${fEN(a.day)} at ${lbl(a.slot_time)}. See you soon!`,
-  decline:a=>`Hi ${first(a.customer.name)}, this is Bii Cleaning Co. Thank you for your request! Unfortunately we're not able to take ${fEN(a.day)} at ${lbl(a.slot_time)}. Would another day work for you? Reply here and we'll find a time.`,
-  moved:a=>`Hi ${first(a.customer.name)}, this is Bii Cleaning Co. Your appointment has been moved to ${fEN(a.day)} at ${lbl(a.slot_time)}. Booking #${a.folio}. Reply if you have any questions!`,
-  cancel:a=>`Hi ${first(a.customer.name)}, this is Bii Cleaning Co. Your ${SVC[a.service]} on ${fEN(a.day)} at ${lbl(a.slot_time)} has been cancelled. Reply here if you'd like to reschedule.`
+  confirm:(a,price)=>`Hi ${first(a.customer.name)}! This is Bii Cleaning Co. Your ${SVC[a.service]} is confirmed for ${fEN(a.day)}${rangeEN(a)} ${TLEN(a)}. Your price is ${money(price)}${a.frequency!=='once'?' per visit,'+FQ_EN[a.frequency]:''}. Booking #${num(a.folio)}.\n\nReply to this message if you have any questions. Thank you for choosing Bii!`,
+  remind:a=>`Hi ${first(a.customer.name)}! Friendly reminder from Bii Cleaning Co.: your ${SVC[a.service]} is tomorrow, ${fEN(a.day)} ${TLEN(a)}. See you soon!`,
+  decline:a=>`Hi ${first(a.customer.name)}, this is Bii Cleaning Co. Thank you for your request! Unfortunately we're not able to take ${fEN(a.day)}${rangeEN(a)} ${TLEN(a)}. Would another day work for you? Reply here and we'll find a time.`,
+  moved:a=>`Hi ${first(a.customer.name)}, this is Bii Cleaning Co. Your appointment has been moved to ${fEN(a.day)}${rangeEN(a)} ${TLEN(a)}. Booking #${num(a.folio)}. Reply if you have any questions!`,
+  cancel:a=>`Hi ${first(a.customer.name)}, this is Bii Cleaning Co. Your ${SVC[a.service]} on ${fEN(a.day)}${rangeEN(a)} ${TLEN(a)} has been cancelled. Reply here if you'd like to reschedule.`
 };
 
 // ---------- modals ----------
@@ -470,7 +485,7 @@ const empOpts=sel=>`<option value="">Sin asignar</option>`+EMP.map(e=>`<option v
 
 function confirmModal(a){
   const prefWA=/whatsapp/i.test(a.via||'');
-  modal(`<h3>Cotizar y confirmar</h3><p class="note">${esc(a.customer.name)} · ${SVC[a.service]} · ${fESs(a.day)} ${lbl(a.slot_time)}${a.frequency!=='once'?' · '+FQ[a.frequency]:''}</p>
+  modal(`<h3>Cotizar y confirmar</h3><p class="note">${esc(a.customer.name)} · ${SVC[a.service]} · ${fESs(a.day)}${rangeES(a)} ${TL(a)}${a.frequency!=='once'?' · '+FQ[a.frequency]:''}</p>
    <div class="sec"><div class="row">
      <div class="fld"><label for="m-price">Precio (USD)${a.frequency!=='once'?' por visita':''}</label><input id="m-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="180"></div>
      <div class="fld"><label for="m-emp">Asignar a</label><select id="m-emp">${empOpts(a.employee_id)}</select></div></div>
@@ -500,7 +515,7 @@ function declineModal(a){
   $('m-only').onclick=go;
 }
 function remindModal(a){
-  modal(`<h3>Recordatorio</h3><p class="note">${esc(a.customer.name)} · mañana ${lbl(a.slot_time)}</p>
+  modal(`<h3>Recordatorio</h3><p class="note">${esc(a.customer.name)} · mañana · ${TL(a)}</p>
    <div class="sec"><div class="msgbox"><textarea id="m-msg"></textarea></div>${sendBtns(/whatsapp/i.test(a.via||''))}</div>`);
   const ta=$('m-msg');ta.value=T.remind(a);
   wireSend(a.customer.phone,ta,async()=>{await A('admin_mark_reminded',{p_id:a.id});load();setTimeout(closeM,400);return true});
@@ -509,11 +524,11 @@ function remindModal(a){
 function openAppt(a){
   if(!a)return;
   const c=a.customer,addr=encodeURIComponent(`${c.address||''} ${c.zip||''}`);
-  modal(`<h3>${esc(c.name)}</h3><p class="note">#${a.folio} · <span class="pill p-${a.status}">${ST[a.status]}</span>${a.series_id?' <span class="pill p-rec">'+FQ[a.frequency]+'</span>':''}</p>
+  modal(`<h3>${esc(c.name)}</h3><p class="note">#${num(a.folio)} · <span class="pill p-${a.status}">${ST[a.status]}</span>${a.series_id?' <span class="pill p-rec">'+FQ[a.frequency]+'</span>':''}</p>
    ${a.blocked?'<div class="warnbox">Esta cita cae en un día que tienes bloqueado.</div>':''}
    <div class="sec"><div class="kv" style="margin:0">
-     <div><span>Servicio</span>${SVC[a.service]}</div><div><span>Fecha</span>${fES(a.day)}<br>${lbl(a.slot_time)}</div>
-     <div><span>Espacio</span>${esc(detailsTxt(a))||'—'}</div>${(a.details?.extras||[]).length?`<div><span>Extras</span>${esc(a.details.extras.join(', '))}</div>`:''}
+     <div><span>Servicio</span>${SVC[a.service]}</div><div><span>Fecha</span>${fES(a.day)}${rangeES(a)}<br>${TL(a)}</div>
+     <div><span>${isPet(a)?'Mascota':'Espacio'}</span>${esc(detailsTxt(a))||'—'}</div>${petInfo(a)}${(a.details?.extras||[]).length?`<div><span>Extras</span>${esc(a.details.extras.join(', '))}</div>`:''}
      <div><span>Dirección</span>${esc(c.address||'—')}${c.zip?', '+esc(c.zip):''}</div><div><span>Teléfono</span>${phoneFmt(c.phone)}</div><div><span>Correo</span>${esc(c.email||'—')}</div>
    </div>
    ${a.client_notes?`<p class="note" style="margin-top:.6rem">Nota del cliente: “${esc(a.client_notes)}”</p>`:''}
@@ -609,7 +624,7 @@ function renderWeek(){
     h+=`<div class="dcol${ds===D.today?' today':''}${blk[ds]?' blk':''}${!L.length&&!blk[ds]&&ds!==D.today?' emptyday':''}">
       <div class="dh"><b>${DOW[d.getDay()]} ${d.getDate()}</b><span>${L.length?L.length+'':''}</span></div>
       ${blk[ds]?`<div class="blknote">⛔ ${esc(blk[ds])}</div>`:''}
-      <div class="dbody">${L.map(a=>`<div class="ev ${a.status}" data-ap="${a.id}" style="${a.employee&&a.status!=='pending'?'border-left-color:'+esc(a.employee.color):''}"><b>${lbl(a.slot_time)} · ${esc(first(a.customer.name))}</b>${SVC[a.service]}${a.status==='pending'?'<br><i>Por cotizar</i>':a.employee?'<br>'+esc(a.employee.name):''}</div>`).join('')}</div></div>`;
+      <div class="dbody">${L.map(a=>`<div class="ev ${a.status}" data-ap="${a.id}" style="${a.employee&&a.status!=='pending'?'border-left-color:'+esc(a.employee.color):''}"><b>${TL(a)} · ${esc(first(a.customer.name))}</b>${SVC[a.service]}${a.status==='pending'?'<br><i>Por cotizar</i>':a.employee?'<br>'+esc(a.employee.name):''}</div>`).join('')}</div></div>`;
   }
   $('week').innerHTML=h;
 }
