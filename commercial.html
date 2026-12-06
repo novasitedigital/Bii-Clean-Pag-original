@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commercial Cleaning · Bii Cleaning Co.</title>
+<meta name="description" content="Commercial cleaning for offices, retail and professional spaces in Carmel, Zionsville, Westfield, Noblesville, Whitestown and North Indianapolis. Insured and background-checked team.">
+<link rel="icon" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E1A3A;--navy-2:#16264F;--gold:#D8B987;--gold-d:#A8874F;--ink:#16213A;--muted:#5F6678;--line:#E1E4EA;--bg:#F5F6F8;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;border-radius:8px;padding:.9rem 1.6rem;font-weight:500;font-size:.96rem;border:1.5px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.b-gold{background:var(--gold);color:var(--navy)}.b-gold:hover{background:#e4c897}
+.b-navy{background:var(--navy);color:#fff}.b-navy:hover{background:var(--navy-2)}
+.b-line{border-color:rgba(255,255,255,.45);color:#fff}.b-line:hover{background:rgba(255,255,255,.08)}
+.b-ghost{border-color:var(--line);color:var(--navy)}.b-ghost:hover{border-color:var(--navy)}
+.lbl{display:block;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold-d)}
+.h2{font-weight:600;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.12;letter-spacing:-.01em;color:var(--navy);margin:.7rem 0 .7rem}
+.sub{color:var(--muted);max-width:620px;font-size:1.04rem}
+section{padding:90px 0}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid rgba(216,185,135,.18)}
+.nav{height:84px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav .logo img{height:50px;width:auto}
+.menu{display:flex;gap:1.8rem;list-style:none;font-size:.95rem}
+.menu a{color:rgba(255,255,255,.82);padding:.4rem 0;border-bottom:2px solid transparent;transition:.2s}
+.menu a:hover,.menu a.on{color:#fff;border-color:var(--gold)}
+.nav-r{display:flex;align-items:center;gap:.8rem}
+.burger{display:none;width:44px;height:44px;border-radius:8px;border:1.5px solid rgba(255,255,255,.35);background:transparent;place-items:center;cursor:pointer}
+.burger svg{width:20px;height:20px;stroke:#fff}
+.mnav{display:none;background:var(--navy);padding:4px 24px 22px;flex-direction:column}
+.mnav a{padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.1);color:#fff}
+.mnav .btn{margin-top:1rem;border-bottom:0}
+.mnav.open{display:flex}
+
+/* HERO */
+.hero{position:relative;color:#fff;background:#1d2740 url('https://images.unsplash.com/photo-1715593949345-50d3304cff4b?auto=format&fit=crop&w=2000&q=70') center/cover;padding:0}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,26,58,.94) 0%,rgba(14,26,58,.82) 50%,rgba(14,26,58,.45) 100%)}
+.hero .wrap{position:relative;padding-top:100px;padding-bottom:100px}
+.back{display:inline-flex;align-items:center;gap:.4rem;font-size:.88rem;color:rgba(255,255,255,.7);margin-bottom:2rem}
+.back:hover{color:#fff}.back svg{width:16px;height:16px}
+.hero .lbl{color:var(--gold)}
+.hero h1{font-weight:600;font-size:clamp(2.4rem,5vw,4rem);line-height:1.05;letter-spacing:-.015em;margin:1rem 0 1.2rem;max-width:760px}
+.hero p{font-size:1.12rem;font-weight:300;color:rgba(255,255,255,.85);max-width:560px}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2.2rem}
+
+/* TRUST BAR */
+.trust{background:var(--bg);border-bottom:1px solid var(--line);padding:0}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr)}
+.t{display:flex;gap:.9rem;align-items:center;padding:1.6rem 1.2rem;border-right:1px solid var(--line)}
+.t:last-child{border-right:0}
+.t svg{width:30px;height:30px;stroke:var(--navy);fill:none;stroke-width:1.5;flex-shrink:0}
+.t b{display:block;font-weight:600;color:var(--navy);font-size:.95rem;line-height:1.25}
+.t span{font-size:.82rem;color:var(--muted)}
+
+/* SERVICES */
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:2.6rem}
+.sv{border:1px solid var(--line);border-radius:12px;padding:1.6rem 1.5rem;display:flex;flex-direction:column;transition:.2s}
+.sv:hover{border-color:var(--navy)}
+.sv .n{font-size:.8rem;font-weight:600;color:var(--gold-d);letter-spacing:.1em}
+.sv h3{font-weight:600;font-size:1.2rem;color:var(--navy);margin:.5rem 0 .5rem}
+.sv p{font-size:.93rem;color:var(--muted);flex:1;margin-bottom:1.2rem}
+.sv a{font-weight:500;font-size:.92rem;color:var(--navy);display:inline-flex;gap:.4rem;align-items:center}
+.sv a svg{width:16px;height:16px;transition:.2s}.sv a:hover svg{transform:translateX(3px)}
+
+/* SPACES */
+.spaces{background:var(--navy);color:#fff}
+.spaces .h2{color:#fff}.spaces .sub{color:rgba(255,255,255,.72)}
+.spgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden;margin-top:2.6rem}
+.sp{background:var(--navy);padding:1.6rem 1.3rem;display:flex;flex-direction:column;gap:.8rem}
+.sp svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.4}
+.sp b{font-weight:500}
+
+/* ASSURANCE */
+.assure{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.alist{display:flex;flex-direction:column;gap:14px}
+.ai{display:flex;gap:1rem;border:1px solid var(--line);border-radius:12px;padding:1.3rem 1.4rem}
+.ai svg{width:30px;height:30px;stroke:var(--gold-d);fill:none;stroke-width:1.5;flex-shrink:0}
+.ai b{display:block;color:var(--navy);font-weight:600}
+.ai span{font-size:.93rem;color:var(--muted)}
+
+/* PROCESS */
+.process{background:var(--bg)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:2.6rem;counter-reset:p}
+.ps{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.5rem 1.4rem}
+.ps::before{counter-increment:p;content:"0" counter(p);display:block;font-weight:600;color:var(--gold-d);font-size:.9rem;letter-spacing:.08em;margin-bottom:.7rem}
+.ps b{display:block;color:var(--navy);font-weight:600;margin-bottom:.3rem}
+.ps span{font-size:.92rem;color:var(--muted)}
+
+/* CTA */
+.cta-b{background:var(--navy);border-radius:14px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:2rem;color:#fff}
+.cta-b h2{font-weight:600;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.15;max-width:560px}
+.cta-b p{color:rgba(255,255,255,.72);margin-top:.5rem}
+.cta-b .acts{display:flex;gap:.7rem;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;font-size:.93rem;margin-top:90px}
+.ft{display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:center;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ft .logo img{height:58px;width:auto}
+.fnav{display:flex;gap:2rem;flex-wrap:wrap;justify-content:flex-end}
+.fnav a:hover{color:var(--gold)}
+.fc{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;padding:22px 0 6px}
+.fc a:hover{color:var(--gold)}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem;color:rgba(255,255,255,.5);margin-top:14px}
+.fb a{color:var(--gold)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1020px){
+  .menu{display:none}.nav-r .btn{display:none}.burger{display:grid}
+  .tgrid{grid-template-columns:1fr 1fr}.t:nth-child(2){border-right:0}.t:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .sgrid,.pgrid{grid-template-columns:1fr 1fr}
+  .spgrid{grid-template-columns:repeat(3,1fr)}
+  .assure{grid-template-columns:1fr;gap:30px}
+  .cta-b{flex-direction:column;align-items:flex-start;padding:40px}
+  .ft{grid-template-columns:1fr;justify-items:center;text-align:center}.fnav{justify-content:center}
+}
+@media(max-width:640px){
+  section{padding:70px 0}
+  .nav{height:72px}.nav .logo img{height:42px}
+  .hero .wrap{padding-top:60px;padding-bottom:70px}
+  .tgrid{grid-template-columns:1fr}.t{border-right:0;border-bottom:1px solid var(--line)}.t:last-child{border-bottom:0}
+  .sgrid,.pgrid{grid-template-columns:1fr}
+  .spgrid{grid-template-columns:1fr 1fr}
+  .cta-b{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="index.html" class="logo" aria-label="Bii Cleaning Co."><img src="assets/logo-h.png" alt="Bii Cleaning Co."></a>
+    <ul class="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="commercial.html" class="on">Commercial</a></li>
+      <li><a href="index.html#dogs">Dog Sitting</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#reviews">Reviews</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="btn b-gold" href="index.html?svc=com#book">Request a Quote</a>
+      <button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav">
+    <a href="index.html">Home</a><a href="index.html#services">Services</a><a href="commercial.html">Commercial</a><a href="index.html#dogs">Dog Sitting</a><a href="index.html#about">About</a><a href="index.html#reviews">Reviews</a><a href="index.html#contact">Contact</a>
+    <a class="btn b-gold" href="index.html?svc=com#book">Request a Quote</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to home</a>
+    <span class="lbl">Commercial Cleaning</span>
+    <h1>Professional cleaning for the spaces where you do business.</h1>
+    <p>Offices, retail and professional spaces in the Indianapolis area. Consistent results, scheduled around your hours.</p>
+    <div class="hero-btns">
+      <a class="btn b-gold" href="index.html?svc=com#book">Request a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn b-line" href="tel:+13179700156">Call (317) 970-0156</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="wrap tgrid">
+    <div class="t"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Insured &amp; Background Checked</b><span>Every team member</span></div></div>
+    <div class="t"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><b>After-Hours Service</b><span>No disruption to your team</span></div></div>
+    <div class="t"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div><b>Recurring Plans</b><span>Weekly, biweekly or monthly</span></div></div>
+    <div class="t"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><div><b>Custom Quotes</b><span>Based on your space and scope</span></div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="rv">
+      <span class="lbl">Services</span>
+      <h2 class="h2">Commercial services</h2>
+      <p class="sub">Select a service to request a quote. We review your space and scope and send a custom proposal before any work is scheduled.</p>
+    </div>
+    <div class="sgrid rv">
+      <div class="sv"><span class="n">01</span><h3>Office Cleaning</h3><p>Desks, kitchens, restrooms and floors, kept clean and ready for your team and clients.</p><a href="index.html?svc=off#book">Request a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="sv"><span class="n">02</span><h3>Commercial Cleaning</h3><p>Retail stores, studios and common areas, maintained to a consistent standard.</p><a href="index.html?svc=com#book">Request a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="sv"><span class="n">03</span><h3>Post-Construction</h3><p>Dust and debris removal after a build or remodel, so the space is ready to open.</p><a href="index.html?svc=post#book">Request a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="sv"><span class="n">04</span><h3>Recurring Service Plans</h3><p>Weekly, every 2 weeks or monthly, on the same day and time.</p><a href="index.html?svc=off#book">Request a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPACES -->
+<section class="spaces">
+  <div class="wrap">
+    <div class="rv">
+      <span class="lbl" style="color:var(--gold)">Spaces We Serve</span>
+      <h2 class="h2">Built for business environments</h2>
+    </div>
+    <div class="spgrid rv">
+      <div class="sp"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h2M14 6h2M8 10h2M14 10h2M8 14h2M14 14h2"/></svg><b>Offices</b></div>
+      <div class="sp"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg><b>Retail stores</b></div>
+      <div class="sp"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg><b>Medical &amp; dental offices</b></div>
+      <div class="sp"><svg viewBox="0 0 24 24"><path d="M7 2v9M4 2v5a3 3 0 0 0 6 0V2M7 11v11M17 2c-2 0-3 2-3 5s1 5 3 5v10"/></svg><b>Restaurants</b></div>
+      <div class="sp"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><b>Gyms &amp; studios</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSURANCE -->
+<section>
+  <div class="wrap assure">
+    <div class="rv">
+      <span class="lbl">Accountability</span>
+      <h2 class="h2">A team you can trust with access to your facility</h2>
+      <p class="sub">Commercial spaces often require keys, alarm codes and after-hours access. We take that responsibility seriously.</p>
+    </div>
+    <div class="alist rv">
+      <div class="ai"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg><div><b>Insured</b><span>Our services are covered by insurance.</span></div></div>
+      <div class="ai"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><div><b>Background checked</b><span>Every team member is background checked.</span></div></div>
+      <div class="ai"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div><b>Consistent standard</b><span>The same scope and quality on every visit.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="wrap">
+    <div class="rv">
+      <span class="lbl">How It Works</span>
+      <h2 class="h2">From request to recurring service</h2>
+    </div>
+    <div class="pgrid rv">
+      <div class="ps"><b>Submit your request</b><span>Type of space, approximate size and any extras.</span></div>
+      <div class="ps"><b>Receive a custom quote</b><span>Pricing based on your scope, sent by text or WhatsApp.</span></div>
+      <div class="ps"><b>Confirm your schedule</b><span>Choose the day, time and frequency that fit your hours.</span></div>
+      <div class="ps"><b>Ongoing service</b><span>Same day and time on every recurring visit.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta-b rv">
+      <div>
+        <h2>Request a commercial cleaning quote</h2>
+        <p>Serving Carmel, Zionsville, Westfield, Noblesville, Whitestown and North Indianapolis.</p>
+      </div>
+      <div class="acts">
+        <a class="btn b-gold" href="index.html?svc=com#book">Request a Quote</a>
+        <a class="btn b-line" href="mailto:office@biicleaning.com">office@biicleaning.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <a href="index.html" class="logo"><img src="assets/logo-h.png" alt="Bii Cleaning Co."></a>
+      <nav class="fnav"><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="commercial.html">Commercial</a><a href="index.html#dogs">Dog Sitting</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+    </div>
+    <div class="fc"><a href="tel:+13179700156">(317) 970-0156</a><a href="mailto:office@biicleaning.com">office@biicleaning.com</a><span>Mon–Fri · 7am–7pm</span></div>
+    <div class="fb"><span>© <span id="yr"></span> Bii Cleaning Co. All rights reserved.</span><span>Website by <a href="#">NovaSite Digital</a></span></div>
+  </div>
+</footer>
+
+<script>
+const mn=document.getElementById('mnav');
+document.getElementById('burger').onclick=()=>mn.classList.toggle('open');
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
