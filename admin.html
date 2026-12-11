@@ -93,6 +93,61 @@ main{padding:28px 32px 100px;max-width:1180px;width:100%}
 .kv span{display:block;font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .acts{display:flex;gap:.5rem;flex-wrap:wrap}
 
+/* MONTH CALENDAR */
+.mcal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;margin-top:16px;align-items:start}
+.mcal{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(14,26,58,.06)}
+.mhead{display:flex;align-items:center;gap:.6rem;margin-bottom:14px}
+.mhead b{font-family:var(--serif);font-size:1.7rem;color:var(--navy);font-weight:600;margin-right:auto}
+.mnav{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:1.1rem;cursor:pointer;display:grid;place-items:center}
+.mnav:hover{border-color:var(--navy)}
+.mdow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.mdow span{font-size:.78rem;color:var(--muted);padding-left:6px}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.mday{position:relative;min-width:0;min-height:104px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:8px 8px 6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+.mday:hover{border-color:var(--gold-d)}
+.mday .n{font-size:1.15rem;font-weight:500;color:var(--navy);line-height:1;margin-bottom:4px}
+.mday.out{opacity:.4}
+.mday.today{background:#fff;border:2px solid var(--gold)}
+.mday.today .n{color:var(--gold-d)}
+.mday.sel{background:var(--navy);border-color:var(--navy);box-shadow:0 8px 20px rgba(14,26,58,.25)}
+.mday.sel .n,.mday.sel .mchip,.mday.sel .more{color:#fff}
+.mday.blk{background:repeating-linear-gradient(135deg,#fff,#fff 7px,#f3ece0 7px,#f3ece0 14px)}
+.mday.blk .bl{font-size:.68rem;color:var(--bad)}
+.mday.sel.blk{background:var(--navy)}
+.mday.off{background:#fbfaf7}
+.mchip{display:flex;align-items:center;gap:5px;font-size:.72rem;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mchip i{flex:0 0 7px;height:7px;border-radius:50%;background:var(--gold)}
+.mchip.pending i{background:#E0A526}.mchip.completed i{background:var(--info)}
+.mchip span{overflow:hidden;text-overflow:ellipsis}
+.mchip b{font-weight:600}
+.more{font-size:.7rem;color:var(--muted);padding-left:12px}
+.dots{display:none;gap:3px;flex-wrap:wrap}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.dots i.pending{background:#E0A526}
+.mday.sel .dots i{box-shadow:0 0 0 1px #fff}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;margin-top:14px;font-size:.78rem;color:var(--muted)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.35rem;vertical-align:1px}
+.dpanel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;position:sticky;top:18px;box-shadow:0 10px 30px rgba(14,26,58,.06)}
+.dpanel h3{font-family:var(--serif);font-weight:600;font-size:1.45rem;color:var(--navy);line-height:1.15}
+.dpanel .sub{font-size:.84rem;color:var(--muted);margin:.2rem 0 .9rem}
+.dpanel .ap{margin-bottom:0;gap:10px}
+.dpanel .ap .tm{width:66px;font-size:.86rem}
+.dpanel .empty{font-size:.9rem;color:var(--muted);padding:1rem 0}
+.dpanel .btn{width:100%;justify-content:center;margin-top:.6rem}
+@media(max-width:1100px){.mcal-wrap{grid-template-columns:1fr}.dpanel{position:static}}
+@media(max-width:760px){
+  .mcal{padding:12px;border-radius:18px}
+  .mhead{flex-wrap:wrap}
+  .mhead b{font-size:1.35rem;width:100%}
+  .mhead select{flex:1;min-width:0}
+  .mcal-wrap,.mcal,.dpanel{min-width:0;max-width:100%}
+  .mgrid,.mdow{gap:4px}
+  .mdow span{padding-left:0;text-align:center;font-size:.7rem}
+  .mday{min-height:54px;padding:6px 4px;align-items:center;border-radius:10px}
+  .mday .n{font-size:.95rem;margin-bottom:2px}
+  .mchip,.more,.mday .bl{display:none}
+  .dots{display:flex;justify-content:center}
+}
 /* CALENDAR */
 .weekbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .weekbar b{font-family:var(--serif);font-size:1.3rem;color:var(--navy);min-width:220px;text-align:center}
@@ -228,16 +283,23 @@ main{padding:28px 32px 100px;max-width:1180px;width:100%}
 
       <!-- CALENDAR -->
       <section data-view="cal" class="hidden">
-        <div class="top"><div><h2>Calendario</h2><p>Toca una cita para ver detalles, moverla o asignarla.</p></div>
+        <div class="top"><div><h2>Calendario</h2><p>Toca un día para ver sus citas. Toca una cita para verla, moverla o asignarla.</p></div>
           <button class="btn b-navy" data-new><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nueva cita</button></div>
-        <div class="weekbar">
-          <button class="btn b-line b-sm" id="wPrev">‹ Anterior</button>
-          <b id="wLabel"></b>
-          <button class="btn b-line b-sm" id="wNext">Siguiente ›</button>
-          <button class="btn b-line b-sm" id="wToday">Hoy</button>
-          <select id="wEmp" style="width:auto;margin-left:auto"><option value="">Todo el equipo</option></select>
+        <div class="mcal-wrap">
+          <div class="mcal">
+            <div class="mhead">
+              <b id="mLabel"></b>
+              <select id="wEmp" style="width:auto;max-width:170px"><option value="">Todo el equipo</option></select>
+              <button class="btn b-line b-sm" id="mToday">Hoy</button>
+              <button class="mnav" id="mPrev" aria-label="Mes anterior">‹</button>
+              <button class="mnav" id="mNext" aria-label="Mes siguiente">›</button>
+            </div>
+            <div class="mdow"><span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span></div>
+            <div class="mgrid" id="mgrid"></div>
+            <div class="legend"><span><i style="background:var(--gold)"></i>Confirmada</span><span><i style="background:#E0A526"></i>Por cotizar</span><span><i style="background:var(--info)"></i>Completada</span><span><i style="background:var(--bad);border-radius:2px"></i>Día bloqueado</span></div>
+          </div>
+          <aside class="dpanel" id="dpanel"></aside>
         </div>
-        <div class="week" id="week"></div>
       </section>
 
       <!-- CUSTOMERS -->
@@ -359,27 +421,29 @@ let VIEW='home';
 function show(v){VIEW=v;document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('hidden',s.dataset.view!==v));
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   window.scrollTo(0,0);
-  if(v==='cus')loadCustomers();if(v==='set')loadSettings();if(v==='cal')renderWeek();}
+  if(v==='cus')loadCustomers();if(v==='set')loadSettings();if(v==='cal')renderMonth();}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go);const n=e.target.closest('[data-new]');if(n)newAppt()});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go);const n=e.target.closest('[data-new]');if(n)newAppt(n.dataset.new||'')});
 
 // ---------- data ----------
-let WEEK0=null;
+let MONTH0=null,SEL=null;
+const gridStart=()=>{const d=pd(MONTH0);d.setDate(1-d.getDay());return ks(d)};
 async function load(){
-  const from=WEEK0||D?.today, to=addD(from||ks(new Date()),6);
-  const f=from||ks(new Date());
   const today=D?.today||ks(new Date());
+  if(!MONTH0)MONTH0=today.slice(0,8)+'01';
+  const f=gridStart(),to=addD(f,41);
   const lo=f<today?f:today, hi=addD(today,7)>to?addD(today,7):to;
   D=await A('admin_dashboard',{p_from:lo,p_to:hi});
   EMP=D.employees||[];
-  if(!WEEK0)WEEK0=D.today;
-  renderHome();renderReq();if(VIEW==='cal')renderWeek();
+  if(!SEL)SEL=D.today;
+  renderHome();renderReq();if(VIEW==='cal')renderMonth();
   const n=D.stats.pending;$('nbadge').textContent=n;$('nbadge').classList.toggle('hidden',!n);
   $('wEmp').innerHTML='<option value="">Todo el equipo</option>'+EMP.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('');
 }
 async function start(){
   $('login').classList.add('hidden');$('app').classList.remove('hidden');
   try{await load()}catch(_){}
+  try{if(!SET){const r=await A('admin_settings');if(r&&!r.error)SET=r.settings||r}}catch(_){}
 }
 const mondayOf=s=>{const d=pd(s);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return ks(d)};
 
@@ -579,7 +643,7 @@ function followUp(a,text,title){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cust]');if(b)openCustomer(b.dataset.cust)});
 
 // ---------- new appointment ----------
-function newAppt(){
+function newAppt(day){
   const so=Object.entries(SVC).filter(([k])=>k!=='dog').map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
   modal(`<h3>Nueva cita</h3><p class="note">Para clientes que te contactan por teléfono o mensaje. Se guarda como confirmada.</p>
    <div class="sec"><h4>Cliente</h4><div class="row">
@@ -591,7 +655,7 @@ function newAppt(){
    <div class="sec"><h4>Limpieza</h4><div class="row">
      <div class="fld"><label for="n-svc">Servicio</label><select id="n-svc">${so}</select></div>
      <div class="fld"><label for="n-fq">Frecuencia</label><select id="n-fq">${Object.entries(FQ).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div></div>
-     <div class="row"><div class="fld"><label for="n-day">Fecha</label><input id="n-day" type="date" value="${addD(D.today,1)}"></div>
+     <div class="row"><div class="fld"><label for="n-day">Fecha</label><input id="n-day" type="date" value="${day||addD(D.today,1)}"></div>
      <div class="fld"><label for="n-time">Hora</label><input id="n-time" type="time" step="900" value="${(SET?.slots?.[0]?.t)||'08:00'}"></div></div>
      <div class="row"><div class="fld"><label for="n-price">Precio (USD)</label><input id="n-price" type="number" min="0" step="0.01"></div>
      <div class="fld"><label for="n-emp">Asignar a</label><select id="n-emp">${empOpts()}</select></div></div>
@@ -608,26 +672,51 @@ function newAppt(){
 }
 
 // ---------- calendar ----------
-$('wPrev').onclick=async()=>{WEEK0=addD(WEEK0,-7);await load();renderWeek()};
-$('wNext').onclick=async()=>{WEEK0=addD(WEEK0,7);await load();renderWeek()};
-$('wToday').onclick=async()=>{WEEK0=D.today;await load();renderWeek()};
-$('wEmp').onchange=renderWeek;
-function renderWeek(){
+const sTL=a=>{if(isPet(a)&&WIN[a.slot_time])return WIN[a.slot_time];let[h,m]=String(a.slot_time).split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return m?`${h}:${String(m).padStart(2,'0')}${ap==='AM'?'a':'p'}`:`${h} ${ap}`};
+const cap=t=>t.replace(/^./,c=>c.toUpperCase());
+const shiftM=n=>{const d=pd(MONTH0);d.setMonth(d.getMonth()+n,1);MONTH0=ks(d)};
+$('mPrev').onclick=async()=>{shiftM(-1);await load();renderMonth()};
+$('mNext').onclick=async()=>{shiftM(1);await load();renderMonth()};
+$('mToday').onclick=async()=>{MONTH0=D.today.slice(0,8)+'01';SEL=D.today;await load();renderMonth()};
+$('wEmp').onchange=()=>renderMonth();
+const onDay=(a,ds)=>a.day===ds||(a.end_day&&a.day<ds&&ds<=a.end_day);
+function dayList(ds){const fe=$('wEmp').value;return (D.range||[]).filter(a=>onDay(a,ds)&&(!fe||String(a.employee_id)===fe)).sort((x,y)=>x.slot_time.localeCompare(y.slot_time))}
+function renderMonth(){
   if(!D)return;
-  const end=addD(WEEK0,6);
-  $('wLabel').textContent=`${pd(WEEK0).toLocaleDateString('es-MX',{day:'numeric',month:'short'})} – ${pd(end).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})}`;
-  const fe=$('wEmp').value,blk=Object.fromEntries((D.blocked||[]).map(b=>[b.day,b.reason||'Bloqueado']));
+  $('mLabel').textContent=cap(pd(MONTH0).toLocaleDateString('es-MX',{month:'long',year:'numeric'}));
+  const blk=Object.fromEntries((D.blocked||[]).map(b=>[b.day,b.reason||'Bloqueado']));
+  const wd=(SET&&SET.work_days)||null, m=MONTH0.slice(0,7), g0=gridStart();
   let h='';
-  for(let i=0;i<7;i++){
-    const ds=addD(WEEK0,i),d=pd(ds);
-    const L=(D.range||[]).filter(a=>a.day===ds&&(!fe||String(a.employee_id)===fe)).sort((x,y)=>x.slot_time.localeCompare(y.slot_time));
-    h+=`<div class="dcol${ds===D.today?' today':''}${blk[ds]?' blk':''}${!L.length&&!blk[ds]&&ds!==D.today?' emptyday':''}">
-      <div class="dh"><b>${DOW[d.getDay()]} ${d.getDate()}</b><span>${L.length?L.length+'':''}</span></div>
-      ${blk[ds]?`<div class="blknote">⛔ ${esc(blk[ds])}</div>`:''}
-      <div class="dbody">${L.map(a=>`<div class="ev ${a.status}" data-ap="${a.id}" style="${a.employee&&a.status!=='pending'?'border-left-color:'+esc(a.employee.color):''}"><b>${TL(a)} · ${esc(first(a.customer.name))}</b>${SVC[a.service]}${a.status==='pending'?'<br><i>Por cotizar</i>':a.employee?'<br>'+esc(a.employee.name):''}</div>`).join('')}</div></div>`;
+  for(let i=0;i<42;i++){
+    const ds=addD(g0,i),d=pd(ds);
+    if(i===35&&ds.slice(0,7)!==m)break;
+    const L=dayList(ds),out=ds.slice(0,7)!==m,off=wd&&!wd.includes(d.getDay());
+    const cls=['mday',out?'out':'',ds===D.today?'today':'',ds===SEL?'sel':'',blk[ds]?'blk':'',off&&!L.length?'off':''].join(' ');
+    const chips=L.slice(0,3).map(a=>`<span class="mchip ${a.status}" data-ap="${a.id}"><i ${a.employee&&a.status!=='pending'?`style="background:${esc(a.employee.color)}"`:''}></i><span><b>${sTL(a)}</b> ${esc(first(a.customer.name))}</span></span>`).join('');
+    h+=`<button type="button" class="${cls}" data-day="${ds}" aria-label="${fES(ds)}${L.length?', '+L.length+' citas':''}">
+      <span class="n">${d.getDate()}</span>${blk[ds]?`<span class="bl">⛔ ${esc(blk[ds])}</span>`:''}${chips}${L.length>3?`<span class="more">+${L.length-3} más</span>`:''}
+      <span class="dots">${L.slice(0,4).map(a=>`<i class="${a.status}"></i>`).join('')}</span></button>`;
   }
-  $('week').innerHTML=h;
+  $('mgrid').innerHTML=h;
+  renderDayPanel();
 }
+function renderDayPanel(){
+  if(!SEL)SEL=D.today;
+  const L=dayList(SEL),blk=(D.blocked||[]).find(b=>b.day===SEL);
+  const total=L.filter(a=>a.status!=='pending').reduce((t,a)=>t+(Number(a.price)||0),0);
+  $('dpanel').innerHTML=`<h3>${cap(fES(SEL))}</h3>
+    <p class="sub">${SEL===D.today?'Hoy · ':''}${L.length?`${L.length} cita${L.length>1?'s':''}${total?' · '+money(total):''}`:'Sin citas'}${blk?' · Día bloqueado: '+esc(blk.reason||''):''}</p>
+    ${L.length?L.map(a=>apRow(a)).join(''):`<p class="empty">No hay citas este día.</p>`}
+    ${SEL>=D.today?`<button class="btn b-navy" data-new="${SEL}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nueva cita este día</button>`:''}`;
+}
+$('mgrid').addEventListener('click',e=>{
+  const c=e.target.closest('.mchip');if(c){const a=findAp(c.dataset.ap);if(a)openAppt(a);return}
+  const b=e.target.closest('[data-day]');if(!b)return;
+  SEL=b.dataset.day;
+  if(SEL.slice(0,7)!==MONTH0.slice(0,7)){MONTH0=SEL.slice(0,8)+'01';load().then(renderMonth);return}
+  renderMonth();
+  if(window.innerWidth<1100)$('dpanel').scrollIntoView({behavior:'smooth',block:'start'});
+});
 
 // ---------- customers ----------
 let cqT=null;$('cq').oninput=()=>{clearTimeout(cqT);cqT=setTimeout(loadCustomers,300)};
