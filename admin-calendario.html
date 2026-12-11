@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel (prueba calendario) · Bii Cleaning Co.</title>
+<link rel="icon" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E1A3A;--navy-2:#16264F;--gold:#D8B987;--gold-d:#A8874F;--cream:#F4F0E9;--bg:#F7F5F1;--ink:#16213A;--muted:#667085;--line:#E5DED2;
+  --ok:#1F7A45;--okb:#E3F3E8;--warn:#8A5A00;--warnb:#FFF1D6;--bad:#9B2C1F;--badb:#F8E3DF;--info:#25406E;--infob:#E6ECF7;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:999px;padding:.6rem 1.1rem;font-weight:500;font-size:.92rem;border:1.5px solid transparent;cursor:pointer;transition:.15s;white-space:nowrap;background:none}
+.btn svg{width:17px;height:17px}
+.b-navy{background:var(--navy);color:#fff}.b-navy:hover{background:var(--navy-2)}
+.b-gold{background:var(--gold);color:var(--navy)}.b-gold:hover{background:#e4c897}
+.b-line{border-color:var(--line);background:#fff;color:var(--navy)}.b-line:hover{border-color:var(--navy)}
+.b-red{border-color:#ecc7c0;background:#fff;color:var(--bad)}.b-red:hover{background:var(--badb)}
+.b-green{background:var(--ok);color:#fff}
+.b-sm{padding:.4rem .8rem;font-size:.84rem}
+.btn:disabled{opacity:.5;cursor:wait}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.65rem .85rem;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--navy)}
+label{display:block;font-size:.82rem;font-weight:500;color:var(--navy);margin-bottom:.3rem}
+.fld{margin-bottom:.9rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pill{font-family:var(--sans);display:inline-block;border-radius:999px;padding:.15rem .65rem;font-size:.76rem;font-weight:500;white-space:nowrap}
+.p-pending{background:var(--warnb);color:var(--warn)}.p-confirmed{background:var(--okb);color:var(--ok)}.p-completed{background:var(--infob);color:var(--info)}.p-cancelled{background:var(--badb);color:var(--bad)}
+.p-rec{background:var(--cream);color:var(--gold-d)}
+
+/* LOGIN */
+#login{min-height:100vh;display:grid;place-items:center;background:var(--navy);padding:24px}
+.lbox{width:100%;max-width:380px;text-align:center}
+.lbox img{width:190px;margin:0 auto 2rem}
+.lbox form{background:#fff;border-radius:22px;padding:1.8rem;text-align:left}
+.lbox h1{font-family:var(--serif);font-weight:600;color:var(--navy);font-size:1.7rem;margin-bottom:1rem}
+.lerr{color:var(--bad);font-size:.88rem;min-height:1.3em;margin:.3rem 0 .6rem}
+
+/* LAYOUT */
+#app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+#app>div{min-width:0}
+aside.side{background:var(--navy);color:#fff;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.side img{width:150px;margin:0 8px 28px}
+.nav{display:flex;flex-direction:column;gap:4px;flex:1}
+.nav button{display:flex;align-items:center;gap:.75rem;background:none;border:0;color:rgba(255,255,255,.75);padding:.75rem .9rem;border-radius:12px;cursor:pointer;font-size:.96rem;text-align:left;position:relative}
+.nav button svg{width:20px;height:20px;flex-shrink:0}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button.on{background:rgba(216,185,135,.16);color:#fff}
+.nav .badge{margin-left:auto;background:var(--gold);color:var(--navy);border-radius:999px;font-size:.72rem;font-weight:600;padding:.05rem .5rem}
+.side .out{background:none;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.75);border-radius:12px;padding:.6rem;cursor:pointer}
+main{padding:28px 32px 100px;max-width:1180px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:22px;flex-wrap:wrap}
+.top h2{font-family:var(--serif);font-weight:600;font-size:2.1rem;color:var(--navy);line-height:1.1}
+.top p{color:var(--muted);font-size:.92rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem}
+.card h3 .btn{font-family:var(--sans)}
+.card h3{font-family:var(--serif);font-weight:600;font-size:1.35rem;color:var(--navy);margin-bottom:.8rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid2>*,.stats>*,.week>*{min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}
+.stat span{font-size:.82rem;color:var(--muted)}
+.stat b{display:block;font-family:var(--sans);font-weight:500;font-size:1.8rem;color:var(--navy);line-height:1.1;margin-top:.2rem}
+.empty{color:var(--muted);font-size:.92rem;padding:.8rem 0}
+
+/* APPT ROW */
+.ap{display:flex;gap:12px;align-items:center;padding:.8rem .2rem;border-bottom:1px solid var(--line);cursor:pointer}
+.ap:last-child{border-bottom:0}
+.ap:hover{background:#FBFAF7}
+.ap .tm{width:74px;flex-shrink:0;font-weight:600;color:var(--navy);font-size:.92rem}
+.ap .tm small{display:block;font-weight:400;color:var(--muted);font-size:.76rem}
+.ap .bar{width:4px;align-self:stretch;border-radius:4px;background:var(--line);flex-shrink:0}
+.ap .inf{flex:1;min-width:0}
+.ap .inf b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap .inf span{font-size:.84rem;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap .rt{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;flex-shrink:0}
+.ap .rt em{font-style:normal;font-weight:600;color:var(--navy);font-size:.9rem}
+
+/* REQUEST CARD */
+.req{border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;background:#fff;margin-bottom:12px}
+.req-h{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+.req-h b{font-size:1.05rem;color:var(--navy)}
+.req-h small{color:var(--muted);display:block}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem 1rem;margin:.8rem 0;font-size:.9rem}
+.kv span{display:block;font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* MONTH CALENDAR */
+.mcal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;margin-top:16px;align-items:start}
+.mcal{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(14,26,58,.06)}
+.mhead{display:flex;align-items:center;gap:.6rem;margin-bottom:14px}
+.mhead b{font-family:var(--serif);font-size:1.7rem;color:var(--navy);font-weight:600;margin-right:auto}
+.mnav{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:1.1rem;cursor:pointer;display:grid;place-items:center}
+.mnav:hover{border-color:var(--navy)}
+.mdow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.mdow span{font-size:.78rem;color:var(--muted);padding-left:6px}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.mday{position:relative;min-width:0;min-height:104px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:8px 8px 6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+.mday:hover{border-color:var(--gold-d)}
+.mday .n{font-size:1.15rem;font-weight:500;color:var(--navy);line-height:1;margin-bottom:4px}
+.mday.out{opacity:.4}
+.mday.today{background:#fff;border:2px solid var(--gold)}
+.mday.today .n{color:var(--gold-d)}
+.mday.sel{background:var(--navy);border-color:var(--navy);box-shadow:0 8px 20px rgba(14,26,58,.25)}
+.mday.sel .n,.mday.sel .mchip,.mday.sel .more{color:#fff}
+.mday.blk{background:repeating-linear-gradient(135deg,#fff,#fff 7px,#f3ece0 7px,#f3ece0 14px)}
+.mday.blk .bl{font-size:.68rem;color:var(--bad)}
+.mday.sel.blk{background:var(--navy)}
+.mday.off{background:#fbfaf7}
+.mchip{display:flex;align-items:center;gap:5px;font-size:.72rem;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mchip i{flex:0 0 7px;height:7px;border-radius:50%;background:var(--gold)}
+.mchip.pending i{background:#E0A526}.mchip.completed i{background:var(--info)}
+.mchip span{overflow:hidden;text-overflow:ellipsis}
+.mchip b{font-weight:600}
+.more{font-size:.7rem;color:var(--muted);padding-left:12px}
+.dots{display:none;gap:3px;flex-wrap:wrap}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.dots i.pending{background:#E0A526}
+.mday.sel .dots i{box-shadow:0 0 0 1px #fff}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;margin-top:14px;font-size:.78rem;color:var(--muted)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.35rem;vertical-align:1px}
+.dpanel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;position:sticky;top:18px;box-shadow:0 10px 30px rgba(14,26,58,.06)}
+.dpanel h3{font-family:var(--serif);font-weight:600;font-size:1.45rem;color:var(--navy);line-height:1.15}
+.dpanel .sub{font-size:.84rem;color:var(--muted);margin:.2rem 0 .9rem}
+.dpanel .ap{margin-bottom:0;gap:10px}
+.dpanel .ap .tm{width:66px;font-size:.86rem}
+.dpanel .empty{font-size:.9rem;color:var(--muted);padding:1rem 0}
+.dpanel .btn{width:100%;justify-content:center;margin-top:.6rem}
+@media(max-width:1100px){.mcal-wrap{grid-template-columns:1fr}.dpanel{position:static}}
+@media(max-width:760px){
+  .mcal{padding:12px;border-radius:18px}
+  .mhead{flex-wrap:wrap}
+  .mhead b{font-size:1.35rem;width:100%}
+  .mhead select{flex:1;min-width:0}
+  .mcal-wrap,.mcal,.dpanel{min-width:0;max-width:100%}
+  .mgrid,.mdow{gap:4px}
+  .mdow span{padding-left:0;text-align:center;font-size:.7rem}
+  .mday{min-height:54px;padding:6px 4px;align-items:center;border-radius:10px}
+  .mday .n{font-size:.95rem;margin-bottom:2px}
+  .mchip,.more,.mday .bl{display:none}
+  .dots{display:flex;justify-content:center}
+}
+/* CALENDAR */
+.weekbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.weekbar b{font-family:var(--serif);font-size:1.3rem;color:var(--navy);min-width:220px;text-align:center}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:16px}
+.dcol{background:#fff;border:1px solid var(--line);border-radius:14px;min-height:160px;display:flex;flex-direction:column;overflow:hidden}
+.dcol.today{border-color:var(--gold)}
+.dcol.blk{background:repeating-linear-gradient(135deg,#fff,#fff 8px,#f6f1e8 8px,#f6f1e8 16px)}
+.dh{padding:.55rem .7rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.dh b{font-size:.86rem;color:var(--navy)}
+.dh span{font-size:.75rem;color:var(--muted)}
+.dcol.today .dh{background:var(--cream)}
+.dbody{padding:6px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ev{border-radius:10px;padding:.45rem .55rem;font-size:.8rem;cursor:pointer;border-left:4px solid var(--gold);background:var(--bg);line-height:1.3}
+.ev b{display:block;font-size:.8rem}
+.ev.pending{background:var(--warnb);border-left-color:#E0A526}
+.ev.completed{opacity:.6}
+.blknote{font-size:.74rem;color:var(--gold-d);padding:0 .7rem .5rem}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th{text-align:left;font-weight:500;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:.5rem;border-bottom:1px solid var(--line)}
+.tbl td{padding:.75rem .5rem;border-bottom:1px solid var(--line)}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#FBFAF7}
+
+/* SETTINGS */
+.days7{display:flex;gap:6px;flex-wrap:wrap}
+.days7 label{display:flex;align-items:center;gap:.4rem;border:1.5px solid var(--line);border-radius:12px;padding:.5rem .8rem;cursor:pointer;margin:0;font-weight:400}
+.days7 input{width:auto;accent-color:var(--navy)}
+.days7 label:has(input:checked){border-color:var(--navy);background:var(--cream)}
+.slotrow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px;align-items:end}
+.chiplist{display:flex;flex-wrap:wrap;gap:8px;margin-top:.6rem}
+.chip{display:flex;align-items:center;gap:.5rem;background:var(--cream);border-radius:999px;padding:.35rem .5rem .35rem .9rem;font-size:.88rem}
+.chip button{border:0;background:#fff;border-radius:50%;width:24px;height:24px;cursor:pointer}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:.4rem}
+
+/* MODAL */
+.ov{position:fixed;inset:0;background:rgba(14,26,58,.45);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
+.md{background:#fff;border-radius:22px;width:100%;max-width:620px;padding:1.5rem 1.6rem;position:relative;animation:pop .2s}
+@keyframes pop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.md h3{font-family:var(--serif);font-weight:600;font-size:1.7rem;color:var(--navy);margin-bottom:.2rem;padding-right:40px}
+.md .x{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.2rem}
+.md .sec{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}
+.md .sec h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-d);margin-bottom:.6rem;font-weight:500}
+.contact{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.msgbox{background:var(--bg);border-radius:12px;padding:.2rem}
+.msgbox textarea{border:0;background:transparent;min-height:120px;resize:vertical}
+.note{font-size:.84rem;color:var(--muted)}
+.warnbox{background:var(--warnb);color:var(--warn);border-radius:12px;padding:.6rem .8rem;font-size:.88rem;margin-top:.6rem}
+
+/* TOAST */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:999px;padding:.7rem 1.3rem;z-index:99;font-size:.92rem;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+/* MOBILE */
+.mtop{display:none}
+@media(max-width:900px){
+  #app{grid-template-columns:1fr}
+  aside.side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:60;flex-direction:row}
+  .side img,.side .out{display:none}
+  .nav{flex-direction:row;justify-content:space-around;gap:0}
+  .nav button{flex-direction:column;gap:.15rem;font-size:.68rem;padding:.45rem .3rem;flex:1;align-items:center}
+  .nav .badge{position:absolute;top:2px;right:18%;margin:0;font-size:.62rem}
+  .mtop{display:flex;justify-content:space-between;align-items:center;background:var(--navy);padding:12px 16px}
+  .mtop img{height:34px}
+  .mtop button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:.35rem .8rem;font-size:.82rem}
+  main{padding:18px 14px 110px}
+  .top h2{font-size:1.7rem}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .week{grid-template-columns:1fr}
+  .dcol{min-height:0}
+  .dcol.emptyday{display:none}
+  .row{grid-template-columns:1fr}
+  .tbl .hm{display:none}
+  .md{padding:1.3rem 1.1rem}
+  .ap .rt .btn{white-space:normal;text-align:center;max-width:110px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login">
+  <div class="lbox">
+    <img src="assets/logo-stack.png" alt="Bii Cleaning Co.">
+    <form id="lform">
+      <h1>Panel de administración</h1>
+      <div class="fld"><label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <div class="lerr" id="lerr"></div>
+      <button class="btn b-navy" style="width:100%" type="submit" id="lbtn">Entrar</button>
+    </form>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <aside class="side">
+    <img src="assets/logo-h.png" alt="Bii Cleaning Co.">
+    <nav class="nav" id="nav">
+      <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+      <button data-v="req"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg>Solicitudes<span class="badge hidden" id="nbadge">0</span></button>
+      <button data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Calendario</button>
+      <button data-v="cus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Clientes</button>
+      <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
+    </nav>
+    <button class="out" id="logout">Cerrar sesión</button>
+  </aside>
+
+  <div>
+    <div class="mtop"><img src="assets/logo-h.png" alt="Bii Cleaning Co."><button id="logout2">Salir</button></div>
+    <main>
+      <!-- HOME -->
+      <section data-view="home">
+        <div class="top"><div><h2 id="hello">Hola, Gabriela</h2><p id="todayTxt"></p></div>
+          <button class="btn b-navy" data-new><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nueva cita</button></div>
+        <div class="stats">
+          <div class="stat"><span>Solicitudes por cotizar</span><b id="s-pending">0</b></div>
+          <div class="stat"><span>Limpiezas hoy</span><b id="s-today">0</b></div>
+          <div class="stat"><span>Próximos 7 días</span><b id="s-week">0</b></div>
+          <div class="stat"><span>Ingreso próximos 7 días</span><b id="s-total">$0</b></div>
+        </div>
+        <div class="grid2">
+          <div class="card"><h3>Hoy <span class="pill p-rec" id="todayCount"></span></h3><div id="l-today"></div></div>
+          <div class="card"><h3>Mañana · recordatorios</h3><div id="l-tom"></div></div>
+        </div>
+        <div class="card" style="margin-top:18px"><h3>Solicitudes nuevas <button class="btn b-line b-sm" data-go="req">Ver todas</button></h3><div id="l-pend"></div></div>
+      </section>
+
+      <!-- REQUESTS -->
+      <section data-view="req" class="hidden">
+        <div class="top"><div><h2>Solicitudes</h2><p>Clientes que pidieron cotización. Su horario está apartado hasta que confirmes o canceles.</p></div></div>
+        <div id="reqList"></div>
+      </section>
+
+      <!-- CALENDAR -->
+      <section data-view="cal" class="hidden">
+        <div class="top"><div><h2>Calendario</h2><p>Toca un día para ver sus citas. Toca una cita para verla, moverla o asignarla.</p></div>
+          <button class="btn b-navy" data-new><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nueva cita</button></div>
+        <div class="mcal-wrap">
+          <div class="mcal">
+            <div class="mhead">
+              <b id="mLabel"></b>
+              <select id="wEmp" style="width:auto;max-width:170px"><option value="">Todo el equipo</option></select>
+              <button class="btn b-line b-sm" id="mToday">Hoy</button>
+              <button class="mnav" id="mPrev" aria-label="Mes anterior">‹</button>
+              <button class="mnav" id="mNext" aria-label="Mes siguiente">›</button>
+            </div>
+            <div class="mdow"><span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span></div>
+            <div class="mgrid" id="mgrid"></div>
+            <div class="legend"><span><i style="background:var(--gold)"></i>Confirmada</span><span><i style="background:#E0A526"></i>Por cotizar</span><span><i style="background:var(--info)"></i>Completada</span><span><i style="background:var(--bad);border-radius:2px"></i>Día bloqueado</span></div>
+          </div>
+          <aside class="dpanel" id="dpanel"></aside>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section data-view="cus" class="hidden">
+        <div class="top"><div><h2>Clientes</h2><p>Historial de cada cliente, sus visitas y notas.</p></div></div>
+        <div class="card">
+          <input id="cq" placeholder="Buscar por nombre, teléfono, correo o empresa" style="margin-bottom:.8rem">
+          <table class="tbl"><thead><tr><th>Cliente</th><th class="hm">Teléfono</th><th class="hm">Visitas</th><th>Próxima</th></tr></thead><tbody id="cList"></tbody></table>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section data-view="set" class="hidden">
+        <div class="top"><div><h2>Ajustes</h2><p>Horarios que ven tus clientes, días bloqueados, equipo y contraseña.</p></div></div>
+        <div class="grid2">
+          <div class="card">
+            <h3>Horarios de trabajo</h3>
+            <label>Días que trabajas <span style="font-weight:400;color:var(--muted)">(aplica a limpiezas y mascotas)</span></label>
+            <div class="days7" id="wdays"></div>
+            <div style="margin-top:1rem"><label>Horarios de inicio y cuántas limpiezas aceptas en cada uno</label></div>
+            <div id="slotRows"></div>
+            <button class="btn b-line b-sm" id="addSlot" type="button">+ Agregar horario</button>
+            <div class="row" style="margin-top:1rem">
+              <div class="fld"><label for="maxAhead">Días hacia adelante para reservar</label><input id="maxAhead" type="number" min="7" max="180"></div>
+              <div class="fld"><label for="minNotice">Anticipación mínima (horas)</label><input id="minNotice" type="number" min="0" max="168"></div>
+            </div>
+            <button class="btn b-navy" id="saveSet">Guardar horarios</button>
+          </div>
+          <div class="card">
+            <h3>Días bloqueados</h3>
+            <p class="note">Tus clientes no podrán reservar en estos días (vacaciones, días festivos, etc.).</p>
+            <div class="row" style="margin-top:.8rem">
+              <div class="fld"><label for="bDay">Fecha</label><input id="bDay" type="date"></div>
+              <div class="fld"><label for="bWhy">Motivo (opcional)</label><input id="bWhy" placeholder="Vacaciones"></div>
+            </div>
+            <button class="btn b-navy b-sm" id="addBlock">Bloquear día</button>
+            <div class="chiplist" id="blkList"></div>
+          </div>
+          <div class="card">
+            <h3>Equipo <button class="btn b-line b-sm" id="addEmp">+ Agregar</button></h3>
+            <p class="note">Asigna cada limpieza a una persona o equipo. El color se usa en el calendario.</p>
+            <table class="tbl" style="margin-top:.6rem"><tbody id="empList"></tbody></table>
+          </div>
+          <div class="card">
+            <h3>Contraseña</h3>
+            <div class="fld"><label for="np1">Nueva contraseña</label><input id="np1" type="password" autocomplete="new-password" minlength="8"></div>
+            <div class="fld"><label for="np2">Repetir contraseña</label><input id="np2" type="password" autocomplete="new-password"></div>
+            <button class="btn b-navy" id="savePw">Cambiar contraseña</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="modal"></div>
+
+<script>
+const API='https://rwikgjzvrpncdesqeunn.supabase.co/rest/v1/rpc/';
+const KEY='sb_publishable_806bpchduA7SCDUoT_IzdA_zsF_zSyn';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let H=sessionStorage.getItem('bii_h')||'';
+let D=null,EMP=[],SET=null;
+
+const SVC={std:'Standard Residential',deep:'Deep Cleaning',in:'Move-In Cleaning',out:'Move-Out Cleaning',empty:'Empty Home Cleaning',occ:'Occupied Home Cleaning',com:'Commercial Cleaning',off:'Office Cleaning',post:'Post-Construction',dog:'Dog Sitting',dogday:'Daytime Dog Sitting',dognight:'Overnight Dog Sitting',dogwalk:'Dog Walking'};
+const WIN={'08:00':'Mañana','12:00':'Mediodía','15:00':'Tarde','18:00':'Noche','20:00':'Toda la noche'};
+const WIN_EN={'08:00':'in the morning','12:00':'at midday','15:00':'in the afternoon','18:00':'in the evening','20:00':'overnight'};
+const isPet=a=>String(a.service||'').startsWith('dog');
+const num=f=>String(f||'').replace('BII-','');
+const TL=a=>isPet(a)&&WIN[a.slot_time]?WIN[a.slot_time]:lbl(a.slot_time);
+const TLEN=a=>isPet(a)&&WIN_EN[a.slot_time]?WIN_EN[a.slot_time]:'at '+lbl(a.slot_time);
+const rangeES=a=>a.end_day&&a.end_day!==a.day?` al ${fESs(a.end_day)}`:'';
+const rangeEN=a=>a.end_day&&a.end_day!==a.day?` through ${fEN(a.end_day)}`:'';
+const FQ={once:'Una vez',weekly:'Semanal',biweekly:'Cada 2 semanas',monthly:'Cada 4 semanas'};
+const FQ_EN={once:'',weekly:' every week',biweekly:' every 2 weeks',monthly:' every 4 weeks'};
+const ST={pending:'Por cotizar',confirmed:'Confirmada',completed:'Completada',cancelled:'Cancelada'};
+const DOW=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function rpc(fn,body){
+  const r=await fetch(API+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  if(!r.ok){toast('Error de conexión. Intenta de nuevo.');throw new Error('net')}
+  const j=await r.json();
+  if(j&&j.error==='auth'){logout('Tu sesión terminó. Entra de nuevo.');throw new Error('auth')}
+  return j;
+}
+const A=(fn,o)=>rpc(fn,Object.assign({p_hash:H},o||{}));
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+
+// ---------- dates ----------
+const pd=s=>new Date(s+'T12:00:00');
+const ks=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ks(d)};
+const lbl=t=>{let[h,m]=String(t).split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`};
+const fES=s=>pd(s).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+const fESs=s=>pd(s).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'});
+const fEN=s=>pd(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const money=n=>n==null?'—':'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2});
+const phoneFmt=p=>p&&p.length===10?`(${p.slice(0,3)}) ${p.slice(3,6)}-${p.slice(6)}`:p||'';
+const first=n=>String(n||'').trim().split(/\s+/)[0];
+
+// ---------- login ----------
+$('lform').onsubmit=async e=>{
+  e.preventDefault();$('lerr').textContent='';$('lbtn').disabled=true;
+  try{
+    const h=await sha('bii:'+$('pw').value);
+    const r=await rpc('admin_login',{p_hash:h});
+    if(r==='ok'){H=h;sessionStorage.setItem('bii_h',h);$('pw').value='';start()}
+    else $('lerr').textContent=r==='locked'?'Demasiados intentos. Espera 15 minutos e intenta de nuevo.':'Contraseña incorrecta.';
+  }catch(_){$('lerr').textContent='No hay conexión. Intenta de nuevo.'}
+  $('lbtn').disabled=false;
+};
+function logout(msg){H='';sessionStorage.removeItem('bii_h');$('app').classList.add('hidden');$('login').classList.remove('hidden');if(msg)$('lerr').textContent=msg}
+$('logout').onclick=$('logout2').onclick=()=>logout();
+
+// ---------- nav ----------
+let VIEW='home';
+function show(v){VIEW=v;document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('hidden',s.dataset.view!==v));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  window.scrollTo(0,0);
+  if(v==='cus')loadCustomers();if(v==='set')loadSettings();if(v==='cal')renderMonth();}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go);const n=e.target.closest('[data-new]');if(n)newAppt(n.dataset.new||'')});
+
+// ---------- data ----------
+let MONTH0=null,SEL=null;
+const gridStart=()=>{const d=pd(MONTH0);d.setDate(1-d.getDay());return ks(d)};
+async function load(){
+  const today=D?.today||ks(new Date());
+  if(!MONTH0)MONTH0=today.slice(0,8)+'01';
+  const f=gridStart(),to=addD(f,41);
+  const lo=f<today?f:today, hi=addD(today,7)>to?addD(today,7):to;
+  D=await A('admin_dashboard',{p_from:lo,p_to:hi});
+  EMP=D.employees||[];
+  if(!SEL)SEL=D.today;
+  renderHome();renderReq();if(VIEW==='cal')renderMonth();
+  const n=D.stats.pending;$('nbadge').textContent=n;$('nbadge').classList.toggle('hidden',!n);
+  $('wEmp').innerHTML='<option value="">Todo el equipo</option>'+EMP.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('');
+}
+async function start(){
+  $('login').classList.add('hidden');$('app').classList.remove('hidden');
+  try{await load()}catch(_){}
+  try{if(!SET){const r=await A('admin_settings');if(r&&!r.error)SET=r.settings||r}}catch(_){}
+}
+const mondayOf=s=>{const d=pd(s);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return ks(d)};
+
+function apRow(a,opts={}){
+  const c=a.customer||{},e=a.employee;
+  return `<div class="ap" data-ap="${a.id}">
+    <div class="tm">${TL(a)}${opts.date?`<small>${fESs(a.day)}</small>`:''}</div>
+    <div class="bar" style="background:${e?esc(e.color):'var(--line)'}"></div>
+    <div class="inf"><b>${esc(c.name)}${c.company?` · ${esc(c.company)}`:''}</b><span>${SVC[a.service]||a.service}${a.frequency!=='once'?' · '+FQ[a.frequency]:''}${e?' · '+esc(e.name):''}</span></div>
+    <div class="rt"><span class="pill p-${a.status}">${ST[a.status]}</span>${a.price!=null?`<em>${money(a.price)}</em>`:''}</div></div>`;
+}
+const findAp=id=>[...(D.range||[]),...(D.pending||[]),...(D.tomorrow||[])].find(a=>a.id==id);
+document.addEventListener('click',e=>{const r=e.target.closest('[data-ap]');if(r&&!e.target.closest('button,a'))openAppt(findAp(r.dataset.ap)||r._ap)});
+
+function renderHome(){
+  $('todayTxt').textContent=fES(D.today).replace(/^./,c=>c.toUpperCase());
+  $('s-pending').textContent=D.stats.pending;$('s-today').textContent=D.stats.today;$('s-week').textContent=D.stats.week;$('s-total').textContent=money(D.stats.week_total);
+  const tod=(D.range||[]).filter(a=>a.day===D.today&&a.status!=='pending');
+  $('todayCount').textContent=tod.length+(tod.length===1?' limpieza':' limpiezas');
+  $('l-today').innerHTML=tod.length?tod.map(a=>apRow(a)).join(''):'<p class="empty">No hay limpiezas hoy.</p>';
+  $('l-tom').innerHTML=(D.tomorrow||[]).length?D.tomorrow.map(a=>`<div class="ap" data-ap="${a.id}"><div class="tm">${TL(a)}</div><div class="bar" style="background:${a.employee?esc(a.employee.color):'var(--line)'}"></div>
+     <div class="inf"><b>${esc(a.customer.name)}</b><span>${a.reminder_sent_at?'✓ Recordatorio enviado':'Recordatorio pendiente'}${a.email_reminder_sent_at?' · ✓ correo automático':''}</span></div>
+     <div class="rt"><button class="btn ${a.reminder_sent_at?'b-line':'b-gold'} b-sm" data-remind="${a.id}">${a.reminder_sent_at?'Reenviar':'Enviar recordatorio'}</button></div></div>`).join(''):'<p class="empty">No hay limpiezas confirmadas para mañana.</p>';
+  const p=(D.pending||[]).slice(0,4);
+  $('l-pend').innerHTML=p.length?p.map(a=>apRow(a,{date:1})).join(''):'<p class="empty">No hay solicitudes nuevas. ¡Todo al día!</p>';
+}
+
+function petInfo(a){
+  if(!isPet(a))return '';const d=a.details||{};
+  const it=[['Caminata',d.walk],['Salud / medicinas',d.medical],['Contacto de emergencia',[d.emergency_name,d.emergency_phone].filter(Boolean).join(' · ')],['Veterinario',d.vet]];
+  return it.filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span>${esc(x[1])}</div>`).join('')+(d.meet_greet_ack?'<div><span>Meet-and-greet</span>Aceptado por el cliente</div>':'');
+}
+function detailsTxt(a){
+  const d=a.details||{},x=[];
+  if(d.pets!=null)x.push(`${d.pets} ${d.pets==1?'mascota':'mascotas'}${d.pet_names?': '+d.pet_names:''}`,[d.breed,d.age,d.weight].filter(Boolean).join(' · '));
+  if(d.bed!=null)x.push(`${d.bed===0?'Estudio':d.bed+' rec.'} · ${d.bath} baños`);
+  if(d.dogs!=null)x.push(`${d.dogs} ${d.dogs==1?'perro':'perros'} · ${String(d.dog_size||'').split(' (')[0]}`);
+  if(d.space)x.push(d.space);
+  if(d.sqft)x.push(d.sqft+' sq ft');
+  return x.join(' · ');
+}
+function renderReq(){
+  const L=D.pending||[];
+  $('reqList').innerHTML=L.length?L.map(a=>{const c=a.customer,d=a.details||{};return `<div class="req">
+    <div class="req-h"><div><b>${esc(c.name)}${c.company?' · '+esc(c.company):''}</b><small>#${num(a.folio)} · recibida ${new Date(a.created_at).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</small></div><span class="pill p-pending">Por cotizar</span></div>
+    <div class="kv">
+      <div><span>Servicio</span>${SVC[a.service]}</div>
+      <div><span>Fecha</span>${fESs(a.day)}${rangeES(a)} · ${TL(a)}</div>
+      <div><span>Frecuencia</span>${FQ[a.frequency]}</div>
+      <div><span>${isPet(a)?'Mascota':'Espacio'}</span>${esc(detailsTxt(a))||'—'}</div>
+      ${petInfo(a)}
+      ${(d.extras||[]).length?`<div><span>Extras</span>${esc(d.extras.join(', '))}</div>`:''}
+      <div><span>Dirección</span>${esc(c.address)}, ${esc(c.zip)}</div>
+      <div><span>Contacto</span>${phoneFmt(c.phone)}<br>${esc(c.email)}</div>
+      <div><span>Prefiere</span>${esc(a.via||'Text message')}</div>
+    </div>
+    ${a.client_notes?`<p class="note" style="margin-bottom:.8rem">“${esc(a.client_notes)}”</p>`:''}
+    ${a.blocked?'<div class="warnbox" style="margin-bottom:.8rem">Este día está bloqueado en tu calendario.</div>':''}
+    <div class="acts"><button class="btn b-navy" data-confirm="${a.id}">Cotizar y confirmar</button><button class="btn b-line" data-open="${a.id}">Ver / mover</button><button class="btn b-red" data-decline="${a.id}">No puedo</button></div>
+  </div>`}).join(''):'<div class="card"><p class="empty">No hay solicitudes pendientes. Cuando un cliente reserve en tu página, aparecerá aquí.</p></div>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-confirm],[data-open],[data-decline],[data-remind]');if(!b)return;
+  if(b.dataset.confirm)confirmModal(findAp(b.dataset.confirm));
+  if(b.dataset.open)openAppt(findAp(b.dataset.open));
+  if(b.dataset.decline)declineModal(findAp(b.dataset.decline));
+  if(b.dataset.remind)remindModal(findAp(b.dataset.remind));
+});
+
+// ---------- messaging ----------
+function msgLinks(phone,text){
+  const p='1'+phone;
+  return {sms:`sms:+${p}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(text)}`,wa:`https://wa.me/${p}?text=${encodeURIComponent(text)}`};
+}
+function sendBtns(prefWA){
+  return `<div class="acts" style="margin-top:.8rem">
+    <button class="btn ${prefWA?'b-line':'b-navy'}" data-send="sms">Enviar por SMS</button>
+    <button class="btn ${prefWA?'b-navy':'b-line'}" data-send="wa">Enviar por WhatsApp</button>
+    <button class="btn b-line" data-send="copy">Copiar texto</button></div>`;
+}
+function wireSend(phone,ta,after){
+  document.querySelectorAll('[data-send]').forEach(b=>b.onclick=async()=>{
+    const r=after?await after():true;if(r===false)return;
+    const L=msgLinks(phone,ta.value);
+    if(b.dataset.send==='sms')location.href=L.sms;
+    else if(b.dataset.send==='wa')window.open(L.wa,'_blank');
+    else{try{await navigator.clipboard.writeText(ta.value);toast('Texto copiado')}catch(_){ta.select();toast('Selecciona y copia el texto')}}
+  });
+}
+const T={
+  confirm:(a,price)=>`Hi ${first(a.customer.name)}! This is Bii Cleaning Co. Your ${SVC[a.service]} is confirmed for ${fEN(a.day)}${rangeEN(a)} ${TLEN(a)}. Your price is ${money(price)}${a.frequency!=='once'?' per visit,'+FQ_EN[a.frequency]:''}. Booking #${num(a.folio)}.\n\nReply to this message if you have any questions. Thank you for choosing Bii!`,
+  remind:a=>`Hi ${first(a.customer.name)}! Friendly reminder from Bii Cleaning Co.: your ${SVC[a.service]} is tomorrow, ${fEN(a.day)} ${TLEN(a)}. See you soon!`,
+  decline:a=>`Hi ${first(a.customer.name)}, this is Bii Cleaning Co. Thank you for your request! Unfortunately we're not able to take ${fEN(a.day)}${rangeEN(a)} ${TLEN(a)}. Would another day work for you? Reply here and we'll find a time.`,
+  moved:a=>`Hi ${first(a.customer.name)}, this is Bii Cleaning Co. Your appointment has been moved to ${fEN(a.day)}${rangeEN(a)} ${TLEN(a)}. Booking #${num(a.folio)}. Reply if you have any questions!`,
+  cancel:a=>`Hi ${first(a.customer.name)}, this is Bii Cleaning Co. Your ${SVC[a.service]} on ${fEN(a.day)}${rangeEN(a)} ${TLEN(a)} has been cancelled. Reply here if you'd like to reschedule.`
+};
+
+// ---------- modals ----------
+function modal(html){$('modal').innerHTML=`<div class="ov" id="ov"><div class="md"><button class="x" id="mx" aria-label="Cerrar">×</button>${html}</div></div>`;
+  $('mx').onclick=closeM;$('ov').onclick=e=>{if(e.target.id==='ov')closeM()}}
+function closeM(){$('modal').innerHTML=''}
+const empOpts=sel=>`<option value="">Sin asignar</option>`+EMP.map(e=>`<option value="${e.id}" ${sel==e.id?'selected':''}>${esc(e.name)}</option>`).join('');
+
+function confirmModal(a){
+  const prefWA=/whatsapp/i.test(a.via||'');
+  modal(`<h3>Cotizar y confirmar</h3><p class="note">${esc(a.customer.name)} · ${SVC[a.service]} · ${fESs(a.day)}${rangeES(a)} ${TL(a)}${a.frequency!=='once'?' · '+FQ[a.frequency]:''}</p>
+   <div class="sec"><div class="row">
+     <div class="fld"><label for="m-price">Precio (USD)${a.frequency!=='once'?' por visita':''}</label><input id="m-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="180"></div>
+     <div class="fld"><label for="m-emp">Asignar a</label><select id="m-emp">${empOpts(a.employee_id)}</select></div></div>
+     ${a.frequency!=='once'?`<p class="note">Al confirmar se crean automáticamente sus próximas limpiezas (${FQ[a.frequency].toLowerCase()}) con el mismo precio y equipo.</p>`:''}
+   </div>
+   <div class="sec"><h4>Mensaje para el cliente</h4><div class="msgbox"><textarea id="m-msg"></textarea></div>
+   <p class="note">Puedes editar el texto. Al tocar enviar, la cita se confirma y se abre tu app de mensajes con el texto listo.</p>
+   ${sendBtns(prefWA)}</div>`);
+  const ta=$('m-msg'),pr=$('m-price');
+  const upd=()=>ta.value=T.confirm(a,pr.value||0);upd();pr.oninput=upd;
+  let done=false;
+  wireSend(a.customer.phone,ta,async()=>{
+    if(done)return true;
+    if(pr.value===''||Number(pr.value)<0){toast('Escribe el precio');pr.focus();return false}
+    const r=await A('admin_confirm',{p_id:a.id,p_price:Number(pr.value),p_employee:$('m-emp').value?Number($('m-emp').value):null});
+    if(r.error){toast('No se pudo confirmar');return false}
+    done=true;toast('Cita confirmada');load();setTimeout(closeM,400);return true;
+  });
+}
+function declineModal(a){
+  modal(`<h3>No puedo en este horario</h3><p class="note">Se cancela la solicitud y se libera el horario. Envíale un mensaje para ofrecer otro día.</p>
+   <div class="sec"><div class="msgbox"><textarea id="m-msg"></textarea></div>${sendBtns(/whatsapp/i.test(a.via||''))}
+   <div class="acts" style="margin-top:.6rem"><button class="btn b-red" id="m-only">Solo cancelar, sin mensaje</button></div></div>`);
+  const ta=$('m-msg');ta.value=T.decline(a);
+  const go=async()=>{const r=await A('admin_set_status',{p_id:a.id,p_status:'cancelled'});if(r.error)return false;toast('Solicitud cancelada');load();setTimeout(closeM,400);return true};
+  let done=false;wireSend(a.customer.phone,ta,async()=>{if(done)return true;const r=await go();done=r;return r});
+  $('m-only').onclick=go;
+}
+function remindModal(a){
+  modal(`<h3>Recordatorio</h3><p class="note">${esc(a.customer.name)} · mañana · ${TL(a)}</p>
+   <div class="sec"><div class="msgbox"><textarea id="m-msg"></textarea></div>${sendBtns(/whatsapp/i.test(a.via||''))}</div>`);
+  const ta=$('m-msg');ta.value=T.remind(a);
+  wireSend(a.customer.phone,ta,async()=>{await A('admin_mark_reminded',{p_id:a.id});load();setTimeout(closeM,400);return true});
+}
+
+function openAppt(a){
+  if(!a)return;
+  const c=a.customer,addr=encodeURIComponent(`${c.address||''} ${c.zip||''}`);
+  modal(`<h3>${esc(c.name)}</h3><p class="note">#${num(a.folio)} · <span class="pill p-${a.status}">${ST[a.status]}</span>${a.series_id?' <span class="pill p-rec">'+FQ[a.frequency]+'</span>':''}</p>
+   ${a.blocked?'<div class="warnbox">Esta cita cae en un día que tienes bloqueado.</div>':''}
+   <div class="sec"><div class="kv" style="margin:0">
+     <div><span>Servicio</span>${SVC[a.service]}</div><div><span>Fecha</span>${fES(a.day)}${rangeES(a)}<br>${TL(a)}</div>
+     <div><span>${isPet(a)?'Mascota':'Espacio'}</span>${esc(detailsTxt(a))||'—'}</div>${petInfo(a)}${(a.details?.extras||[]).length?`<div><span>Extras</span>${esc(a.details.extras.join(', '))}</div>`:''}
+     <div><span>Dirección</span>${esc(c.address||'—')}${c.zip?', '+esc(c.zip):''}</div><div><span>Teléfono</span>${phoneFmt(c.phone)}</div><div><span>Correo</span>${esc(c.email||'—')}</div>
+   </div>
+   ${a.client_notes?`<p class="note" style="margin-top:.6rem">Nota del cliente: “${esc(a.client_notes)}”</p>`:''}
+   <div class="contact"><a class="btn b-line b-sm" href="tel:+1${c.phone}">Llamar</a><a class="btn b-line b-sm" href="sms:+1${c.phone}">SMS</a><a class="btn b-line b-sm" target="_blank" rel="noopener" href="https://wa.me/1${c.phone}">WhatsApp</a>${c.address?`<a class="btn b-line b-sm" target="_blank" rel="noopener" href="https://maps.google.com/?q=${addr}">Mapa</a>`:''}<button class="btn b-line b-sm" data-cust="${c.id}">Historial</button></div></div>
+   ${a.status==='pending'?`<div class="sec"><button class="btn b-navy" id="m-conf">Cotizar y confirmar</button></div>`:''}
+   <div class="sec"><h4>Esta cita</h4><div class="row">
+     <div class="fld"><label for="m-price">Precio (USD)</label><input id="m-price" type="number" min="0" step="0.01" value="${a.price??''}"></div>
+     <div class="fld"><label for="m-emp">Asignada a</label><select id="m-emp">${empOpts(a.employee_id)}</select></div></div>
+     <div class="fld"><label for="m-notes">Notas internas (solo tú las ves)</label><textarea id="m-notes" rows="2">${esc(a.admin_notes||'')}</textarea></div>
+     <div class="acts"><button class="btn b-navy b-sm" id="m-save">Guardar</button>
+       ${a.status==='confirmed'?'<button class="btn b-green b-sm" id="m-done">Marcar completada</button>':''}
+       ${a.status==='completed'?'<button class="btn b-line b-sm" id="m-undo">Regresar a confirmada</button>':''}
+       ${a.status!=='cancelled'?'<button class="btn b-red b-sm" id="m-cancel">Cancelar esta cita</button>':'<button class="btn b-line b-sm" id="m-restore">Reactivar</button>'}</div></div>
+   <div class="sec"><h4>Mover esta cita${a.series_id?' (solo esta, no cambia las demás)':''}</h4><div class="row">
+     <div class="fld"><label for="m-day">Nueva fecha</label><input id="m-day" type="date" value="${a.day}"></div>
+     <div class="fld"><label for="m-time">Hora</label><input id="m-time" type="time" step="900" value="${a.slot_time}"></div></div>
+     <button class="btn b-line b-sm" id="m-move">Mover y avisar al cliente</button></div>
+   ${a.series_id?`<div class="sec"><h4>Toda la serie (${FQ[a.frequency]})</h4>
+     <p class="note">Cambia el precio o el equipo de todas sus próximas limpiezas, o detén la serie si el cliente ya no quiere el servicio.</p>
+     <div class="row" style="margin-top:.6rem"><div class="fld"><label for="s-price">Precio por visita</label><input id="s-price" type="number" min="0" step="0.01" value="${a.price??''}"></div>
+     <div class="fld"><label for="s-emp">Equipo</label><select id="s-emp">${empOpts(a.employee_id)}</select></div></div>
+     <div class="acts"><button class="btn b-navy b-sm" id="s-save">Aplicar a próximas</button><button class="btn b-red b-sm" id="s-stop">Detener serie</button></div></div>`:''}`);
+  const done=async(r,msg)=>{if(!r||r.error){toast('No se pudo guardar');return}toast(msg);await load();closeM()};
+  if($('m-conf'))$('m-conf').onclick=()=>confirmModal(a);
+  $('m-save').onclick=async()=>done(await A('admin_update_appt',{p_id:a.id,p:{price:$('m-price').value,employee_id:$('m-emp').value,admin_notes:$('m-notes').value}}),'Cambios guardados');
+  if($('m-done'))$('m-done').onclick=async()=>done(await A('admin_set_status',{p_id:a.id,p_status:'completed'}),'Marcada como completada');
+  if($('m-undo'))$('m-undo').onclick=async()=>done(await A('admin_set_status',{p_id:a.id,p_status:'confirmed'}),'Cita confirmada');
+  if($('m-restore'))$('m-restore').onclick=async()=>done(await A('admin_set_status',{p_id:a.id,p_status:a.price!=null?'confirmed':'pending'}),'Cita reactivada');
+  if($('m-cancel'))$('m-cancel').onclick=async()=>{
+    if(!confirmBox('¿Cancelar solo esta cita?'))return;
+    const r=await A('admin_set_status',{p_id:a.id,p_status:'cancelled'});if(r.error)return toast('No se pudo cancelar');
+    await load();followUp(r,T.cancel(r),'Cita cancelada. ¿Avisar al cliente?');
+  };
+  $('m-move').onclick=async()=>{
+    const d=$('m-day').value,t=$('m-time').value.slice(0,5);if(!d||!t)return toast('Elige fecha y hora');
+    const r=await A('admin_move',{p_id:a.id,p_day:d,p_time:t});if(r.error)return toast('No se pudo mover');
+    await load();followUp(r,T.moved(r),'Cita movida. ¿Avisar al cliente?');
+  };
+  if($('s-save'))$('s-save').onclick=async()=>done(await A('admin_series_update',{p_series:a.series_id,p:{price:$('s-price').value,employee_id:$('s-emp').value}}),'Serie actualizada');
+  if($('s-stop'))$('s-stop').onclick=async()=>{if(!confirmBox('¿Detener la serie? Se cancelan todas sus próximas limpiezas.'))return;done(await A('admin_series_update',{p_series:a.series_id,p:{active:false}}),'Serie detenida')};
+}
+function confirmBox(m){return window.confirm(m)}
+function followUp(a,text,title){
+  modal(`<h3>${title}</h3><div class="sec"><div class="msgbox"><textarea id="m-msg"></textarea></div>${sendBtns(/whatsapp/i.test(a.via||''))}
+   <div class="acts" style="margin-top:.6rem"><button class="btn b-line" id="m-skip">No avisar</button></div></div>`);
+  const ta=$('m-msg');ta.value=text;wireSend(a.customer.phone,ta,async()=>{setTimeout(closeM,400);return true});$('m-skip').onclick=closeM;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cust]');if(b)openCustomer(b.dataset.cust)});
+
+// ---------- new appointment ----------
+function newAppt(day){
+  const so=Object.entries(SVC).filter(([k])=>k!=='dog').map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  modal(`<h3>Nueva cita</h3><p class="note">Para clientes que te contactan por teléfono o mensaje. Se guarda como confirmada.</p>
+   <div class="sec"><h4>Cliente</h4><div class="row">
+     <div class="fld"><label for="n-name">Nombre</label><input id="n-name"></div>
+     <div class="fld"><label for="n-phone">Teléfono</label><input id="n-phone" type="tel" placeholder="(317) 555-0123"></div></div>
+     <div class="row"><div class="fld"><label for="n-email">Correo (para recordatorio automático)</label><input id="n-email" type="email"></div>
+     <div class="fld"><label for="n-company">Empresa (opcional)</label><input id="n-company"></div></div>
+     <div class="row"><div class="fld"><label for="n-addr">Dirección</label><input id="n-addr"></div><div class="fld"><label for="n-zip">ZIP</label><input id="n-zip" inputmode="numeric" maxlength="5"></div></div></div>
+   <div class="sec"><h4>Limpieza</h4><div class="row">
+     <div class="fld"><label for="n-svc">Servicio</label><select id="n-svc">${so}</select></div>
+     <div class="fld"><label for="n-fq">Frecuencia</label><select id="n-fq">${Object.entries(FQ).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div></div>
+     <div class="row"><div class="fld"><label for="n-day">Fecha</label><input id="n-day" type="date" value="${day||addD(D.today,1)}"></div>
+     <div class="fld"><label for="n-time">Hora</label><input id="n-time" type="time" step="900" value="${(SET?.slots?.[0]?.t)||'08:00'}"></div></div>
+     <div class="row"><div class="fld"><label for="n-price">Precio (USD)</label><input id="n-price" type="number" min="0" step="0.01"></div>
+     <div class="fld"><label for="n-emp">Asignar a</label><select id="n-emp">${empOpts()}</select></div></div>
+     <div class="fld"><label for="n-notes">Notas internas</label><textarea id="n-notes" rows="2"></textarea></div>
+     <button class="btn b-navy" id="n-save">Guardar cita</button></div>`);
+  $('n-save').onclick=async()=>{
+    const v=id=>$(id).value.trim();
+    if(v('n-name').length<2||v('n-phone').replace(/\D/g,'').length<10||!v('n-day')||!v('n-time'))return toast('Completa nombre, teléfono, fecha y hora');
+    const r=await A('admin_create_appt',{p:{name:v('n-name'),phone:v('n-phone'),email:v('n-email'),company:v('n-company'),address:v('n-addr'),zip:v('n-zip'),
+      service:v('n-svc'),frequency:v('n-fq'),day:v('n-day'),time:v('n-time').slice(0,5),price:v('n-price'),employee_id:v('n-emp'),admin_notes:v('n-notes')}});
+    if(r.error)return toast('Revisa los datos del cliente');
+    toast('Cita guardada');await load();followUp(r,T.confirm(r,r.price||0),'Cita guardada. ¿Enviar confirmación?');
+  };
+}
+
+// ---------- calendar ----------
+const sTL=a=>{if(isPet(a)&&WIN[a.slot_time])return WIN[a.slot_time];let[h,m]=String(a.slot_time).split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return m?`${h}:${String(m).padStart(2,'0')}${ap==='AM'?'a':'p'}`:`${h} ${ap}`};
+const cap=t=>t.replace(/^./,c=>c.toUpperCase());
+const shiftM=n=>{const d=pd(MONTH0);d.setMonth(d.getMonth()+n,1);MONTH0=ks(d)};
+$('mPrev').onclick=async()=>{shiftM(-1);await load();renderMonth()};
+$('mNext').onclick=async()=>{shiftM(1);await load();renderMonth()};
+$('mToday').onclick=async()=>{MONTH0=D.today.slice(0,8)+'01';SEL=D.today;await load();renderMonth()};
+$('wEmp').onchange=()=>renderMonth();
+const onDay=(a,ds)=>a.day===ds||(a.end_day&&a.day<ds&&ds<=a.end_day);
+function dayList(ds){const fe=$('wEmp').value;return (D.range||[]).filter(a=>onDay(a,ds)&&(!fe||String(a.employee_id)===fe)).sort((x,y)=>x.slot_time.localeCompare(y.slot_time))}
+function renderMonth(){
+  if(!D)return;
+  $('mLabel').textContent=cap(pd(MONTH0).toLocaleDateString('es-MX',{month:'long',year:'numeric'}));
+  const blk=Object.fromEntries((D.blocked||[]).map(b=>[b.day,b.reason||'Bloqueado']));
+  const wd=(SET&&SET.work_days)||null, m=MONTH0.slice(0,7), g0=gridStart();
+  let h='';
+  for(let i=0;i<42;i++){
+    const ds=addD(g0,i),d=pd(ds);
+    if(i===35&&ds.slice(0,7)!==m)break;
+    const L=dayList(ds),out=ds.slice(0,7)!==m,off=wd&&!wd.includes(d.getDay());
+    const cls=['mday',out?'out':'',ds===D.today?'today':'',ds===SEL?'sel':'',blk[ds]?'blk':'',off&&!L.length?'off':''].join(' ');
+    const chips=L.slice(0,3).map(a=>`<span class="mchip ${a.status}" data-ap="${a.id}"><i ${a.employee&&a.status!=='pending'?`style="background:${esc(a.employee.color)}"`:''}></i><span><b>${sTL(a)}</b> ${esc(first(a.customer.name))}</span></span>`).join('');
+    h+=`<button type="button" class="${cls}" data-day="${ds}" aria-label="${fES(ds)}${L.length?', '+L.length+' citas':''}">
+      <span class="n">${d.getDate()}</span>${blk[ds]?`<span class="bl">⛔ ${esc(blk[ds])}</span>`:''}${chips}${L.length>3?`<span class="more">+${L.length-3} más</span>`:''}
+      <span class="dots">${L.slice(0,4).map(a=>`<i class="${a.status}"></i>`).join('')}</span></button>`;
+  }
+  $('mgrid').innerHTML=h;
+  renderDayPanel();
+}
+function renderDayPanel(){
+  if(!SEL)SEL=D.today;
+  const L=dayList(SEL),blk=(D.blocked||[]).find(b=>b.day===SEL);
+  const total=L.filter(a=>a.status!=='pending').reduce((t,a)=>t+(Number(a.price)||0),0);
+  $('dpanel').innerHTML=`<h3>${cap(fES(SEL))}</h3>
+    <p class="sub">${SEL===D.today?'Hoy · ':''}${L.length?`${L.length} cita${L.length>1?'s':''}${total?' · '+money(total):''}`:'Sin citas'}${blk?' · Día bloqueado: '+esc(blk.reason||''):''}</p>
+    ${L.length?L.map(a=>apRow(a)).join(''):`<p class="empty">No hay citas este día.</p>`}
+    ${SEL>=D.today?`<button class="btn b-navy" data-new="${SEL}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nueva cita este día</button>`:''}`;
+}
+$('mgrid').addEventListener('click',e=>{
+  const c=e.target.closest('.mchip');if(c){const a=findAp(c.dataset.ap);if(a)openAppt(a);return}
+  const b=e.target.closest('[data-day]');if(!b)return;
+  SEL=b.dataset.day;
+  if(SEL.slice(0,7)!==MONTH0.slice(0,7)){MONTH0=SEL.slice(0,8)+'01';load().then(renderMonth);return}
+  renderMonth();
+  if(window.innerWidth<1100)$('dpanel').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+// ---------- customers ----------
+let cqT=null;$('cq').oninput=()=>{clearTimeout(cqT);cqT=setTimeout(loadCustomers,300)};
+async function loadCustomers(){
+  const L=await A('admin_customers',{p_q:$('cq').value.trim()});
+  $('cList').innerHTML=L.length?L.map(c=>`<tr class="click" data-cust="${c.id}"><td><b style="font-weight:500">${esc(c.name)}</b>${c.company?`<br><span class="note">${esc(c.company)}</span>`:''}${c.recurring?' <span class="pill p-rec">Recurrente</span>':''}</td>
+    <td class="hm">${phoneFmt(c.phone)}</td><td class="hm">${c.visits}</td><td>${c.next?fESs(c.next):'—'}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Sin clientes todavía.</td></tr>';
+}
+async function openCustomer(id){
+  const r=await A('admin_customer',{p_id:Number(id)}),c=r.customer;
+  const done=r.appointments.filter(a=>a.status==='completed');
+  modal(`<h3>${esc(c.name)}</h3><p class="note">${phoneFmt(c.phone)} · ${esc(c.email||'sin correo')}${c.company?' · '+esc(c.company):''}</p>
+   <div class="contact"><a class="btn b-line b-sm" href="tel:+1${c.phone}">Llamar</a><a class="btn b-line b-sm" href="sms:+1${c.phone}">SMS</a><a class="btn b-line b-sm" target="_blank" rel="noopener" href="https://wa.me/1${c.phone}">WhatsApp</a></div>
+   <div class="sec"><div class="kv" style="margin:0"><div><span>Limpiezas completadas</span>${done.length}</div><div><span>Total pagado</span>${money(done.reduce((s,a)=>s+Number(a.price||0),0))}</div>
+     <div><span>Series activas</span>${r.series.filter(s=>s.active).map(s=>FQ[s.frequency]+' · '+money(s.price)).join('<br>')||'—'}</div></div></div>
+   <div class="sec"><h4>Datos y notas</h4>
+     <div class="row"><div class="fld"><label for="c-addr">Dirección</label><input id="c-addr" value="${esc(c.address||'')}"></div><div class="fld"><label for="c-zip">ZIP</label><input id="c-zip" value="${esc(c.zip||'')}"></div></div>
+     <div class="row"><div class="fld"><label for="c-email">Correo</label><input id="c-email" value="${esc(c.email||'')}"></div><div class="fld"><label for="c-comp">Empresa</label><input id="c-comp" value="${esc(c.company||'')}"></div></div>
+     <div class="fld"><label for="c-notes">Notas (código de la puerta, mascotas, preferencias…)</label><textarea id="c-notes" rows="3">${esc(c.notes||'')}</textarea></div>
+     <button class="btn b-navy b-sm" id="c-save">Guardar</button></div>
+   <div class="sec"><h4>Historial</h4>${r.appointments.length?r.appointments.map(a=>apRow(a,{date:1})).join(''):'<p class="empty">Sin citas.</p>'}</div>`);
+  document.querySelectorAll('#modal .ap').forEach(el=>{const a=r.appointments.find(x=>x.id==el.dataset.ap);el.removeAttribute('data-ap');el.onclick=()=>openAppt(a)});
+  $('c-save').onclick=async()=>{const x=await A('admin_save_customer',{p_id:c.id,p:{address:$('c-addr').value,zip:$('c-zip').value,email:$('c-email').value,company:$('c-comp').value,notes:$('c-notes').value}});toast(x&&x.id?'Cliente guardado':'No se pudo guardar');if(VIEW==='cus')loadCustomers()};
+}
+
+// ---------- settings ----------
+async function loadSettings(){
+  SET=await A('admin_settings');
+  $('wdays').innerHTML=[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" value="${d}" ${SET.work_days.includes(d)?'checked':''}>${DOW[d]}</label>`).join('');
+  $('slotRows').innerHTML='';SET.slots.forEach(s=>addSlotRow(s.t,s.cap));
+  $('maxAhead').value=SET.max_days_ahead;$('minNotice').value=SET.min_notice_hours;
+  renderBlocks();renderEmp();
+}
+function addSlotRow(t='09:00',c=1){
+  const d=document.createElement('div');d.className='slotrow';
+  d.innerHTML=`<div><label>Hora de inicio</label><input type="time" step="900" value="${t}"></div><div><label>Limpiezas a la vez</label><input type="number" min="1" max="20" value="${c}"></div><button class="btn b-red b-sm" type="button" aria-label="Quitar">×</button>`;
+  d.querySelector('button').onclick=()=>d.remove();$('slotRows').appendChild(d);
+}
+$('addSlot').onclick=()=>addSlotRow();
+$('saveSet').onclick=async()=>{
+  const slots=[...document.querySelectorAll('.slotrow')].map(r=>{const i=r.querySelectorAll('input');return {t:i[0].value.slice(0,5),cap:Number(i[1].value)||1}}).filter(s=>s.t);
+  const wd=[...document.querySelectorAll('#wdays input:checked')].map(i=>Number(i.value));
+  if(!slots.length)return toast('Agrega al menos un horario');
+  const r=await A('admin_save_settings',{p:{slots,work_days:wd,max_days_ahead:Number($('maxAhead').value),min_notice_hours:Number($('minNotice').value)}});
+  toast(r.ok?'Horarios guardados. Tu página ya muestra los cambios.':'Revisa los horarios');if(r.ok)loadSettings();
+};
+function renderBlocks(){
+  $('blkList').innerHTML=(SET.blocked||[]).length?SET.blocked.map(b=>`<span class="chip">${fESs(b.day)}${b.reason?' · '+esc(b.reason):''}<button data-unblock="${b.day}" aria-label="Desbloquear">×</button></span>`).join(''):'<p class="empty">No tienes días bloqueados.</p>';
+  document.querySelectorAll('[data-unblock]').forEach(b=>b.onclick=async()=>{await A('admin_block_day',{p_day:b.dataset.unblock,p_reason:'',p_block:false});toast('Día desbloqueado');loadSettings();load()});
+}
+$('addBlock').onclick=async()=>{if(!$('bDay').value)return toast('Elige una fecha');await A('admin_block_day',{p_day:$('bDay').value,p_reason:$('bWhy').value,p_block:true});$('bDay').value='';$('bWhy').value='';toast('Día bloqueado');loadSettings();load()};
+function renderEmp(){
+  $('empList').innerHTML=(SET.employees||[]).length?SET.employees.map(e=>`<tr><td><span class="dot" style="background:${esc(e.color)}"></span>${esc(e.name)}${e.active?'':' <span class="pill p-cancelled">Inactivo</span>'}</td><td class="hm">${esc(e.phone||'')}</td><td style="text-align:right"><button class="btn b-line b-sm" data-emp="${e.id}">Editar</button></td></tr>`).join(''):'<tr><td class="empty">Agrega a tu primer empleado o equipo.</td></tr>';
+  document.querySelectorAll('[data-emp]').forEach(b=>b.onclick=()=>empModal(SET.employees.find(e=>e.id==b.dataset.emp)));
+}
+$('addEmp').onclick=()=>empModal();
+function empModal(e){
+  modal(`<h3>${e?'Editar':'Agregar'} integrante</h3><div class="sec">
+    <div class="fld"><label for="e-name">Nombre o equipo</label><input id="e-name" value="${esc(e?.name||'')}" placeholder="María / Team A"></div>
+    <div class="row"><div class="fld"><label for="e-phone">Teléfono (opcional)</label><input id="e-phone" value="${esc(e?.phone||'')}"></div>
+    <div class="fld"><label for="e-color">Color en el calendario</label><input id="e-color" type="color" value="${esc(e?.color||'#4F7CAC')}" style="height:46px;padding:4px"></div></div>
+    ${e?`<label style="display:flex;gap:.5rem;align-items:center;font-weight:400;margin-bottom:1rem"><input id="e-act" type="checkbox" style="width:auto" ${e.active?'checked':''}>Activo</label>`:''}
+    <button class="btn b-navy" id="e-save">Guardar</button></div>`);
+  $('e-save').onclick=async()=>{const r=await A('admin_save_employee',{p:{id:e?.id||'',name:$('e-name').value,phone:$('e-phone').value,color:$('e-color').value,active:e?$('e-act').checked:true}});
+    if(r.error)return toast('Escribe un nombre');toast('Guardado');closeM();loadSettings();load()};
+}
+$('savePw').onclick=async()=>{
+  const a=$('np1').value,b=$('np2').value;
+  if(a.length<8)return toast('Usa al menos 8 caracteres');if(a!==b)return toast('Las contraseñas no coinciden');
+  const nh=await sha('bii:'+a);const r=await A('admin_change_password',{p_new:nh});
+  if(r.ok){H=nh;sessionStorage.setItem('bii_h',nh);$('np1').value=$('np2').value='';toast('Contraseña actualizada')}
+};
+
+// refresh every 2 minutes while open
+setInterval(()=>{if(H&&!$('app').classList.contains('hidden')&&!$('modal').innerHTML)load().catch(()=>{})},120000);
+if(H)start();
+</script>
+</body>
+</html>
