@@ -580,7 +580,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cust]');if
 
 // ---------- new appointment ----------
 function newAppt(){
-  const so=Object.entries(SVC).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  const so=Object.entries(SVC).filter(([k])=>k!=='dog').map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
   modal(`<h3>Nueva cita</h3><p class="note">Para clientes que te contactan por teléfono o mensaje. Se guarda como confirmada.</p>
    <div class="sec"><h4>Cliente</h4><div class="row">
      <div class="fld"><label for="n-name">Nombre</label><input id="n-name"></div>
