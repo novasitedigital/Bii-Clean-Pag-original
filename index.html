@@ -225,6 +225,22 @@ header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px
 .rcard p{font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.4;color:var(--navy);flex:1}
 .rcard b{display:block;font-weight:500;color:var(--navy)}
 .rcard small{color:var(--muted);font-size:.85rem}
+@media(min-width:1021px){.rgrid.few{grid-template-columns:repeat(auto-fit,minmax(0,360px));justify-content:center}}
+.rev-acts{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.rev-form{max-width:640px;margin:2rem auto 0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.8rem}
+.rev-form h3{font-family:var(--serif);font-weight:500;font-size:1.8rem;color:var(--navy);line-height:1.1}
+.rf-note{color:var(--muted);font-size:.92rem;margin:.3rem 0 1.2rem}
+.rf-row{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.rf-stars{display:flex;gap:.3rem}
+.rf-stars button{background:none;border:0;padding:2px;cursor:pointer;line-height:0}
+.rf-stars svg{width:30px;height:30px;fill:var(--line);transition:.15s}
+.rf-stars button.on svg{fill:var(--gold-d)}
+.rf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rf-err{color:#B3261E;font-size:.9rem;min-height:1.2em;margin-bottom:.6rem}
+.rf-btns{display:flex;justify-content:flex-end;gap:.6rem}
+.rev-thanks{max-width:640px;margin:2rem auto 0;text-align:center;background:var(--cream);border-radius:16px;padding:1.1rem;color:var(--navy);font-weight:500}
+@media(max-width:640px){.rf-row{grid-template-columns:1fr}.rev-form{padding:1.3rem}}
+
 
 /* AREAS + FAQ */
 .areas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:2rem}
@@ -373,9 +389,24 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
       <h2 class="h2">Kind words from <em>our clients.</em></h2>
     </div>
     <div class="rgrid rv" id="rgrid"></div>
-    <div class="rv" style="text-align:center;margin-top:2rem">
+    <div class="rv rev-acts">
+      <button class="btn b-navy" type="button" id="revOpen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Write a review</button>
       <a class="btn b-ghost" href="https://g.page/r/CUE4QYRQ2JIBECE/review" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="margin-right:.2rem"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Leave us a review on Google</a>
     </div>
+    <form class="rev-form" id="revForm" hidden novalidate>
+      <h3>Share your experience</h3>
+      <p class="rf-note">Your review will appear on our website after we approve it.</p>
+      <div class="rf-row">
+        <div class="fld"><label for="rf-name">Your name</label><input id="rf-name" maxlength="60" placeholder="First name and last initial" autocomplete="name"></div>
+        <div class="fld"><label for="rf-svc">Service</label><select id="rf-svc"><option value="">Choose one</option><option>Residential cleaning</option><option>Commercial cleaning</option><option>Deep or move-out cleaning</option><option>Dog sitting</option></select></div>
+      </div>
+      <div class="fld"><label>Rating</label><div class="rf-stars" id="rfStars" role="radiogroup" aria-label="Rating"></div></div>
+      <div class="fld"><label for="rf-body">Your review</label><textarea id="rf-body" rows="4" maxlength="800" placeholder="Tell us how it went"></textarea></div>
+      <input class="rf-hp" id="rf-web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="rf-err" id="rfErr"></div>
+      <div class="rf-btns"><button class="btn b-ghost" type="button" id="revCancel">Cancel</button><button class="btn b-navy" type="submit" id="rfSend">Send review</button></div>
+    </form>
+    <div class="rev-thanks" id="revThanks" hidden>Thank you! Your review will appear here once it's approved.</div>
   </div>
 </section>
 
@@ -678,7 +709,26 @@ $('areasList').innerHTML=AREAS.map(a=>`<span class="area">${pin}${a}</span>`).jo
 
 // Reviews
 const star='<svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
-$('rgrid').innerHTML=REVIEWS.map(r=>`<figure class="rcard"><div class="stars" aria-label="5 stars">${star.repeat(5)}</div><p>“${esc(r.q)}”</p><figcaption><b>${esc(r.w)}</b><small>${esc(r.t)}</small></figcaption></figure>`).join('');
+const rcard=r=>`<figure class="rcard"><div class="stars" aria-label="${r.s||5} stars">${star.repeat(r.s||5)}</div><p>“${esc(r.q)}”</p><figcaption><b>${esc(r.w)}</b><small>${esc(r.t)}</small></figcaption></figure>`;
+$('rgrid').innerHTML=REVIEWS.map(rcard).join('');
+(async()=>{try{const list=await rpc('public_reviews');if(Array.isArray(list)&&list.length){$('rgrid').classList.toggle('few',list.length<3);$('rgrid').innerHTML=list.map(x=>rcard({q:x.body,w:x.name,t:x.service||'Client',s:x.rating})).join('');}}catch(_){}})();
+{let rate=0;const st=$('rfStars');
+ st.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" role="radio" aria-label="${n} star${n>1?'s':''}">${star}</button>`).join('');
+ const paint=n=>st.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',+b.dataset.n<=n);b.setAttribute('aria-checked',+b.dataset.n===n)});
+ st.onclick=e=>{const b=e.target.closest('button');if(b){rate=+b.dataset.n;paint(rate)}};
+ $('revOpen').onclick=()=>{$('revForm').hidden=false;$('revThanks').hidden=true;$('rf-name').focus()};
+ $('revCancel').onclick=()=>{$('revForm').hidden=true};
+ $('revForm').onsubmit=async e=>{e.preventDefault();const err=$('rfErr');err.textContent='';
+  const body={name:$('rf-name').value.trim(),service:$('rf-svc').value,rating:rate,body:$('rf-body').value.trim(),website:$('rf-web').value};
+  if(body.name.length<2){err.textContent='Please enter your name.';return}
+  if(!rate){err.textContent='Please choose a rating.';return}
+  if(body.body.length<10){err.textContent='Please write a few more words.';return}
+  const btn=$('rfSend');btn.disabled=true;let r;
+  try{r=await rpc('submit_review',{p:body})}catch(_){r={error:'net'}}
+  btn.disabled=false;
+  if(r&&r.ok){$('revForm').reset();rate=0;paint(0);$('revForm').hidden=true;$('revThanks').hidden=false;}
+  else err.textContent=r&&r.error==='busy'?'We are receiving many reviews right now. Please try again later.':'Something went wrong. Please try again.';
+ };}
 
 // Wizard state
 const S={step:1,svc:null,bed:2,bath:2,dogs:1,sqft:'',biz:'Office',extras:[],freq:null,date:null,time:null,via:'Text message'};

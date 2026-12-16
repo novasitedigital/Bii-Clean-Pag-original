@@ -70,6 +70,14 @@ main{padding:28px 32px 100px;max-width:1180px;width:100%}
 .stat span{font-size:.82rem;color:var(--muted)}
 .stat b{display:block;font-family:var(--sans);font-weight:500;font-size:1.8rem;color:var(--navy);line-height:1.1;margin-top:.2rem}
 .empty{color:var(--muted);font-size:.92rem;padding:.8rem 0}
+.rvw{border-top:1px solid var(--line);padding:.9rem 0;display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;align-items:start}
+.rvw:first-child{border-top:0;padding-top:.2rem}
+.rvw .st{color:var(--gold-d);letter-spacing:2px;font-size:1rem}
+.rvw b{color:var(--navy);font-weight:500}.rvw small{color:var(--muted);font-size:.82rem}
+.rvw p{grid-column:1/-1;font-size:.95rem;color:var(--ink);white-space:pre-wrap}
+.rvw .acts{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:760px){.rvw{grid-template-columns:1fr}.rvw .acts{justify-content:flex-start;grid-row:auto}}
+
 
 /* APPT ROW */
 .ap{display:flex;gap:12px;align-items:center;padding:.8rem .2rem;border-bottom:1px solid var(--line);cursor:pointer}
@@ -250,6 +258,7 @@ main{padding:28px 32px 100px;max-width:1180px;width:100%}
       <button data-v="req"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg>Solicitudes<span class="badge hidden" id="nbadge">0</span></button>
       <button data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Calendario</button>
       <button data-v="cus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Clientes</button>
+      <button data-v="rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Reseñas<span class="badge hidden" id="rbadge">0</span></button>
       <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
     </nav>
     <button class="out" id="logout">Cerrar sesión</button>
@@ -309,6 +318,13 @@ main{padding:28px 32px 100px;max-width:1180px;width:100%}
           <input id="cq" placeholder="Buscar por nombre, teléfono, correo o empresa" style="margin-bottom:.8rem">
           <table class="tbl"><thead><tr><th>Cliente</th><th class="hm">Teléfono</th><th class="hm">Visitas</th><th>Próxima</th></tr></thead><tbody id="cList"></tbody></table>
         </div>
+      </section>
+
+      <!-- REVIEWS -->
+      <section data-view="rev" class="hidden">
+        <div class="top"><div><h2>Reseñas</h2><p>Las reseñas que tus clientes escriben en la página. Solo se publican las que tú apruebas.</p></div></div>
+        <div class="card"><h3>Por aprobar</h3><div id="revPend"></div></div>
+        <div class="card" style="margin-top:18px"><h3>Publicadas</h3><div id="revPub"></div></div>
       </section>
 
       <!-- SETTINGS -->
@@ -421,9 +437,23 @@ let VIEW='home';
 function show(v){VIEW=v;document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('hidden',s.dataset.view!==v));
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   window.scrollTo(0,0);
-  if(v==='cus')loadCustomers();if(v==='set')loadSettings();if(v==='cal')renderMonth();}
+  if(v==='cus')loadCustomers();if(v==='set')loadSettings();if(v==='cal')renderMonth();if(v==='rev')loadReviews();}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go);const n=e.target.closest('[data-new]');if(n)newAppt(n.dataset.new||'')});
+
+// ---------- reseñas ----------
+async function loadReviews(){
+  let r;try{r=await A('admin_reviews')}catch(_){return}
+  if(!r||!r.ok)return;
+  const it=r.items||[],pend=it.filter(x=>x.status==='pending'),pub=it.filter(x=>x.status==='approved');
+  $('rbadge').textContent=pend.length;$('rbadge').classList.toggle('hidden',!pend.length);
+  const row=(x,acts)=>`<div class="rvw"><div><span class="st">${'★'.repeat(x.rating)}${'☆'.repeat(5-x.rating)}</span><br><b>${esc(x.name)}</b> <small>· ${esc(x.service||'Sin servicio')} · ${new Date(x.created_at).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})}</small></div><div class="acts">${acts(x)}</div><p>${esc(x.body)}</p></div>`;
+  $('revPend').innerHTML=pend.length?pend.map(x=>row(x,y=>`<button class="btn b-green b-sm" data-rv="${y.id}" data-st="approved">Aprobar</button><button class="btn b-red b-sm" data-rv="${y.id}" data-st="rejected">Rechazar</button>`)).join(''):'<div class="empty">No hay reseñas nuevas.</div>';
+  $('revPub').innerHTML=pub.length?pub.map(x=>row(x,y=>`<button class="btn b-line b-sm" data-rv="${y.id}" data-st="rejected">Quitar de la página</button>`)).join(''):'<div class="empty">Todavía no hay reseñas publicadas.</div>';
+}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-rv]');if(!b)return;
+  b.disabled=true;let r;try{r=await A('admin_review_set',{p_id:+b.dataset.rv,p_status:b.dataset.st})}catch(_){b.disabled=false;return}
+  if(r&&r.ok){toast(b.dataset.st==='approved'?'Reseña publicada':'Reseña quitada');loadReviews()}else{b.disabled=false;toast('No se pudo guardar')}});
 
 // ---------- data ----------
 let MONTH0=null,SEL=null;
@@ -444,6 +474,7 @@ async function start(){
   $('login').classList.add('hidden');$('app').classList.remove('hidden');
   try{await load()}catch(_){}
   try{if(!SET){const r=await A('admin_settings');if(r&&!r.error)SET=r.settings||r}}catch(_){}
+  loadReviews();
 }
 const mondayOf=s=>{const d=pd(s);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return ks(d)};
 
