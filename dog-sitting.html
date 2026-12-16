@@ -142,8 +142,11 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
 .h2 em{font-style:italic}
 .sub{color:var(--muted);max-width:560px;font-size:1.05rem}
 .center{text-align:center}.center .sub{margin:0 auto}.center .eyebrow::after{margin:.9rem auto 0}
-.hero.dog{background:linear-gradient(120deg,#4A3226 0%,#7A4A2E 55%,#C8794A 100%)}
-.hero.dog::before{background:radial-gradient(ellipse at 85% 30%,rgba(247,230,214,.18),transparent 60%)}
+.hero.dog{background:#4A3226;overflow:hidden}
+.hero.dog::after{content:"";position:absolute;top:0;right:0;bottom:0;width:62%;background:url('https://images.unsplash.com/photo-1628234506867-b9b1af67bc06?auto=format&fit=crop&w=1600&q=70') 45% center/cover;z-index:0}
+.hero.dog::before{z-index:1;background:linear-gradient(90deg,#4A3226 38%,rgba(74,50,38,.72) 52%,rgba(74,50,38,.15) 72%,rgba(74,50,38,0) 100%)}
+.hero.dog .wrap{z-index:2}
+@media(max-width:900px){.hero.dog::after{width:100%;background-position:60% center}.hero.dog::before{background:linear-gradient(180deg,rgba(74,50,38,.82),rgba(74,50,38,.9))}}
 .hero.dog .lbl{color:#F7E6D6}
 .b-warm2{background:#F7E6D6;color:#4A3226}.b-warm2:hover{background:#fff}
 /* PETS — estilo propio, más cálido */
