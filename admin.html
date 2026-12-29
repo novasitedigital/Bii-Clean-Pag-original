@@ -361,6 +361,7 @@ main{padding:28px 32px 100px;max-width:1180px;width:100%}
           </div>
           <div class="card">
             <h3>Contraseña</h3>
+            <div class="fld"><label for="np0">Contraseña actual</label><input id="np0" type="password" autocomplete="current-password"></div>
             <div class="fld"><label for="np1">Nueva contraseña</label><input id="np1" type="password" autocomplete="new-password" minlength="8"></div>
             <div class="fld"><label for="np2">Repetir contraseña</label><input id="np2" type="password" autocomplete="new-password"></div>
             <button class="btn b-navy" id="savePw">Cambiar contraseña</button>
@@ -385,6 +386,7 @@ const SVC={std:'Standard Residential',deep:'Deep Cleaning',in:'Move-In Cleaning'
 const WIN={'08:00':'Mañana','12:00':'Mediodía','15:00':'Tarde','18:00':'Noche','20:00':'Toda la noche'};
 const WIN_EN={'08:00':'in the morning','12:00':'at midday','15:00':'in the afternoon','18:00':'in the evening','20:00':'overnight'};
 const isPet=a=>String(a.service||'').startsWith('dog');
+const xs=d=>Array.isArray(d?.extras)?d.extras:[];
 const num=f=>String(f||'').replace('BII-','');
 const TL=a=>isPet(a)&&WIN[a.slot_time]?WIN[a.slot_time]:lbl(a.slot_time);
 const TLEN=a=>isPet(a)&&WIN_EN[a.slot_time]?WIN_EN[a.slot_time]:'at '+lbl(a.slot_time);
@@ -526,7 +528,7 @@ function renderReq(){
       <div><span>Frecuencia</span>${FQ[a.frequency]}</div>
       <div><span>${isPet(a)?'Mascota':'Espacio'}</span>${esc(detailsTxt(a))||'—'}</div>
       ${petInfo(a)}
-      ${(d.extras||[]).length?`<div><span>Extras</span>${esc(d.extras.join(', '))}</div>`:''}
+      ${xs(d).length?`<div><span>Extras</span>${esc(xs(d).join(', '))}</div>`:''}
       <div><span>Dirección</span>${esc(c.address)}, ${esc(c.zip)}</div>
       <div><span>Contacto</span>${phoneFmt(c.phone)}<br>${esc(c.email)}</div>
       <div><span>Prefiere</span>${esc(a.via||'Text message')}</div>
@@ -594,7 +596,7 @@ function confirmModal(a){
   let done=false;
   wireSend(a.customer.phone,ta,async()=>{
     if(done)return true;
-    if(pr.value===''||Number(pr.value)<0){toast('Escribe el precio');pr.focus();return false}
+    if(pr.value===''||!(Number(pr.value)>=0)){toast('Escribe el precio');pr.focus();return false}
     const r=await A('admin_confirm',{p_id:a.id,p_price:Number(pr.value),p_employee:$('m-emp').value?Number($('m-emp').value):null});
     if(r.error){toast('No se pudo confirmar');return false}
     done=true;toast('Cita confirmada');load();setTimeout(closeM,400);return true;
@@ -623,7 +625,7 @@ function openAppt(a){
    ${a.blocked?'<div class="warnbox">Esta cita cae en un día que tienes bloqueado.</div>':''}
    <div class="sec"><div class="kv" style="margin:0">
      <div><span>Servicio</span>${SVC[a.service]}</div><div><span>Fecha</span>${fES(a.day)}${rangeES(a)}<br>${TL(a)}</div>
-     <div><span>${isPet(a)?'Mascota':'Espacio'}</span>${esc(detailsTxt(a))||'—'}</div>${petInfo(a)}${(a.details?.extras||[]).length?`<div><span>Extras</span>${esc(a.details.extras.join(', '))}</div>`:''}
+     <div><span>${isPet(a)?'Mascota':'Espacio'}</span>${esc(detailsTxt(a))||'—'}</div>${petInfo(a)}${xs(a.details).length?`<div><span>Extras</span>${esc(xs(a.details).join(', '))}</div>`:''}
      <div><span>Dirección</span>${esc(c.address||'—')}${c.zip?', '+esc(c.zip):''}</div><div><span>Teléfono</span>${phoneFmt(c.phone)}</div><div><span>Correo</span>${esc(c.email||'—')}</div>
    </div>
    ${a.client_notes?`<p class="note" style="margin-top:.6rem">Nota del cliente: “${esc(a.client_notes)}”</p>`:''}
@@ -646,7 +648,7 @@ function openAppt(a){
      <div class="row" style="margin-top:.6rem"><div class="fld"><label for="s-price">Precio por visita</label><input id="s-price" type="number" min="0" step="0.01" value="${a.price??''}"></div>
      <div class="fld"><label for="s-emp">Equipo</label><select id="s-emp">${empOpts(a.employee_id)}</select></div></div>
      <div class="acts"><button class="btn b-navy b-sm" id="s-save">Aplicar a próximas</button><button class="btn b-red b-sm" id="s-stop">Detener serie</button></div></div>`:''}`);
-  const done=async(r,msg)=>{if(!r||r.error){toast('No se pudo guardar');return}toast(msg);await load();closeM()};
+  const done=async(r,msg)=>{if(!r||r.error){toast(r&&r.error==='price'?'Revisa el precio':'No se pudo guardar');return}toast(msg);await load();closeM()};
   if($('m-conf'))$('m-conf').onclick=()=>confirmModal(a);
   $('m-save').onclick=async()=>done(await A('admin_update_appt',{p_id:a.id,p:{price:$('m-price').value,employee_id:$('m-emp').value,admin_notes:$('m-notes').value}}),'Cambios guardados');
   if($('m-done'))$('m-done').onclick=async()=>done(await A('admin_set_status',{p_id:a.id,p_status:'completed'}),'Marcada como completada');
@@ -697,7 +699,7 @@ function newAppt(day){
     if(v('n-name').length<2||v('n-phone').replace(/\D/g,'').length<10||!v('n-day')||!v('n-time'))return toast('Completa nombre, teléfono, fecha y hora');
     const r=await A('admin_create_appt',{p:{name:v('n-name'),phone:v('n-phone'),email:v('n-email'),company:v('n-company'),address:v('n-addr'),zip:v('n-zip'),
       service:v('n-svc'),frequency:v('n-fq'),day:v('n-day'),time:v('n-time').slice(0,5),price:v('n-price'),employee_id:v('n-emp'),admin_notes:v('n-notes')}});
-    if(r.error)return toast('Revisa los datos del cliente');
+    if(r.error)return toast({price:'Revisa el precio',time:'Revisa la hora',day:'Revisa la fecha'}[r.error]||'Revisa los datos del cliente');
     toast('Cita guardada');await load();followUp(r,T.confirm(r,r.price||0),'Cita guardada. ¿Enviar confirmación?');
   };
 }
@@ -815,10 +817,14 @@ function empModal(e){
     if(r.error)return toast('Escribe un nombre');toast('Guardado');closeM();loadSettings();load()};
 }
 $('savePw').onclick=async()=>{
-  const a=$('np1').value,b=$('np2').value;
+  const c=$('np0').value,a=$('np1').value,b=$('np2').value;
+  if(!c)return toast('Escribe tu contraseña actual');
   if(a.length<8)return toast('Usa al menos 8 caracteres');if(a!==b)return toast('Las contraseñas no coinciden');
+  if(await sha('bii:'+c)!==H)return toast('La contraseña actual no es correcta');
+  if(a===c)return toast('La nueva debe ser distinta a la actual');
   const nh=await sha('bii:'+a);const r=await A('admin_change_password',{p_new:nh});
-  if(r.ok){H=nh;sessionStorage.setItem('bii_h',nh);$('np1').value=$('np2').value='';toast('Contraseña actualizada')}
+  if(r.ok){H=nh;sessionStorage.setItem('bii_h',nh);$('np0').value=$('np1').value=$('np2').value='';toast('Contraseña actualizada')}
+  else toast('No se pudo cambiar la contraseña');
 };
 
 // refresh every 2 minutes while open

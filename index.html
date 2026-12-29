@@ -465,17 +465,17 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
           <div id="pet-fields">
             <div class="row">
               <div class="fld"><label>Number of pets</label><div class="counter" data-k="dogs"><button type="button" data-d="-1">−</button><span>1</span><button type="button" data-d="1">+</button></div></div>
-              <div class="fld"><label for="p-name">Pet's name(s)</label><input id="p-name" placeholder="Max, Luna"></div>
+              <div class="fld"><label for="p-name">Pet's name(s)</label><input id="p-name" maxlength="120" placeholder="Max, Luna"></div>
             </div>
             <div class="row">
-              <div class="fld"><label for="p-breed">Breed(s)</label><input id="p-breed" placeholder="Golden Retriever"></div>
-              <div class="fld"><label for="p-age">Age(s)</label><input id="p-age" placeholder="3 years"></div>
+              <div class="fld"><label for="p-breed">Breed(s)</label><input id="p-breed" maxlength="120" placeholder="Golden Retriever"></div>
+              <div class="fld"><label for="p-age">Age(s)</label><input id="p-age" maxlength="60" placeholder="3 years"></div>
             </div>
             <div class="row">
-              <div class="fld"><label for="p-weight">Approx. weight</label><input id="p-weight" placeholder="60 lb"></div>
+              <div class="fld"><label for="p-weight">Approx. weight</label><input id="p-weight" maxlength="60" placeholder="60 lb"></div>
               <div class="fld" id="walk-fld"><label for="p-walk">Walk length</label><select id="p-walk"><option>20 minutes</option><option>30 minutes</option><option>60 minutes</option></select></div>
             </div>
-            <div class="fld"><label for="p-med">Medical conditions, allergies or medications <span style="color:var(--muted);font-weight:400">(optional)</span></label><textarea id="p-med" rows="2" placeholder="None"></textarea></div>
+            <div class="fld"><label for="p-med">Medical conditions, allergies or medications <span style="color:var(--muted);font-weight:400">(optional)</span></label><textarea id="p-med" maxlength="600" rows="2" placeholder="None"></textarea></div>
           </div>
           <div id="biz-fields" class="fld"><label for="f-biz">Type of space</label>
             <select id="f-biz"><option>Office</option><option>Retail store</option><option>Medical / dental office</option><option>Restaurant</option><option>Gym / studio</option><option>Other</option></select></div>
@@ -503,23 +503,23 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
           <h3>Your details</h3>
           <p class="hint">We'll send your quote here.</p>
           <div class="row">
-            <div class="fld"><label for="c-name">Full name</label><input id="c-name" autocomplete="name" placeholder="Jane Smith"></div>
-            <div class="fld"><label for="c-phone">Mobile phone</label><input id="c-phone" type="tel" autocomplete="tel" placeholder="(317) 555-0123"></div>
+            <div class="fld"><label for="c-name">Full name</label><input id="c-name" maxlength="80" autocomplete="name" placeholder="Jane Smith"></div>
+            <div class="fld"><label for="c-phone">Mobile phone</label><input id="c-phone" maxlength="20" type="tel" autocomplete="tel" placeholder="(317) 555-0123"></div>
           </div>
           <div class="row">
-            <div class="fld"><label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" placeholder="jane@email.com"></div>
-            <div class="fld"><label for="c-zip">ZIP code</label><input id="c-zip" inputmode="numeric" autocomplete="postal-code" placeholder="46032"></div>
+            <div class="fld"><label for="c-email">Email</label><input id="c-email" maxlength="120" type="email" autocomplete="email" placeholder="jane@email.com"></div>
+            <div class="fld"><label for="c-zip">ZIP code</label><input id="c-zip" maxlength="5" inputmode="numeric" autocomplete="postal-code" placeholder="46032"></div>
           </div>
-          <div class="fld" id="company-fld" style="display:none"><label for="c-company">Company name</label><input id="c-company" autocomplete="organization" placeholder="Company LLC"></div>
-          <div class="fld"><label for="c-addr">Address</label><input id="c-addr" autocomplete="street-address" placeholder="123 Main St"></div>
+          <div class="fld" id="company-fld" style="display:none"><label for="c-company">Company name</label><input id="c-company" maxlength="100" autocomplete="organization" placeholder="Company LLC"></div>
+          <div class="fld"><label for="c-addr">Address</label><input id="c-addr" maxlength="160" autocomplete="street-address" placeholder="123 Main St"></div>
           <div id="pet-contact" style="display:none">
             <div class="row">
-              <div class="fld"><label for="p-ename">Emergency contact name</label><input id="p-ename" placeholder="John Smith"></div>
-              <div class="fld"><label for="p-ephone">Emergency contact phone</label><input id="p-ephone" type="tel" placeholder="(317) 555-0199"></div>
+              <div class="fld"><label for="p-ename">Emergency contact name</label><input id="p-ename" maxlength="80" placeholder="John Smith"></div>
+              <div class="fld"><label for="p-ephone">Emergency contact phone</label><input id="p-ephone" maxlength="20" type="tel" placeholder="(317) 555-0199"></div>
             </div>
-            <div class="fld"><label for="p-vet">Veterinarian <span style="color:var(--muted);font-weight:400">(name and phone, optional)</span></label><input id="p-vet" placeholder="Carmel Animal Hospital · (317) 555-0100"></div>
+            <div class="fld"><label for="p-vet">Veterinarian <span style="color:var(--muted);font-weight:400">(name and phone, optional)</span></label><input id="p-vet" maxlength="160" placeholder="Carmel Animal Hospital · (317) 555-0100"></div>
           </div>
-          <div class="fld"><label for="c-notes" id="notes-lbl">Anything we should know? <span style="color:var(--muted);font-weight:400">(optional)</span></label><textarea id="c-notes" rows="2" placeholder="Pets, gate code, access hours…"></textarea></div>
+          <div class="fld"><label for="c-notes" id="notes-lbl">Anything we should know? <span style="color:var(--muted);font-weight:400">(optional)</span></label><textarea id="c-notes" maxlength="800" rows="2" placeholder="Pets, gate code, access hours…"></textarea></div>
           <div class="fld"><label>Send my quote by</label><div class="opts" id="o-via" style="grid-template-columns:1fr 1fr"></div></div>
           <label class="ack" id="ack-fld" style="display:none"><input type="checkbox" id="p-ack">I understand a meet-and-greet is required before the first booking, and that hours for overnight or extended care are agreed upon before confirming.</label>
         </div>
@@ -563,7 +563,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
     <p class="sub">Enter your booking number and the last 4 digits of your phone.</p>
     <form class="chkbox" id="chkform">
       <div class="chkrow">
-        <input id="k-folio" placeholder="Booking number (e.g. 1024)" autocomplete="off" aria-label="Booking number">
+        <input id="k-folio" maxlength="12" placeholder="Booking number (e.g. 1024)" autocomplete="off" aria-label="Booking number">
         <input id="k-last4" placeholder="Last 4 of phone" inputmode="numeric" maxlength="4" aria-label="Last 4 digits of phone">
         <button class="btn b-navy" type="submit">Check</button>
       </div>
@@ -761,7 +761,16 @@ function petDayOpen(dt){
 }
 async function loadCfg(){
   try{CFG=await rpc('public_config');}catch(e){CFG=null}
-  if(S.step===4)cal();
+  if(S.step===4){openMonth();cal()}
+}
+// If the current month has no open days left, start on the next one
+function openMonth(){
+  if(!CFG||S.date)return;
+  const t0=new Date(CFG.today+'T00:00:00');
+  if(view.getFullYear()!==t0.getFullYear()||view.getMonth()!==t0.getMonth())return;
+  const y=view.getFullYear(),m=view.getMonth(),len=new Date(y,m+1,0).getDate();
+  for(let d=1;d<=len;d++)if(dayOpen(new Date(y,m,d)))return;
+  view.setMonth(m+1);
 }
 function cal(){
   if(!CFG){$('days').innerHTML='';$('slots').innerHTML='<p class="loading">Online booking is loading… If this takes too long, text us at (317) 970-0156.</p>';return}
@@ -824,7 +833,7 @@ function go(n){
   document.querySelector('.wz-step[data-s="4"] .hint').textContent=pet?'Choose your preferred start day and time of day. We\u2019ll confirm the exact hours with you.':'Only open times are shown.';
   $('company-fld').style.display=biz?'block':'none';
   document.querySelector('.wz-step[data-s="2"] h3').textContent=pet?'Tell us about your pet':'Tell us about the space';
-  if(n===4)cal();
+  if(n===4){openMonth();cal();if(!CFG)loadCfg()}
   $('err').textContent='';
 }
 function valid(){
@@ -867,9 +876,10 @@ async function send(){
   }
   const E={taken:'Sorry, that time was just taken. Please pick another one.',unavailable:'That time is no longer available. Please pick another one.',
     limit:'You already have open requests with us. Text us at (317) 970-0156 and we\u2019ll help you.',
-    phone:'Enter a valid 10-digit US mobile phone.',email:'Enter a valid email.',zip:'Enter a 5-digit ZIP code.',name:'Enter your name.',address:'Enter the service address.',
+    phone:'Enter a valid 10-digit US mobile phone.',email:'Enter a valid email.',zip:'Enter a 5-digit ZIP code.',name:'Enter your full name.',address:'Enter the full service address.',
+    too_long:'One of your notes is too long. Please shorten it and try again.',end_day:'Check the last day: it can be up to 30 days after the first one.',
     net:'We couldn\u2019t send your request. Check your connection and try again, or text us at (317) 970-0156.'};
-  if(res&&(res.error==='taken'||res.error==='unavailable')){S.time=null;await loadCfg();go(4);$('err').textContent=E[res.error];summary();return}
+  if(res&&['taken','unavailable','day','time'].includes(res.error)){res.error=res.error==='taken'?'taken':'unavailable';S.time=null;await loadCfg();go(4);$('err').textContent=E[res.error];summary();return}
   $('err').textContent=E[res&&res.error]||E.net;
 }
 $('ics').onclick=()=>{
@@ -900,7 +910,7 @@ $('chkform').onsubmit=async e=>{
   if(!f||!/^\d{4}$/.test(l)){out.innerHTML='<span style="color:#b4431b">Enter your booking number and the last 4 digits of your phone.</span>';return}
   out.innerHTML='<span class="loading">Checking…</span>';
   let r;try{r=await rpc('check_booking',{p_folio:f,p_last4:l})}catch(_){r={error:'net'}}
-  if(!r||r.error){out.innerHTML='<span style="color:#b4431b">'+(r&&r.error==='net'?'Connection error. Try again.':'We couldn\u2019t find that booking. Check the number and try again.')+'</span>';return}
+  if(!r||r.error){out.innerHTML='<span style="color:#b4431b">'+(r&&r.error==='net'?'Connection error. Try again.':r&&r.error==='locked'?'Too many attempts. Try again in an hour, or text or call us at (317) 970-0156.':'We couldn\u2019t find that booking. Check the number and try again.')+'</span>';return}
   const d=new Date(r.day+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
   out.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><b style="color:var(--navy)">Booking #${String(r.folio).replace('BII-','')}</b><span class="pill p-${r.status}">${STN[r.status]}</span></div>
    <div style="margin-top:.6rem;color:var(--ink)">${SVCN[r.service]||r.service} · ${FQN[r.frequency]||''}<br>${d}${r.end_day&&r.end_day!==r.day?' – '+new Date(r.end_day+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'}):''} · ${tlabel(r.slot_time,r.service)}${r.price!=null&&r.status!=='pending'?`<br>Price: <b>$${Number(r.price).toFixed(2)}</b>`:''}</div>
