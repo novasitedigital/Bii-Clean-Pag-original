@@ -79,25 +79,6 @@ header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px
 .ovc span svg{width:17px;height:17px}
 
 /* RESIDENTIAL — misma estructura que Dog Sitting */
-.resi{background:var(--cream);margin:0 16px 90px;border-radius:40px;padding:90px 0}
-.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:2.6rem}
-.pcard{background:#fff;border-radius:30px;padding:1.9rem 1.7rem;display:flex;flex-direction:column;transition:.25s;box-shadow:0 14px 34px -24px rgba(14,26,58,.5)}
-.pcard:hover{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(14,26,58,.55)}
-.pcard i{width:58px;height:58px;border-radius:50%;background:var(--cream);display:grid;place-items:center;margin-bottom:1rem}
-.pcard i svg{width:28px;height:28px;stroke:var(--gold-d);fill:none;stroke-width:1.5}
-.pcard h3{font-family:var(--serif);font-weight:600;font-size:1.7rem;color:var(--navy);line-height:1.1;margin-bottom:.5rem}
-.pcard p{color:var(--muted);flex:1;margin-bottom:1.3rem}
-.pcard .btn{align-self:flex-start}
-.pinfo{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
-.pinfo>div{background:rgba(255,255,255,.75);border-radius:26px;padding:1.6rem 1.7rem}
-.pinfo h3{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);font-weight:500;margin-bottom:.9rem}
-.pinfo ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;font-size:.95rem}
-.pinfo li{display:flex;gap:.55rem;align-items:flex-start}
-.pinfo li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:.55rem;flex-shrink:0}
-.pinfo .imp{background:var(--navy);color:#fff}
-.pinfo .imp h3{color:var(--gold)}
-.resi .areas-t{text-align:center;margin-top:3rem;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--navy);font-weight:500}
-.resi .areas{margin-top:1.1rem}
 .ack{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;background:var(--cream);border-radius:12px;padding:.8rem .9rem;cursor:pointer}
 .ack input{width:18px;height:18px;margin-top:2px;accent-color:var(--navy);flex-shrink:0}
 
@@ -224,9 +205,6 @@ a.ct:hover{background:var(--navy);color:#fff}
 @media(max-width:560px){.cts{grid-template-columns:1fr;gap:10px}.ct{padding:1.1rem 1rem}.ct svg{width:24px;height:24px;margin-bottom:.2rem}}
 
 /* AREAS + FAQ */
-.areas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:2rem}
-.area{display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:999px;padding:.7rem 1.3rem;color:var(--navy);background:#fff}
-.area svg{width:16px;height:16px;stroke:var(--gold-d);fill:none;stroke-width:2}
 .faq{max-width:780px;margin:2.6rem auto 0}
 details{border-bottom:1px solid var(--line);padding:1.2rem 0}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;font-family:var(--serif);font-weight:600;font-size:1.35rem;color:var(--navy)}
@@ -274,10 +252,8 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
   .hero-txt{padding:90px 0}
   .hero-img img{max-height:440px}
   .hm{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%)}
-  .ovg,.pinfo{grid-template-columns:1fr}
+  .ovg{grid-template-columns:1fr}
   .ovc{min-height:260px}
-  .pcards{grid-template-columns:1fr 1fr}
-  .resi{margin:0 10px 60px;border-radius:28px;padding:64px 0}
   .why{grid-template-columns:1fr}.why-img{min-height:320px}
   .why-txt{padding:60px 24px;max-width:none}
   .badges{grid-template-columns:1fr 1fr}
@@ -295,8 +271,6 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
   .hero::before{background:linear-gradient(180deg,rgba(14,26,58,.86),rgba(14,26,58,.72) 60%,rgba(14,26,58,.5))}
   .hero-txt{padding:70px 0 80px}
   .hero-img img{max-height:380px}
-  .pcards{grid-template-columns:1fr;gap:14px}
-  .pcard{padding:1.5rem 1.4rem;border-radius:24px}
   .ov{padding:60px 0 0}
   .badges{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr}
@@ -316,7 +290,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
     <a href="#top" class="logo" aria-label="Bii Cleaning Co."><img src="assets/logo-h.png" alt="Bii Cleaning Co."></a>
     <ul class="menu">
       <li><a href="#top">Home</a></li>
-      <li><a href="#residential">Residential Cleaning</a></li>
+      <li><a href="residential.html">Residential Cleaning</a></li>
       <li><a href="commercial.html">Commercial Cleaning</a></li>
       <li><a href="dog-sitting.html">Dog Sitting</a></li>
       <li><a href="#about">About</a></li>
@@ -328,7 +302,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
     </div>
   </div>
   <nav class="mnav" id="mnav">
-    <a href="#top">Home</a><a href="#residential">Residential Cleaning</a><a href="commercial.html">Commercial Cleaning</a><a href="dog-sitting.html">Dog Sitting</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#top">Home</a><a href="residential.html">Residential Cleaning</a><a href="commercial.html">Commercial Cleaning</a><a href="dog-sitting.html">Dog Sitting</a><a href="#about">About</a><a href="#contact">Contact</a>
     <a class="btn b-gold" href="#book">Get a Quote</a>
   </nav>
 </header>
@@ -356,7 +330,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
       <h2 class="h2">Every space, <em>one standard.</em></h2>
     </div>
     <div class="ovg rv">
-      <a class="ovc" href="#residential" style="background-image:url('https://images.unsplash.com/photo-1616137356540-b13b2a04a507?auto=format&fit=crop&w=900&q=70')"><div><h3>Residential Cleaning</h3><p>For your home, on your schedule.</p><span>See home cleaning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a class="ovc" href="residential.html" style="background-image:url('https://images.unsplash.com/photo-1616137356540-b13b2a04a507?auto=format&fit=crop&w=900&q=70')"><div><h3>Residential Cleaning</h3><p>For your home, on your schedule.</p><span>See home cleaning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
       <a class="ovc" href="commercial.html" style="background-image:url('https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=900&q=75')"><div><h3>Commercial Cleaning</h3><p>Offices, retail and professional spaces.</p><span>See commercial cleaning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
       <a class="ovc" href="dog-sitting.html" style="background-image:url('assets/foto-dog-sitting.jpg?v=2')"><div><h3>Dog Sitting</h3><p>Loving care while you're away.</p><span>See pet care <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
     </div>
@@ -389,25 +363,6 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
       <div class="rf-btns"><button class="btn b-ghost" type="button" id="revCancel">Cancel</button><button class="btn b-navy" type="submit" id="rfSend">Send review</button></div>
     </form>
     <div class="rev-thanks" id="revThanks" hidden>Thank you! Your review will appear here once it's approved.</div>
-  </div>
-</section>
-
-<!-- RESIDENTIAL CLEANING -->
-<section id="residential" class="resi">
-  <div class="wrap">
-    <div class="center rv">
-      <span class="eyebrow">Residential Cleaning</span>
-      <h2 class="h2">Your home, <em>at its best.</em></h2>
-      <p class="sub">Choose the type of cleaning your home needs and pick a day and time. You'll receive a custom quote before anything is confirmed.</p>
-    </div>
-    <div class="pcards rv" id="list-home"></div>
-    <div class="pinfo rv">
-      <div><h3>Your estimate</h3><ul><li>Bedrooms and bathrooms</li><li>Approximate size of your home</li><li>Extras, like inside the fridge, oven or cabinets</li><li>How often: one time, weekly, every 2 weeks or monthly</li></ul></div>
-      <div><h3>Walk-through</h3><ul><li>We can see your home before preparing your quote</li><li>Request it in the notes when you book, or call or text us</li><li>We agree on the day and time with you</li></ul></div>
-      <div class="imp"><h3>Your booking</h3><ul><li>Your time is held when you send your request</li><li>It's confirmed once you agree to the price</li><li>You get an email reminder the day before</li><li>Recurring visits keep the same day and time</li></ul></div>
-    </div>
-    <p class="areas-t rv">Service areas</p>
-    <div class="areas rv" id="areasList"></div>
   </div>
 </section>
 
@@ -615,7 +570,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
   <div class="wrap">
     <div class="ft">
       <a href="#top" class="logo"><img src="assets/logo-h.png" alt="Bii Cleaning Co."></a>
-      <nav class="fnav"><a href="#top">Home</a><a href="#residential">Residential Cleaning</a><a href="commercial.html">Commercial Cleaning</a><a href="dog-sitting.html">Dog Sitting</a><a href="#about">About</a><a href="#status">My booking</a><a href="#contact">Contact</a></nav>
+      <nav class="fnav"><a href="#top">Home</a><a href="residential.html">Residential Cleaning</a><a href="commercial.html">Commercial Cleaning</a><a href="dog-sitting.html">Dog Sitting</a><a href="#about">About</a><a href="#status">My booking</a><a href="#contact">Contact</a></nav>
       <div class="soc">
         <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 9V7c0-.8.6-1 1-1h2V2h-3c-3 0-4 2.2-4 4.4V9H7v4h3v9h4v-9h3l.5-4z"/></svg></a>
         <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.4 2.2 2.2 4.4 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.5 2.3 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.5-.1 5.7-2.3 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.5-2.3-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg></a>
@@ -664,7 +619,6 @@ const EXTRAS_BIZ=['Interior windows','Restroom restock','Kitchen / break room','
 const FREQ=[{n:'One time',d:'A single visit',k:'once'},{n:'Weekly',d:'Same day every week',k:'weekly'},{n:'Every 2 weeks',d:'Same day every 2 weeks',k:'biweekly'},{n:'Monthly',d:'Every 4 weeks',k:'monthly'}];
 const label=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`};
 const VIA=[{n:'Text message',d:'SMS to my phone'},{n:'WhatsApp',d:'Message on WhatsApp'}];
-const AREAS=['Carmel','Zionsville','Westfield','Noblesville','Whitestown','North Indianapolis'];
 const REVIEWS=[
  {q:'Your client’s review will appear here.',w:'Client name',t:'Residential client'},
  {q:'A review from one of your business clients will appear here.',w:'Client name',t:'Commercial client'},
@@ -673,12 +627,6 @@ const REVIEWS=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arrow='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const pin='<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
-
-const HICO={std:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',deep:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',in:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',out:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',empty:'<path d="M5 21V3h11v18M3 21h18M16 6h3v15M12 12h.01"/>',occ:'<path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M2 13a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v6H2zM5 19v2M19 19v2"/>'};
-const hcard=s=>`<div class="pcard"><i><svg viewBox="0 0 24 24">${HICO[s.id]}</svg></i><h3>${s.n}</h3><p>${s.d}</p><button class="btn b-navy" type="button" data-book="${s.id}" aria-label="Book ${s.n}">Book now ${arrow.replace('<svg','<svg fill="none" stroke="currentColor" stroke-width="2"')}</button></div>`;
-$('list-home').innerHTML=SVC.filter(s=>s.home).map(hcard).join('');
-$('areasList').innerHTML=AREAS.map(a=>`<span class="area">${pin}${a}</span>`).join('');
 
 // Reviews
 const star='<svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
@@ -896,7 +844,6 @@ $('ics').onclick=()=>{
 };
 $('again').onclick=()=>{['c-name','c-phone','c-email','c-zip','c-addr','c-company','c-notes','p-name','p-breed','p-age','p-weight','p-med','p-ename','p-ephone','p-vet','p-end'].forEach(i=>$(i).value='');Object.assign(S,{svc:null,freq:null,date:null,time:null,extras:[]});mark(['o-home','o-biz','o-pet','o-freq'],'');setExtras();summary();go(1)};
 const pick=id=>{S.svc=id;S.time=null;mark(['o-home','o-biz','o-pet'],id);setExtras();summary();go(2);$('book').scrollIntoView({behavior:'smooth'})};
-document.querySelectorAll('#list-home').forEach(l=>l.onclick=e=>{const b=e.target.closest('[data-book]');if(b)pick(b.dataset.book)});
 {const q=new URLSearchParams(location.search).get('svc');if(q&&SVC.some(x=>x.id===q))setTimeout(()=>pick(q),300);}
 summary();go(1);loadCfg();
 
