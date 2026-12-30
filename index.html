@@ -103,7 +103,7 @@ header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px
 
 /* WHY */
 .why{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);padding:0}
-.why-img{min-height:520px;background:#c9c3b8 url('assets/foto-about.jpg?v=2') center top/cover}
+.why-img{min-height:520px;background:#c9c3b8 url('assets/foto-about.jpg?v=3') center top/cover}
 .why-txt{padding:80px 64px;max-width:640px}
 .why-txt p{color:var(--ink);margin-top:.9rem}
 .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:2.2rem}
@@ -146,6 +146,7 @@ header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px
 .counter span{flex:1;text-align:center;font-weight:500}
 .extras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .chk{display:flex;align-items:center;gap:.55rem;border:1.5px solid var(--line);border-radius:12px;padding:.65rem .8rem;cursor:pointer;font-size:.9rem;user-select:none}
+.fld .chk{display:flex;margin-bottom:0}
 .chk input{accent-color:var(--navy);width:16px;height:16px}
 .chk:has(input:checked){border-color:var(--navy);background:var(--cream)}
 .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem;max-width:460px}
@@ -191,6 +192,7 @@ header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px
 /* REVIEWS */
 .rev{padding:80px 0 40px}
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:2.6rem}
+.rgrid:empty{display:none}
 .rcard{background:var(--cream);border-radius:22px;padding:1.9rem 1.8rem;display:flex;flex-direction:column;gap:1rem}
 .stars{display:flex;gap:3px}.stars svg{width:18px;height:18px;fill:var(--gold-d)}
 .rcard p{font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.4;color:var(--navy);flex:1}
@@ -665,11 +667,7 @@ const FREQ=[{n:'One time',d:'A single visit',k:'once'},{n:'Weekly',d:'Same day e
 const label=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`};
 const VIA=[{n:'Text message',d:'SMS to my phone'},{n:'WhatsApp',d:'Message on WhatsApp'}];
 const AREAS=['Carmel','Zionsville','Westfield','Noblesville','Whitestown','North Indianapolis'];
-const REVIEWS=[
- {q:'Your client’s review will appear here.',w:'Client name',t:'Residential client'},
- {q:'A review from one of your business clients will appear here.',w:'Client name',t:'Commercial client'},
- {q:'Your client’s review will appear here.',w:'Client name',t:'Move-out cleaning'}
-];
+const REVIEWS=[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arrow='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
