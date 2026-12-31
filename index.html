@@ -837,8 +837,8 @@ $('ics').onclick=()=>{
   const rr={Weekly:'FREQ=WEEKLY','Every 2 weeks':'FREQ=WEEKLY;INTERVAL=2',Monthly:'FREQ=MONTHLY'}[S.freq];
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bii Cleaning Co//EN','BEGIN:VEVENT',`UID:BII-${$('folio').textContent}@biicleaning.com`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z`,`DTSTART;TZID=America/Indiana/Indianapolis:${st}`,`DTEND;TZID=America/Indiana/Indianapolis:${en}`,
-    rr?`RRULE:${rr}`:'',`SUMMARY:${svcObj().n} – Bii Cleaning Co.`,`LOCATION:${$('c-addr').value}`,
-    'DESCRIPTION:Questions? Call or text (317) 970-0156','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Bii Cleaning tomorrow','END:VALARM','BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Bii Cleaning in 1 hour','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+    rr?`RRULE:${rr}`:'',`SUMMARY:${svcObj().n} – Bii Cleaning Co. (#${$('folio').textContent})`,`LOCATION:${$('c-addr').value}`,
+    `DESCRIPTION:Booking number: ${$('folio').textContent}\\nQuestions? Call or text (317) 970-0156`,'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Bii Cleaning tomorrow','END:VALARM','BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Bii Cleaning in 1 hour','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='bii-cleaning.ics';a.click();
 };
 $('again').onclick=()=>{['c-name','c-phone','c-email','c-zip','c-addr','c-company','c-notes','p-name','p-breed','p-age','p-weight','p-med','p-ename','p-ephone','p-vet','p-end'].forEach(i=>$(i).value='');Object.assign(S,{svc:null,freq:null,date:null,time:null,extras:[]});mark(['o-home','o-biz','o-pet','o-freq'],'');setExtras();summary();go(1)};
