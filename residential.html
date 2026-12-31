@@ -98,7 +98,10 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
 .pcard i svg{width:28px;height:28px;stroke:var(--gold-d);fill:none;stroke-width:1.5}
 .pcard h3{font-family:var(--serif);font-weight:600;font-size:1.7rem;color:var(--navy);line-height:1.1;margin-bottom:.8rem}
 .pinfo ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;font-size:.95rem}
-.pcard p{flex:1;color:var(--muted);margin-bottom:1.4rem}
+.pcard p{color:var(--muted);margin-bottom:.9rem}
+.pcard ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;font-size:.95rem;flex:1;margin-bottom:1.5rem}
+.pcard li{display:flex;gap:.55rem;align-items:flex-start}
+.pcard li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:.55rem;flex-shrink:0}
 .pinfo li{display:flex;gap:.55rem;align-items:flex-start}
 .pinfo li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:.55rem;flex-shrink:0}
 .pcard .btn{align-self:flex-start}
@@ -165,16 +168,22 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 26px;fo
     </div>
     <div class="pcards rv">
       <div class="pcard"><i><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg></i><h3>Standard Residential</h3><p>Regular upkeep for every room.</p>
+        <ul><li>Dusting surfaces and furniture</li><li>Vacuuming and mopping floors</li><li>Kitchen counters, sink and stovetop</li><li>Toilets, showers, sinks and mirrors</li></ul>
         <a class="btn b-navy" href="index.html?svc=std#book" aria-label="Book Standard Residential">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       <div class="pcard"><i><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></i><h3>Deep Cleaning</h3><p>Top to bottom, every detail.</p>
+        <ul><li>Everything in a standard cleaning</li><li>Extra time on kitchen and bathroom buildup</li><li>Door frames, corners and light switches</li><li>Dust in hard-to-reach places</li></ul>
         <a class="btn b-navy" href="index.html?svc=deep#book" aria-label="Book Deep Cleaning">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       <div class="pcard"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></i><h3>Move-In Cleaning</h3><p>Fresh before the boxes arrive.</p>
+        <ul><li>Kitchen and bathrooms clean before you unpack</li><li>Floors vacuumed and mopped in every room</li><li>Counters, doors and light switches wiped down</li><li>Your new home ready for moving day</li></ul>
         <a class="btn b-navy" href="index.html?svc=in#book" aria-label="Book Move-In Cleaning">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       <div class="pcard"><i><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></i><h3>Move-Out Cleaning</h3><p>Spotless for the next owner.</p>
+        <ul><li>Every room cleaned once it’s empty</li><li>Kitchen and bathrooms</li><li>Floors and the dust left after the move</li><li>Your home ready to hand over the keys</li></ul>
         <a class="btn b-navy" href="index.html?svc=out#book" aria-label="Book Move-Out Cleaning">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       <div class="pcard"><i><svg viewBox="0 0 24 24"><path d="M5 21V3h11v18M3 21h18M16 6h3v15M12 12h.01"/></svg></i><h3>Empty Home Cleaning</h3><p>Listings, rentals and new builds.</p>
+        <ul><li>Homes for sale, before photos and showings</li><li>Rentals, between one tenant and the next</li><li>New builds, before anyone moves in</li><li>Dusting, floors, kitchen and bathrooms</li></ul>
         <a class="btn b-navy" href="index.html?svc=empty#book" aria-label="Book Empty Home Cleaning">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       <div class="pcard"><i><svg viewBox="0 0 24 24"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M2 13a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v6H2zM5 19v2M19 19v2"/></svg></i><h3>Occupied Home Cleaning</h3><p>A spotless home for your everyday life.</p>
+        <ul><li>Bedrooms, living areas, kitchen and bathrooms</li><li>Care with your furniture and belongings</li><li>A day and time that fit your routine</li><li>One time, weekly, every 2 weeks or monthly</li></ul>
         <a class="btn b-navy" href="index.html?svc=occ#book" aria-label="Book Occupied Home Cleaning">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
     <div class="pinfo rv">
