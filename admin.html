@@ -181,11 +181,16 @@ main{padding:28px 32px 100px;max-width:1180px;width:100%}
 .tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#FBFAF7}
 
 /* SETTINGS */
-.days7{display:flex;gap:6px;flex-wrap:wrap}
-.days7 label{display:flex;align-items:center;gap:.4rem;border:1.5px solid var(--line);border-radius:12px;padding:.5rem .8rem;cursor:pointer;margin:0;font-weight:400}
-.days7 input{width:auto;accent-color:var(--navy)}
-.days7 label:has(input:checked){border-color:var(--navy);background:var(--cream)}
-.slotrow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px;align-items:end}
+.hrow{border:1.5px solid var(--line);border-radius:14px;padding:.7rem .85rem;margin-bottom:8px;display:grid;grid-template-columns:118px 1fr;gap:.35rem .8rem;align-items:center}
+.hrow.on{border-color:var(--navy);background:var(--cream)}
+.hday{display:flex;align-items:center;gap:.55rem;margin:0;font-size:.95rem;cursor:pointer}
+.hday input{width:18px;height:18px;accent-color:var(--navy);flex-shrink:0}
+.htime{display:flex;align-items:center;gap:.5rem}
+.htime select{padding:.5rem .55rem;min-width:0}
+.hoff{color:var(--muted);font-size:.92rem}
+.hsee{grid-column:1/-1;font-size:.84rem;color:var(--muted)}
+.hsee.bad{color:var(--bad)}
+@media(max-width:420px){.hrow.on{grid-template-columns:1fr}}
 .chiplist{display:flex;flex-wrap:wrap;gap:8px;margin-top:.6rem}
 .chip{display:flex;align-items:center;gap:.5rem;background:var(--cream);border-radius:999px;padding:.35rem .5rem .35rem .9rem;font-size:.88rem}
 .chip button{border:0;background:#fff;border-radius:50%;width:24px;height:24px;cursor:pointer}
@@ -332,12 +337,14 @@ main{padding:28px 32px 100px;max-width:1180px;width:100%}
         <div class="top"><div><h2>Ajustes</h2><p>Horarios que ven tus clientes, días bloqueados, equipo y contraseña.</p></div></div>
         <div class="grid2">
           <div class="card">
-            <h3>Horarios de trabajo</h3>
-            <label>Días que trabajas <span style="font-weight:400;color:var(--muted)">(aplica a limpiezas y mascotas)</span></label>
-            <div class="days7" id="wdays"></div>
-            <div style="margin-top:1rem"><label>Horarios de inicio y cuántas limpiezas aceptas en cada uno</label></div>
-            <div id="slotRows"></div>
-            <button class="btn b-line b-sm" id="addSlot" type="button">+ Agregar horario</button>
+            <h3>Horario de la semana</h3>
+            <p class="note" style="margin-bottom:.9rem">Marca los días que trabajas y elige a qué hora abres y a qué hora cierras. En "Citas" salen las horas que verán tus clientes. Los días sin marcar quedan cerrados, también para mascotas.</p>
+            <div id="hrsRows"></div>
+            <button class="btn b-line b-sm" id="copyHrs" type="button">Copiar el primer día a los demás</button>
+            <div class="row" style="margin-top:1.1rem">
+              <div class="fld"><label for="durH">Cada limpieza dura</label><select id="durH"></select></div>
+              <div class="fld"><label for="capN">Limpiezas a la misma hora</label><input id="capN" type="number" min="1" max="20"></div>
+            </div>
             <div class="row" style="margin-top:1rem">
               <div class="fld"><label for="maxAhead">Días hacia adelante para reservar</label><input id="maxAhead" type="number" min="7" max="180"></div>
               <div class="fld"><label for="minNotice">Anticipación mínima (horas)</label><input id="minNotice" type="number" min="0" max="168"></div>
@@ -778,22 +785,35 @@ async function openCustomer(id){
 // ---------- settings ----------
 async function loadSettings(){
   SET=await A('admin_settings');
-  $('wdays').innerHTML=[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" value="${d}" ${SET.work_days.includes(d)?'checked':''}>${DOW[d]}</label>`).join('');
-  $('slotRows').innerHTML='';SET.slots.forEach(s=>addSlotRow(s.t,s.cap));
+  HRS={};[1,2,3,4,5,6,0].forEach(d=>{const h=(SET.hours||{})[d];HRS[d]={on:!!h,o:h?h.o:'08:00',c:h?h.c:'17:00'}});
+  const du=Number(SET.duration_hours)||3,ds=[1,1.5,2,2.5,3,3.5,4,5,6,8];if(!ds.includes(du))ds.push(du);
+  $('durH').innerHTML=ds.sort((a,b)=>a-b).map(x=>`<option value="${x}" ${x===du?'selected':''}>${x===1?'1 hora':String(x).replace('.5',' y media').replace(/^(\d+)$/,'$1 horas').replace(/^(\d+) y media$/,(m,n)=>`${n} ${n==='1'?'hora':'horas'} y media`)}</option>`).join('');
+  $('capN').value=SET.cap||1;drawHrs();
   $('maxAhead').value=SET.max_days_ahead;$('minNotice').value=SET.min_notice_hours;
   renderBlocks();renderEmp();
 }
-function addSlotRow(t='09:00',c=1){
-  const d=document.createElement('div');d.className='slotrow';
-  d.innerHTML=`<div><label>Hora de inicio</label><input type="time" step="900" value="${t}"></div><div><label>Limpiezas a la vez</label><input type="number" min="1" max="20" value="${c}"></div><button class="btn b-red b-sm" type="button" aria-label="Quitar">×</button>`;
-  d.querySelector('button').onclick=()=>d.remove();$('slotRows').appendChild(d);
+// Horario por día: abre, cierra y las citas que salen de ahí
+let HRS={};
+const DAYF=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],WK=[1,2,3,4,5,6,0];
+const mins=t=>{const[h,m]=t.split(':').map(Number);return h*60+m},hhmm=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
+const h12=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return `${h}:${String(m).padStart(2,'0')}\u00a0${ap}`};
+const tOpts=v=>{const l=[];for(let n=300;n<=1380;n+=30)l.push(hhmm(n));if(!l.includes(v))l.push(v);return l.sort().map(t=>`<option value="${t}" ${t===v?'selected':''}>${h12(t)}</option>`).join('')};
+function daySlots(d){const h=HRS[d],du=Number($('durH').value)*60,r=[];if(h.on)for(let n=mins(h.o);n+du<=mins(h.c);n+=du)r.push(hhmm(n));return r}
+function drawHrs(){
+  $('hrsRows').innerHTML=WK.map(d=>{const h=HRS[d],s=daySlots(d);
+    const see=!h.on?'':s.length?`<div class="hsee">Citas: <b>${s.map(h12).join(' · ')}</b></div>`:`<div class="hsee bad">${mins(h.c)<=mins(h.o)?'La hora de cierre debe ser después de la de abrir.':'En este horario no cabe ninguna limpieza.'}</div>`;
+    return `<div class="hrow${h.on?' on':''}"><label class="hday"><input type="checkbox" data-hd="${d}" ${h.on?'checked':''}>${DAYF[d]}</label>${h.on?`<div class="htime"><select data-ho="${d}" aria-label="${DAYF[d]}: abre">${tOpts(h.o)}</select><span>a</span><select data-hc="${d}" aria-label="${DAYF[d]}: cierra">${tOpts(h.c)}</select></div>`:'<div class="hoff">Cerrado</div>'}${see}</div>`}).join('');
 }
-$('addSlot').onclick=()=>addSlotRow();
+$('hrsRows').onchange=e=>{const x=e.target.dataset;if(x.hd)HRS[x.hd].on=e.target.checked;else if(x.ho)HRS[x.ho].o=e.target.value;else if(x.hc)HRS[x.hc].c=e.target.value;drawHrs()};
+$('durH').onchange=()=>drawHrs();
+$('copyHrs').onclick=()=>{const on=WK.filter(d=>HRS[d].on);if(!on.length)return toast('Marca al menos un día');on.forEach(d=>{HRS[d].o=HRS[on[0]].o;HRS[d].c=HRS[on[0]].c});drawHrs()};
 $('saveSet').onclick=async()=>{
-  const slots=[...document.querySelectorAll('.slotrow')].map(r=>{const i=r.querySelectorAll('input');return {t:i[0].value.slice(0,5),cap:Number(i[1].value)||1}}).filter(s=>s.t);
-  const wd=[...document.querySelectorAll('#wdays input:checked')].map(i=>Number(i.value));
-  if(!slots.length)return toast('Agrega al menos un horario');
-  const r=await A('admin_save_settings',{p:{slots,work_days:wd,max_days_ahead:Number($('maxAhead').value),min_notice_hours:Number($('minNotice').value)}});
+  const on=WK.filter(d=>HRS[d].on),bad=on.find(d=>!daySlots(d).length),cap=Number($('capN').value);
+  if(!on.length)return toast('Marca al menos un día');
+  if(bad!==undefined)return toast(`Revisa el horario del ${DAYF[bad].toLowerCase()}`);
+  if(!(cap>=1&&cap<=20))return toast('Pon cuántas limpiezas aceptas a la misma hora (1 a 20)');
+  const hours=Object.fromEntries(on.map(d=>[d,{o:HRS[d].o,c:HRS[d].c}]));
+  const r=await A('admin_save_settings',{p:{hours,duration_hours:Number($('durH').value),cap:Math.round(cap),max_days_ahead:Number($('maxAhead').value),min_notice_hours:Number($('minNotice').value)}});
   toast(r.ok?'Horarios guardados. Tu página ya muestra los cambios.':'Revisa los horarios');if(r.ok)loadSettings();
 };
 function renderBlocks(){
