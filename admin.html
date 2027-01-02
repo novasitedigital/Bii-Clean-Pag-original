@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Panel · Bii Cleaning Co.</title>
+<title>Admin panel · Bii Cleaning Co.</title>
 <link rel="icon" href="assets/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,10 +246,10 @@ main{padding:28px 32px 100px;max-width:1180px;width:100%}
   <div class="lbox">
     <img src="assets/logo-stack.png" alt="Bii Cleaning Co.">
     <form id="lform">
-      <h1>Panel de administración</h1>
-      <div class="fld"><label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <h1>Admin panel</h1>
+      <div class="fld"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
       <div class="lerr" id="lerr"></div>
-      <button class="btn b-navy" style="width:100%" type="submit" id="lbtn">Entrar</button>
+      <button class="btn b-navy" style="width:100%" type="submit" id="lbtn">Log in</button>
     </form>
   </div>
 </section>
@@ -259,58 +259,58 @@ main{padding:28px 32px 100px;max-width:1180px;width:100%}
   <aside class="side">
     <img src="assets/logo-h.png" alt="Bii Cleaning Co.">
     <nav class="nav" id="nav">
-      <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
-      <button data-v="req"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg>Solicitudes<span class="badge hidden" id="nbadge">0</span></button>
-      <button data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Calendario</button>
-      <button data-v="cus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Clientes</button>
-      <button data-v="rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Reseñas<span class="badge hidden" id="rbadge">0</span></button>
-      <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
+      <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+      <button data-v="req"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg>Requests<span class="badge hidden" id="nbadge">0</span></button>
+      <button data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Calendar</button>
+      <button data-v="cus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Customers</button>
+      <button data-v="rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Reviews<span class="badge hidden" id="rbadge">0</span></button>
+      <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
     </nav>
-    <button class="out" id="logout">Cerrar sesión</button>
+    <button class="out" id="logout">Log out</button>
   </aside>
 
   <div>
-    <div class="mtop"><img src="assets/logo-h.png" alt="Bii Cleaning Co."><button id="logout2">Salir</button></div>
+    <div class="mtop"><img src="assets/logo-h.png" alt="Bii Cleaning Co."><button id="logout2">Log out</button></div>
     <main>
       <!-- HOME -->
       <section data-view="home">
-        <div class="top"><div><h2 id="hello">Hola, Gabriela</h2><p id="todayTxt"></p></div>
-          <button class="btn b-navy" data-new><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nueva cita</button></div>
+        <div class="top"><div><h2 id="hello">Hello, Gabriela</h2><p id="todayTxt"></p></div>
+          <button class="btn b-navy" data-new><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>New appointment</button></div>
         <div class="stats">
-          <div class="stat"><span>Solicitudes por cotizar</span><b id="s-pending">0</b></div>
-          <div class="stat"><span>Limpiezas hoy</span><b id="s-today">0</b></div>
-          <div class="stat"><span>Próximos 7 días</span><b id="s-week">0</b></div>
-          <div class="stat"><span>Ingreso próximos 7 días</span><b id="s-total">$0</b></div>
+          <div class="stat"><span>Requests to quote</span><b id="s-pending">0</b></div>
+          <div class="stat"><span>Cleanings today</span><b id="s-today">0</b></div>
+          <div class="stat"><span>Next 7 days</span><b id="s-week">0</b></div>
+          <div class="stat"><span>Income, next 7 days</span><b id="s-total">$0</b></div>
         </div>
         <div class="grid2">
-          <div class="card"><h3>Hoy <span class="pill p-rec" id="todayCount"></span></h3><div id="l-today"></div></div>
-          <div class="card"><h3>Mañana · recordatorios</h3><div id="l-tom"></div></div>
+          <div class="card"><h3>Today <span class="pill p-rec" id="todayCount"></span></h3><div id="l-today"></div></div>
+          <div class="card"><h3>Tomorrow · reminders</h3><div id="l-tom"></div></div>
         </div>
-        <div class="card" style="margin-top:18px"><h3>Solicitudes nuevas <button class="btn b-line b-sm" data-go="req">Ver todas</button></h3><div id="l-pend"></div></div>
+        <div class="card" style="margin-top:18px"><h3>New requests <button class="btn b-line b-sm" data-go="req">View all</button></h3><div id="l-pend"></div></div>
       </section>
 
       <!-- REQUESTS -->
       <section data-view="req" class="hidden">
-        <div class="top"><div><h2>Solicitudes</h2><p>Clientes que pidieron cotización. Su horario está apartado hasta que confirmes o canceles.</p></div></div>
+        <div class="top"><div><h2>Requests</h2><p>Customers who asked for a quote. Their time is held until you confirm or cancel.</p></div></div>
         <div id="reqList"></div>
       </section>
 
       <!-- CALENDAR -->
       <section data-view="cal" class="hidden">
-        <div class="top"><div><h2>Calendario</h2><p>Toca un día para ver sus citas. Toca una cita para verla, moverla o asignarla.</p></div>
-          <button class="btn b-navy" data-new><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nueva cita</button></div>
+        <div class="top"><div><h2>Calendar</h2><p>Tap a day to see its appointments. Tap an appointment to view, move or assign it.</p></div>
+          <button class="btn b-navy" data-new><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>New appointment</button></div>
         <div class="mcal-wrap">
           <div class="mcal">
             <div class="mhead">
               <b id="mLabel"></b>
-              <select id="wEmp" style="width:auto;max-width:170px"><option value="">Todo el equipo</option></select>
-              <button class="btn b-line b-sm" id="mToday">Hoy</button>
-              <button class="mnav" id="mPrev" aria-label="Mes anterior">‹</button>
-              <button class="mnav" id="mNext" aria-label="Mes siguiente">›</button>
+              <select id="wEmp" style="width:auto;max-width:170px"><option value="">Whole team</option></select>
+              <button class="btn b-line b-sm" id="mToday">Today</button>
+              <button class="mnav" id="mPrev" aria-label="Previous month">‹</button>
+              <button class="mnav" id="mNext" aria-label="Next month">›</button>
             </div>
-            <div class="mdow"><span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span></div>
+            <div class="mdow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
             <div class="mgrid" id="mgrid"></div>
-            <div class="legend"><span><i style="background:var(--gold)"></i>Confirmada</span><span><i style="background:#E0A526"></i>Por cotizar</span><span><i style="background:var(--info)"></i>Completada</span><span><i style="background:var(--bad);border-radius:2px"></i>Día bloqueado</span></div>
+            <div class="legend"><span><i style="background:var(--gold)"></i>Confirmed</span><span><i style="background:#E0A526"></i>Needs quote</span><span><i style="background:var(--info)"></i>Completed</span><span><i style="background:var(--bad);border-radius:2px"></i>Blocked day</span></div>
           </div>
           <aside class="dpanel" id="dpanel"></aside>
         </div>
@@ -318,60 +318,60 @@ main{padding:28px 32px 100px;max-width:1180px;width:100%}
 
       <!-- CUSTOMERS -->
       <section data-view="cus" class="hidden">
-        <div class="top"><div><h2>Clientes</h2><p>Historial de cada cliente, sus visitas y notas.</p></div></div>
+        <div class="top"><div><h2>Customers</h2><p>Each customer’s history, visits and notes.</p></div></div>
         <div class="card">
-          <input id="cq" placeholder="Buscar por nombre, teléfono, correo o empresa" style="margin-bottom:.8rem">
-          <table class="tbl"><thead><tr><th>Cliente</th><th class="hm">Teléfono</th><th class="hm">Visitas</th><th>Próxima</th></tr></thead><tbody id="cList"></tbody></table>
+          <input id="cq" placeholder="Search by name, phone, email or company" style="margin-bottom:.8rem">
+          <table class="tbl"><thead><tr><th>Customer</th><th class="hm">Phone</th><th class="hm">Visits</th><th>Next</th></tr></thead><tbody id="cList"></tbody></table>
         </div>
       </section>
 
       <!-- REVIEWS -->
       <section data-view="rev" class="hidden">
-        <div class="top"><div><h2>Reseñas</h2><p>Las reseñas que tus clientes escriben en la página. Solo se publican las que tú apruebas.</p></div></div>
-        <div class="card"><h3>Por aprobar</h3><div id="revPend"></div></div>
-        <div class="card" style="margin-top:18px"><h3>Publicadas</h3><div id="revPub"></div></div>
+        <div class="top"><div><h2>Reviews</h2><p>Reviews your customers write on the website. Only the ones you approve are published.</p></div></div>
+        <div class="card"><h3>Waiting for approval</h3><div id="revPend"></div></div>
+        <div class="card" style="margin-top:18px"><h3>Published</h3><div id="revPub"></div></div>
       </section>
 
       <!-- SETTINGS -->
       <section data-view="set" class="hidden">
-        <div class="top"><div><h2>Ajustes</h2><p>Horarios que ven tus clientes, días bloqueados, equipo y contraseña.</p></div></div>
+        <div class="top"><div><h2>Settings</h2><p>Hours your customers see, blocked days, team and password.</p></div></div>
         <div class="grid2">
           <div class="card">
-            <h3>Horario de la semana</h3>
-            <p class="note" style="margin-bottom:.9rem">Marca los días que trabajas y elige a qué hora abres y a qué hora cierras. En "Citas" salen las horas que verán tus clientes. Los días sin marcar quedan cerrados, también para mascotas.</p>
+            <h3>Weekly hours</h3>
+            <p class="note" style="margin-bottom:.9rem">Check the days you work and choose when you open and close. "Start times" shows the times your customers will see. Unchecked days are closed, for pet services too.</p>
             <div id="hrsRows"></div>
-            <button class="btn b-line b-sm" id="copyHrs" type="button">Copiar el primer día a los demás</button>
+            <button class="btn b-line b-sm" id="copyHrs" type="button">Copy the first day to the others</button>
             <div class="row" style="margin-top:1.1rem">
-              <div class="fld"><label for="durH">Cada limpieza dura</label><select id="durH"></select></div>
-              <div class="fld"><label for="capN">Limpiezas a la misma hora</label><input id="capN" type="number" min="1" max="20"></div>
+              <div class="fld"><label for="durH">Each cleaning takes</label><select id="durH"></select></div>
+              <div class="fld"><label for="capN">Cleanings at the same time</label><input id="capN" type="number" min="1" max="20"></div>
             </div>
             <div class="row" style="margin-top:1rem">
-              <div class="fld"><label for="maxAhead">Días hacia adelante para reservar</label><input id="maxAhead" type="number" min="7" max="180"></div>
-              <div class="fld"><label for="minNotice">Anticipación mínima (horas)</label><input id="minNotice" type="number" min="0" max="168"></div>
+              <div class="fld"><label for="maxAhead">Days ahead customers can book</label><input id="maxAhead" type="number" min="7" max="180"></div>
+              <div class="fld"><label for="minNotice">Minimum notice (hours)</label><input id="minNotice" type="number" min="0" max="168"></div>
             </div>
-            <button class="btn b-navy" id="saveSet">Guardar horarios</button>
+            <button class="btn b-navy" id="saveSet">Save hours</button>
           </div>
           <div class="card">
-            <h3>Días bloqueados</h3>
-            <p class="note">Tus clientes no podrán reservar en estos días (vacaciones, días festivos, etc.).</p>
+            <h3>Blocked days</h3>
+            <p class="note">Customers can’t book on these days (vacation, holidays, etc.).</p>
             <div class="row" style="margin-top:.8rem">
-              <div class="fld"><label for="bDay">Fecha</label><input id="bDay" type="date"></div>
-              <div class="fld"><label for="bWhy">Motivo (opcional)</label><input id="bWhy" placeholder="Vacaciones"></div>
+              <div class="fld"><label for="bDay">Date</label><input id="bDay" type="date"></div>
+              <div class="fld"><label for="bWhy">Reason (optional)</label><input id="bWhy" placeholder="Vacation"></div>
             </div>
-            <button class="btn b-navy b-sm" id="addBlock">Bloquear día</button>
+            <button class="btn b-navy b-sm" id="addBlock">Block day</button>
             <div class="chiplist" id="blkList"></div>
           </div>
           <div class="card">
-            <h3>Equipo <button class="btn b-line b-sm" id="addEmp">+ Agregar</button></h3>
-            <p class="note">Asigna cada limpieza a una persona o equipo. El color se usa en el calendario.</p>
+            <h3>Team <button class="btn b-line b-sm" id="addEmp">+ Add</button></h3>
+            <p class="note">Assign each cleaning to a person or team. The color is used in the calendar.</p>
             <table class="tbl" style="margin-top:.6rem"><tbody id="empList"></tbody></table>
           </div>
           <div class="card">
-            <h3>Contraseña</h3>
-            <div class="fld"><label for="np0">Contraseña actual</label><input id="np0" type="password" autocomplete="current-password"></div>
-            <div class="fld"><label for="np1">Nueva contraseña</label><input id="np1" type="password" autocomplete="new-password" minlength="8"></div>
-            <div class="fld"><label for="np2">Repetir contraseña</label><input id="np2" type="password" autocomplete="new-password"></div>
-            <button class="btn b-navy" id="savePw">Cambiar contraseña</button>
+            <h3>Password</h3>
+            <div class="fld"><label for="np0">Current password</label><input id="np0" type="password" autocomplete="current-password"></div>
+            <div class="fld"><label for="np1">New password</label><input id="np1" type="password" autocomplete="new-password" minlength="8"></div>
+            <div class="fld"><label for="np2">Repeat new password</label><input id="np2" type="password" autocomplete="new-password"></div>
+            <button class="btn b-navy" id="savePw">Change password</button>
           </div>
         </div>
       </section>
@@ -390,26 +390,26 @@ let H=sessionStorage.getItem('bii_h')||'';
 let D=null,EMP=[],SET=null;
 
 const SVC={std:'Standard Residential',deep:'Deep Cleaning',in:'Move-In Cleaning',out:'Move-Out Cleaning',empty:'Empty Home Cleaning',occ:'Occupied Home Cleaning',com:'Commercial Cleaning',off:'Office Cleaning',post:'Post-Construction',dog:'Dog Sitting',dogday:'Daytime Dog Sitting',dognight:'Overnight Dog Sitting',dogwalk:'Dog Walking'};
-const WIN={'08:00':'Mañana','12:00':'Mediodía','15:00':'Tarde','18:00':'Noche','20:00':'Toda la noche'};
+const WIN={'08:00':'Morning','12:00':'Midday','15:00':'Afternoon','18:00':'Evening','20:00':'Overnight'};
 const WIN_EN={'08:00':'in the morning','12:00':'at midday','15:00':'in the afternoon','18:00':'in the evening','20:00':'overnight'};
 const isPet=a=>String(a.service||'').startsWith('dog');
 const xs=d=>Array.isArray(d?.extras)?d.extras:[];
 const num=f=>String(f||'').replace('BII-','');
 const TL=a=>isPet(a)&&WIN[a.slot_time]?WIN[a.slot_time]:lbl(a.slot_time);
 const TLEN=a=>isPet(a)&&WIN_EN[a.slot_time]?WIN_EN[a.slot_time]:'at '+lbl(a.slot_time);
-const rangeES=a=>a.end_day&&a.end_day!==a.day?` al ${fESs(a.end_day)}`:'';
+const rangeES=a=>a.end_day&&a.end_day!==a.day?` to ${fESs(a.end_day)}`:'';
 const rangeEN=a=>a.end_day&&a.end_day!==a.day?` through ${fEN(a.end_day)}`:'';
-const FQ={once:'Una vez',weekly:'Semanal',biweekly:'Cada 2 semanas',monthly:'Cada 4 semanas'};
+const FQ={once:'One time',weekly:'Weekly',biweekly:'Every 2 weeks',monthly:'Every 4 weeks'};
 const FQ_EN={once:'',weekly:' every week',biweekly:' every 2 weeks',monthly:' every 4 weeks'};
-const ST={pending:'Por cotizar',confirmed:'Confirmada',completed:'Completada',cancelled:'Cancelada'};
-const DOW=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const ST={pending:'Needs quote',confirmed:'Confirmed',completed:'Completed',cancelled:'Cancelled'};
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function rpc(fn,body){
   const r=await fetch(API+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
-  if(!r.ok){toast('Error de conexión. Intenta de nuevo.');throw new Error('net')}
+  if(!r.ok){toast('Connection error. Please try again.');throw new Error('net')}
   const j=await r.json();
-  if(j&&j.error==='auth'){logout('Tu sesión terminó. Entra de nuevo.');throw new Error('auth')}
+  if(j&&j.error==='auth'){logout('Your session ended. Please log in again.');throw new Error('auth')}
   return j;
 }
 const A=(fn,o)=>rpc(fn,Object.assign({p_hash:H},o||{}));
@@ -420,8 +420,8 @@ const pd=s=>new Date(s+'T12:00:00');
 const ks=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ks(d)};
 const lbl=t=>{let[h,m]=String(t).split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`};
-const fES=s=>pd(s).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
-const fESs=s=>pd(s).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'});
+const fES=s=>pd(s).toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'});
+const fESs=s=>pd(s).toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'});
 const fEN=s=>pd(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
 const money=n=>n==null?'—':'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2});
 const phoneFmt=p=>p&&p.length===10?`(${p.slice(0,3)}) ${p.slice(3,6)}-${p.slice(6)}`:p||'';
@@ -434,8 +434,8 @@ $('lform').onsubmit=async e=>{
     const h=await sha('bii:'+$('pw').value);
     const r=await rpc('admin_login',{p_hash:h});
     if(r==='ok'){H=h;sessionStorage.setItem('bii_h',h);$('pw').value='';start()}
-    else $('lerr').textContent=r==='locked'?'Demasiados intentos. Espera 15 minutos e intenta de nuevo.':'Contraseña incorrecta.';
-  }catch(_){$('lerr').textContent='No hay conexión. Intenta de nuevo.'}
+    else $('lerr').textContent=r==='locked'?'Too many attempts. Wait 15 minutes and try again.':'Wrong password.';
+  }catch(_){$('lerr').textContent='No connection. Please try again.'}
   $('lbtn').disabled=false;
 };
 function logout(msg){H='';sessionStorage.removeItem('bii_h');$('app').classList.add('hidden');$('login').classList.remove('hidden');if(msg)$('lerr').textContent=msg}
@@ -450,19 +450,19 @@ function show(v){VIEW=v;document.querySelectorAll('[data-view]').forEach(s=>s.cl
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go);const n=e.target.closest('[data-new]');if(n)newAppt(n.dataset.new||'')});
 
-// ---------- reseñas ----------
+// ---------- reviews ----------
 async function loadReviews(){
   let r;try{r=await A('admin_reviews')}catch(_){return}
   if(!r||!r.ok)return;
   const it=r.items||[],pend=it.filter(x=>x.status==='pending'),pub=it.filter(x=>x.status==='approved');
   $('rbadge').textContent=pend.length;$('rbadge').classList.toggle('hidden',!pend.length);
-  const row=(x,acts)=>`<div class="rvw"><div><span class="st">${'★'.repeat(x.rating)}${'☆'.repeat(5-x.rating)}</span><br><b>${esc(x.name)}</b> <small>· ${esc(x.service||'Sin servicio')} · ${new Date(x.created_at).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})}</small></div><div class="acts">${acts(x)}</div><p>${esc(x.body)}</p></div>`;
-  $('revPend').innerHTML=pend.length?pend.map(x=>row(x,y=>`<button class="btn b-green b-sm" data-rv="${y.id}" data-st="approved">Aprobar</button><button class="btn b-red b-sm" data-rv="${y.id}" data-st="rejected">Rechazar</button>`)).join(''):'<div class="empty">No hay reseñas nuevas.</div>';
-  $('revPub').innerHTML=pub.length?pub.map(x=>row(x,y=>`<button class="btn b-line b-sm" data-rv="${y.id}" data-st="rejected">Quitar de la página</button>`)).join(''):'<div class="empty">Todavía no hay reseñas publicadas.</div>';
+  const row=(x,acts)=>`<div class="rvw"><div><span class="st">${'★'.repeat(x.rating)}${'☆'.repeat(5-x.rating)}</span><br><b>${esc(x.name)}</b> <small>· ${esc(x.service||'No service')} · ${new Date(x.created_at).toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})}</small></div><div class="acts">${acts(x)}</div><p>${esc(x.body)}</p></div>`;
+  $('revPend').innerHTML=pend.length?pend.map(x=>row(x,y=>`<button class="btn b-green b-sm" data-rv="${y.id}" data-st="approved">Approve</button><button class="btn b-red b-sm" data-rv="${y.id}" data-st="rejected">Reject</button>`)).join(''):'<div class="empty">No new reviews.</div>';
+  $('revPub').innerHTML=pub.length?pub.map(x=>row(x,y=>`<button class="btn b-line b-sm" data-rv="${y.id}" data-st="rejected">Remove from website</button>`)).join(''):'<div class="empty">No published reviews yet.</div>';
 }
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-rv]');if(!b)return;
   b.disabled=true;let r;try{r=await A('admin_review_set',{p_id:+b.dataset.rv,p_status:b.dataset.st})}catch(_){b.disabled=false;return}
-  if(r&&r.ok){toast(b.dataset.st==='approved'?'Reseña publicada':'Reseña quitada');loadReviews()}else{b.disabled=false;toast('No se pudo guardar')}});
+  if(r&&r.ok){toast(b.dataset.st==='approved'?'Review published':'Review removed');loadReviews()}else{b.disabled=false;toast('Could not save')}});
 
 // ---------- data ----------
 let MONTH0=null,SEL=null;
@@ -477,7 +477,7 @@ async function load(){
   if(!SEL)SEL=D.today;
   renderHome();renderReq();if(VIEW==='cal')renderMonth();
   const n=D.stats.pending;$('nbadge').textContent=n;$('nbadge').classList.toggle('hidden',!n);
-  $('wEmp').innerHTML='<option value="">Todo el equipo</option>'+EMP.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('');
+  $('wEmp').innerHTML='<option value="">Whole team</option>'+EMP.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('');
 }
 async function start(){
   $('login').classList.add('hidden');$('app').classList.remove('hidden');
@@ -502,25 +502,25 @@ function renderHome(){
   $('todayTxt').textContent=fES(D.today).replace(/^./,c=>c.toUpperCase());
   $('s-pending').textContent=D.stats.pending;$('s-today').textContent=D.stats.today;$('s-week').textContent=D.stats.week;$('s-total').textContent=money(D.stats.week_total);
   const tod=(D.range||[]).filter(a=>a.day===D.today&&a.status!=='pending');
-  $('todayCount').textContent=tod.length+(tod.length===1?' limpieza':' limpiezas');
-  $('l-today').innerHTML=tod.length?tod.map(a=>apRow(a)).join(''):'<p class="empty">No hay limpiezas hoy.</p>';
+  $('todayCount').textContent=tod.length+(tod.length===1?' cleaning':' cleanings');
+  $('l-today').innerHTML=tod.length?tod.map(a=>apRow(a)).join(''):'<p class="empty">No cleanings today.</p>';
   $('l-tom').innerHTML=(D.tomorrow||[]).length?D.tomorrow.map(a=>`<div class="ap" data-ap="${a.id}"><div class="tm">${TL(a)}</div><div class="bar" style="background:${a.employee?esc(a.employee.color):'var(--line)'}"></div>
-     <div class="inf"><b>${esc(a.customer.name)}</b><span>${a.reminder_sent_at?'✓ Recordatorio enviado':'Recordatorio pendiente'}${a.email_reminder_sent_at?' · ✓ correo automático':''}</span></div>
-     <div class="rt"><button class="btn ${a.reminder_sent_at?'b-line':'b-gold'} b-sm" data-remind="${a.id}">${a.reminder_sent_at?'Reenviar':'Enviar recordatorio'}</button></div></div>`).join(''):'<p class="empty">No hay limpiezas confirmadas para mañana.</p>';
+     <div class="inf"><b>${esc(a.customer.name)}</b><span>${a.reminder_sent_at?'✓ Reminder sent':'Reminder pending'}${a.email_reminder_sent_at?' · ✓ automatic email':''}</span></div>
+     <div class="rt"><button class="btn ${a.reminder_sent_at?'b-line':'b-gold'} b-sm" data-remind="${a.id}">${a.reminder_sent_at?'Resend':'Send reminder'}</button></div></div>`).join(''):'<p class="empty">No confirmed cleanings for tomorrow.</p>';
   const p=(D.pending||[]).slice(0,4);
-  $('l-pend').innerHTML=p.length?p.map(a=>apRow(a,{date:1})).join(''):'<p class="empty">No hay solicitudes nuevas. ¡Todo al día!</p>';
+  $('l-pend').innerHTML=p.length?p.map(a=>apRow(a,{date:1})).join(''):'<p class="empty">No new requests. You’re all caught up!</p>';
 }
 
 function petInfo(a){
   if(!isPet(a))return '';const d=a.details||{};
-  const it=[['Caminata',d.walk],['Salud / medicinas',d.medical],['Contacto de emergencia',[d.emergency_name,d.emergency_phone].filter(Boolean).join(' · ')],['Veterinario',d.vet]];
-  return it.filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span>${esc(x[1])}</div>`).join('')+(d.meet_greet_ack?'<div><span>Meet-and-greet</span>Aceptado por el cliente</div>':'');
+  const it=[['Walk',d.walk],['Health / medication',d.medical],['Emergency contact',[d.emergency_name,d.emergency_phone].filter(Boolean).join(' · ')],['Vet',d.vet]];
+  return it.filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span>${esc(x[1])}</div>`).join('')+(d.meet_greet_ack?'<div><span>Meet-and-greet</span>Accepted by the customer</div>':'');
 }
 function detailsTxt(a){
   const d=a.details||{},x=[];
-  if(d.pets!=null)x.push(`${d.pets} ${d.pets==1?'mascota':'mascotas'}${d.pet_names?': '+d.pet_names:''}`,[d.breed,d.age,d.weight].filter(Boolean).join(' · '));
-  if(d.bed!=null)x.push(`${d.bed===0?'Estudio':d.bed+' rec.'} · ${d.bath} baños`);
-  if(d.dogs!=null)x.push(`${d.dogs} ${d.dogs==1?'perro':'perros'} · ${String(d.dog_size||'').split(' (')[0]}`);
+  if(d.pets!=null)x.push(`${d.pets} ${d.pets==1?'pet':'pets'}${d.pet_names?': '+d.pet_names:''}`,[d.breed,d.age,d.weight].filter(Boolean).join(' · '));
+  if(d.bed!=null)x.push(`${d.bed===0?'Studio':d.bed+' bed'} · ${d.bath} bath`);
+  if(d.dogs!=null)x.push(`${d.dogs} ${d.dogs==1?'dog':'dogs'} · ${String(d.dog_size||'').split(' (')[0]}`);
   if(d.space)x.push(d.space);
   if(d.sqft)x.push(d.sqft+' sq ft');
   return x.join(' · ');
@@ -528,22 +528,22 @@ function detailsTxt(a){
 function renderReq(){
   const L=D.pending||[];
   $('reqList').innerHTML=L.length?L.map(a=>{const c=a.customer,d=a.details||{};return `<div class="req">
-    <div class="req-h"><div><b>${esc(c.name)}${c.company?' · '+esc(c.company):''}</b><small>#${num(a.folio)} · recibida ${new Date(a.created_at).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</small></div><span class="pill p-pending">Por cotizar</span></div>
+    <div class="req-h"><div><b>${esc(c.name)}${c.company?' · '+esc(c.company):''}</b><small>#${num(a.folio)} · received ${new Date(a.created_at).toLocaleString('en-US',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</small></div><span class="pill p-pending">Needs quote</span></div>
     <div class="kv">
-      <div><span>Servicio</span>${SVC[a.service]}</div>
-      <div><span>Fecha</span>${fESs(a.day)}${rangeES(a)} · ${TL(a)}</div>
-      <div><span>Frecuencia</span>${FQ[a.frequency]}</div>
-      <div><span>${isPet(a)?'Mascota':'Espacio'}</span>${esc(detailsTxt(a))||'—'}</div>
+      <div><span>Service</span>${SVC[a.service]}</div>
+      <div><span>Date</span>${fESs(a.day)}${rangeES(a)} · ${TL(a)}</div>
+      <div><span>Frequency</span>${FQ[a.frequency]}</div>
+      <div><span>${isPet(a)?'Pet':'Space'}</span>${esc(detailsTxt(a))||'—'}</div>
       ${petInfo(a)}
       ${xs(d).length?`<div><span>Extras</span>${esc(xs(d).join(', '))}</div>`:''}
-      <div><span>Dirección</span>${esc(c.address)}, ${esc(c.zip)}</div>
-      <div><span>Contacto</span>${phoneFmt(c.phone)}<br>${esc(c.email)}</div>
-      <div><span>Prefiere</span>${esc(a.via||'Text message')}</div>
+      <div><span>Address</span>${esc(c.address)}, ${esc(c.zip)}</div>
+      <div><span>Contact</span>${phoneFmt(c.phone)}<br>${esc(c.email)}</div>
+      <div><span>Prefers</span>${esc(a.via||'Text message')}</div>
     </div>
     ${a.client_notes?`<p class="note" style="margin-bottom:.8rem">“${esc(a.client_notes)}”</p>`:''}
-    ${a.blocked?'<div class="warnbox" style="margin-bottom:.8rem">Este día está bloqueado en tu calendario.</div>':''}
-    <div class="acts"><button class="btn b-navy" data-confirm="${a.id}">Cotizar y confirmar</button><button class="btn b-line" data-open="${a.id}">Ver / mover</button><button class="btn b-red" data-decline="${a.id}">No puedo</button></div>
-  </div>`}).join(''):'<div class="card"><p class="empty">No hay solicitudes pendientes. Cuando un cliente reserve en tu página, aparecerá aquí.</p></div>';
+    ${a.blocked?'<div class="warnbox" style="margin-bottom:.8rem">This day is blocked in your calendar.</div>':''}
+    <div class="acts"><button class="btn b-navy" data-confirm="${a.id}">Quote and confirm</button><button class="btn b-line" data-open="${a.id}">View / move</button><button class="btn b-red" data-decline="${a.id}">Can’t do it</button></div>
+  </div>`}).join(''):'<div class="card"><p class="empty">No pending requests. When a customer books on your website, it will show up here.</p></div>';
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-confirm],[data-open],[data-decline],[data-remind]');if(!b)return;
@@ -560,9 +560,9 @@ function msgLinks(phone,text){
 }
 function sendBtns(prefWA){
   return `<div class="acts" style="margin-top:.8rem">
-    <button class="btn ${prefWA?'b-line':'b-navy'}" data-send="sms">Enviar por SMS</button>
-    <button class="btn ${prefWA?'b-navy':'b-line'}" data-send="wa">Enviar por WhatsApp</button>
-    <button class="btn b-line" data-send="copy">Copiar texto</button></div>`;
+    <button class="btn ${prefWA?'b-line':'b-navy'}" data-send="sms">Send by SMS</button>
+    <button class="btn ${prefWA?'b-navy':'b-line'}" data-send="wa">Send by WhatsApp</button>
+    <button class="btn b-line" data-send="copy">Copy text</button></div>`;
 }
 function wireSend(phone,ta,after){
   document.querySelectorAll('[data-send]').forEach(b=>b.onclick=async()=>{
@@ -570,7 +570,7 @@ function wireSend(phone,ta,after){
     const L=msgLinks(phone,ta.value);
     if(b.dataset.send==='sms')location.href=L.sms;
     else if(b.dataset.send==='wa')window.open(L.wa,'_blank');
-    else{try{await navigator.clipboard.writeText(ta.value);toast('Texto copiado')}catch(_){ta.select();toast('Selecciona y copia el texto')}}
+    else{try{await navigator.clipboard.writeText(ta.value);toast('Text copied')}catch(_){ta.select();toast('Select and copy the text')}}
   });
 }
 const T={
@@ -582,44 +582,44 @@ const T={
 };
 
 // ---------- modals ----------
-function modal(html){$('modal').innerHTML=`<div class="ov" id="ov"><div class="md"><button class="x" id="mx" aria-label="Cerrar">×</button>${html}</div></div>`;
+function modal(html){$('modal').innerHTML=`<div class="ov" id="ov"><div class="md"><button class="x" id="mx" aria-label="Close">×</button>${html}</div></div>`;
   $('mx').onclick=closeM;$('ov').onclick=e=>{if(e.target.id==='ov')closeM()}}
 function closeM(){$('modal').innerHTML=''}
-const empOpts=sel=>`<option value="">Sin asignar</option>`+EMP.map(e=>`<option value="${e.id}" ${sel==e.id?'selected':''}>${esc(e.name)}</option>`).join('');
+const empOpts=sel=>`<option value="">Unassigned</option>`+EMP.map(e=>`<option value="${e.id}" ${sel==e.id?'selected':''}>${esc(e.name)}</option>`).join('');
 
 function confirmModal(a){
   const prefWA=/whatsapp/i.test(a.via||'');
-  modal(`<h3>Cotizar y confirmar</h3><p class="note">${esc(a.customer.name)} · ${SVC[a.service]} · ${fESs(a.day)}${rangeES(a)} ${TL(a)}${a.frequency!=='once'?' · '+FQ[a.frequency]:''}</p>
+  modal(`<h3>Quote and confirm</h3><p class="note">${esc(a.customer.name)} · ${SVC[a.service]} · ${fESs(a.day)}${rangeES(a)} ${TL(a)}${a.frequency!=='once'?' · '+FQ[a.frequency]:''}</p>
    <div class="sec"><div class="row">
-     <div class="fld"><label for="m-price">Precio (USD)${a.frequency!=='once'?' por visita':''}</label><input id="m-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="180"></div>
-     <div class="fld"><label for="m-emp">Asignar a</label><select id="m-emp">${empOpts(a.employee_id)}</select></div></div>
-     ${a.frequency!=='once'?`<p class="note">Al confirmar se crean automáticamente sus próximas limpiezas (${FQ[a.frequency].toLowerCase()}) con el mismo precio y equipo.</p>`:''}
+     <div class="fld"><label for="m-price">Price (USD)${a.frequency!=='once'?' per visit':''}</label><input id="m-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="180"></div>
+     <div class="fld"><label for="m-emp">Assign to</label><select id="m-emp">${empOpts(a.employee_id)}</select></div></div>
+     ${a.frequency!=='once'?`<p class="note">When you confirm, their next cleanings (${FQ[a.frequency].toLowerCase()}) are created automatically with the same price and team.</p>`:''}
    </div>
-   <div class="sec"><h4>Mensaje para el cliente</h4><div class="msgbox"><textarea id="m-msg"></textarea></div>
-   <p class="note">Puedes editar el texto. Al tocar enviar, la cita se confirma y se abre tu app de mensajes con el texto listo.</p>
+   <div class="sec"><h4>Message for the customer</h4><div class="msgbox"><textarea id="m-msg"></textarea></div>
+   <p class="note">You can edit the text. When you tap send, the appointment is confirmed and your messaging app opens with the text ready.</p>
    ${sendBtns(prefWA)}</div>`);
   const ta=$('m-msg'),pr=$('m-price');
   const upd=()=>ta.value=T.confirm(a,pr.value||0);upd();pr.oninput=upd;
   let done=false;
   wireSend(a.customer.phone,ta,async()=>{
     if(done)return true;
-    if(pr.value===''||!(Number(pr.value)>=0)){toast('Escribe el precio');pr.focus();return false}
+    if(pr.value===''||!(Number(pr.value)>=0)){toast('Enter the price');pr.focus();return false}
     const r=await A('admin_confirm',{p_id:a.id,p_price:Number(pr.value),p_employee:$('m-emp').value?Number($('m-emp').value):null});
-    if(r.error){toast('No se pudo confirmar');return false}
-    done=true;toast('Cita confirmada');load();setTimeout(closeM,400);return true;
+    if(r.error){toast('Could not confirm');return false}
+    done=true;toast('Appointment confirmed');load();setTimeout(closeM,400);return true;
   });
 }
 function declineModal(a){
-  modal(`<h3>No puedo en este horario</h3><p class="note">Se cancela la solicitud y se libera el horario. Envíale un mensaje para ofrecer otro día.</p>
+  modal(`<h3>Can’t do this time</h3><p class="note">The request is cancelled and the time opens up again. Send a message to offer another day.</p>
    <div class="sec"><div class="msgbox"><textarea id="m-msg"></textarea></div>${sendBtns(/whatsapp/i.test(a.via||''))}
-   <div class="acts" style="margin-top:.6rem"><button class="btn b-red" id="m-only">Solo cancelar, sin mensaje</button></div></div>`);
+   <div class="acts" style="margin-top:.6rem"><button class="btn b-red" id="m-only">Just cancel, no message</button></div></div>`);
   const ta=$('m-msg');ta.value=T.decline(a);
-  const go=async()=>{const r=await A('admin_set_status',{p_id:a.id,p_status:'cancelled'});if(r.error)return false;toast('Solicitud cancelada');load();setTimeout(closeM,400);return true};
+  const go=async()=>{const r=await A('admin_set_status',{p_id:a.id,p_status:'cancelled'});if(r.error)return false;toast('Request cancelled');load();setTimeout(closeM,400);return true};
   let done=false;wireSend(a.customer.phone,ta,async()=>{if(done)return true;const r=await go();done=r;return r});
   $('m-only').onclick=go;
 }
 function remindModal(a){
-  modal(`<h3>Recordatorio</h3><p class="note">${esc(a.customer.name)} · mañana · ${TL(a)}</p>
+  modal(`<h3>Reminder</h3><p class="note">${esc(a.customer.name)} · tomorrow · ${TL(a)}</p>
    <div class="sec"><div class="msgbox"><textarea id="m-msg"></textarea></div>${sendBtns(/whatsapp/i.test(a.via||''))}</div>`);
   const ta=$('m-msg');ta.value=T.remind(a);
   wireSend(a.customer.phone,ta,async()=>{await A('admin_mark_reminded',{p_id:a.id});load();setTimeout(closeM,400);return true});
@@ -629,55 +629,55 @@ function openAppt(a){
   if(!a)return;
   const c=a.customer,addr=encodeURIComponent(`${c.address||''} ${c.zip||''}`);
   modal(`<h3>${esc(c.name)}</h3><p class="note">#${num(a.folio)} · <span class="pill p-${a.status}">${ST[a.status]}</span>${a.series_id?' <span class="pill p-rec">'+FQ[a.frequency]+'</span>':''}</p>
-   ${a.blocked?'<div class="warnbox">Esta cita cae en un día que tienes bloqueado.</div>':''}
+   ${a.blocked?'<div class="warnbox">This appointment is on a day you blocked.</div>':''}
    <div class="sec"><div class="kv" style="margin:0">
-     <div><span>Servicio</span>${SVC[a.service]}</div><div><span>Fecha</span>${fES(a.day)}${rangeES(a)}<br>${TL(a)}</div>
-     <div><span>${isPet(a)?'Mascota':'Espacio'}</span>${esc(detailsTxt(a))||'—'}</div>${petInfo(a)}${xs(a.details).length?`<div><span>Extras</span>${esc(xs(a.details).join(', '))}</div>`:''}
-     <div><span>Dirección</span>${esc(c.address||'—')}${c.zip?', '+esc(c.zip):''}</div><div><span>Teléfono</span>${phoneFmt(c.phone)}</div><div><span>Correo</span>${esc(c.email||'—')}</div>
+     <div><span>Service</span>${SVC[a.service]}</div><div><span>Date</span>${fES(a.day)}${rangeES(a)}<br>${TL(a)}</div>
+     <div><span>${isPet(a)?'Pet':'Space'}</span>${esc(detailsTxt(a))||'—'}</div>${petInfo(a)}${xs(a.details).length?`<div><span>Extras</span>${esc(xs(a.details).join(', '))}</div>`:''}
+     <div><span>Address</span>${esc(c.address||'—')}${c.zip?', '+esc(c.zip):''}</div><div><span>Phone</span>${phoneFmt(c.phone)}</div><div><span>Email</span>${esc(c.email||'—')}</div>
    </div>
-   ${a.client_notes?`<p class="note" style="margin-top:.6rem">Nota del cliente: “${esc(a.client_notes)}”</p>`:''}
-   <div class="contact"><a class="btn b-line b-sm" href="tel:+1${c.phone}">Llamar</a><a class="btn b-line b-sm" href="sms:+1${c.phone}">SMS</a><a class="btn b-line b-sm" target="_blank" rel="noopener" href="https://wa.me/1${c.phone}">WhatsApp</a>${c.address?`<a class="btn b-line b-sm" target="_blank" rel="noopener" href="https://maps.google.com/?q=${addr}">Mapa</a>`:''}<button class="btn b-line b-sm" data-cust="${c.id}">Historial</button></div></div>
-   ${a.status==='pending'?`<div class="sec"><button class="btn b-navy" id="m-conf">Cotizar y confirmar</button></div>`:''}
-   <div class="sec"><h4>Esta cita</h4><div class="row">
-     <div class="fld"><label for="m-price">Precio (USD)</label><input id="m-price" type="number" min="0" step="0.01" value="${a.price??''}"></div>
-     <div class="fld"><label for="m-emp">Asignada a</label><select id="m-emp">${empOpts(a.employee_id)}</select></div></div>
-     <div class="fld"><label for="m-notes">Notas internas (solo tú las ves)</label><textarea id="m-notes" rows="2">${esc(a.admin_notes||'')}</textarea></div>
-     <div class="acts"><button class="btn b-navy b-sm" id="m-save">Guardar</button>
-       ${a.status==='confirmed'?'<button class="btn b-green b-sm" id="m-done">Marcar completada</button>':''}
-       ${a.status==='completed'?'<button class="btn b-line b-sm" id="m-undo">Regresar a confirmada</button>':''}
-       ${a.status!=='cancelled'?'<button class="btn b-red b-sm" id="m-cancel">Cancelar esta cita</button>':'<button class="btn b-line b-sm" id="m-restore">Reactivar</button>'}</div></div>
-   <div class="sec"><h4>Mover esta cita${a.series_id?' (solo esta, no cambia las demás)':''}</h4><div class="row">
-     <div class="fld"><label for="m-day">Nueva fecha</label><input id="m-day" type="date" value="${a.day}"></div>
-     <div class="fld"><label for="m-time">Hora</label><input id="m-time" type="time" step="900" value="${a.slot_time}"></div></div>
-     <button class="btn b-line b-sm" id="m-move">Mover y avisar al cliente</button></div>
-   ${a.series_id?`<div class="sec"><h4>Toda la serie (${FQ[a.frequency]})</h4>
-     <p class="note">Cambia el precio o el equipo de todas sus próximas limpiezas, o detén la serie si el cliente ya no quiere el servicio.</p>
-     <div class="row" style="margin-top:.6rem"><div class="fld"><label for="s-price">Precio por visita</label><input id="s-price" type="number" min="0" step="0.01" value="${a.price??''}"></div>
-     <div class="fld"><label for="s-emp">Equipo</label><select id="s-emp">${empOpts(a.employee_id)}</select></div></div>
-     <div class="acts"><button class="btn b-navy b-sm" id="s-save">Aplicar a próximas</button><button class="btn b-red b-sm" id="s-stop">Detener serie</button></div></div>`:''}`);
-  const done=async(r,msg)=>{if(!r||r.error){toast(r&&r.error==='price'?'Revisa el precio':'No se pudo guardar');return}toast(msg);await load();closeM()};
+   ${a.client_notes?`<p class="note" style="margin-top:.6rem">Customer note: “${esc(a.client_notes)}”</p>`:''}
+   <div class="contact"><a class="btn b-line b-sm" href="tel:+1${c.phone}">Call</a><a class="btn b-line b-sm" href="sms:+1${c.phone}">SMS</a><a class="btn b-line b-sm" target="_blank" rel="noopener" href="https://wa.me/1${c.phone}">WhatsApp</a>${c.address?`<a class="btn b-line b-sm" target="_blank" rel="noopener" href="https://maps.google.com/?q=${addr}">Map</a>`:''}<button class="btn b-line b-sm" data-cust="${c.id}">History</button></div></div>
+   ${a.status==='pending'?`<div class="sec"><button class="btn b-navy" id="m-conf">Quote and confirm</button></div>`:''}
+   <div class="sec"><h4>This appointment</h4><div class="row">
+     <div class="fld"><label for="m-price">Price (USD)</label><input id="m-price" type="number" min="0" step="0.01" value="${a.price??''}"></div>
+     <div class="fld"><label for="m-emp">Assigned to</label><select id="m-emp">${empOpts(a.employee_id)}</select></div></div>
+     <div class="fld"><label for="m-notes">Internal notes (customers can’t see them)</label><textarea id="m-notes" rows="2">${esc(a.admin_notes||'')}</textarea></div>
+     <div class="acts"><button class="btn b-navy b-sm" id="m-save">Save</button>
+       ${a.status==='confirmed'?'<button class="btn b-green b-sm" id="m-done">Mark as completed</button>':''}
+       ${a.status==='completed'?'<button class="btn b-line b-sm" id="m-undo">Back to confirmed</button>':''}
+       ${a.status!=='cancelled'?'<button class="btn b-red b-sm" id="m-cancel">Cancel this appointment</button>':'<button class="btn b-line b-sm" id="m-restore">Restore</button>'}</div></div>
+   <div class="sec"><h4>Move this appointment${a.series_id?' (only this one, the others stay the same)':''}</h4><div class="row">
+     <div class="fld"><label for="m-day">New date</label><input id="m-day" type="date" value="${a.day}"></div>
+     <div class="fld"><label for="m-time">Time</label><input id="m-time" type="time" step="900" value="${a.slot_time}"></div></div>
+     <button class="btn b-line b-sm" id="m-move">Move and notify the customer</button></div>
+   ${a.series_id?`<div class="sec"><h4>Whole series (${FQ[a.frequency]})</h4>
+     <p class="note">Change the price or team for all their upcoming cleanings, or stop the series if the customer no longer wants the service.</p>
+     <div class="row" style="margin-top:.6rem"><div class="fld"><label for="s-price">Price per visit</label><input id="s-price" type="number" min="0" step="0.01" value="${a.price??''}"></div>
+     <div class="fld"><label for="s-emp">Team</label><select id="s-emp">${empOpts(a.employee_id)}</select></div></div>
+     <div class="acts"><button class="btn b-navy b-sm" id="s-save">Apply to upcoming</button><button class="btn b-red b-sm" id="s-stop">Stop series</button></div></div>`:''}`);
+  const done=async(r,msg)=>{if(!r||r.error){toast(r&&r.error==='price'?'Check the price':'Could not save');return}toast(msg);await load();closeM()};
   if($('m-conf'))$('m-conf').onclick=()=>confirmModal(a);
-  $('m-save').onclick=async()=>done(await A('admin_update_appt',{p_id:a.id,p:{price:$('m-price').value,employee_id:$('m-emp').value,admin_notes:$('m-notes').value}}),'Cambios guardados');
-  if($('m-done'))$('m-done').onclick=async()=>done(await A('admin_set_status',{p_id:a.id,p_status:'completed'}),'Marcada como completada');
-  if($('m-undo'))$('m-undo').onclick=async()=>done(await A('admin_set_status',{p_id:a.id,p_status:'confirmed'}),'Cita confirmada');
-  if($('m-restore'))$('m-restore').onclick=async()=>done(await A('admin_set_status',{p_id:a.id,p_status:a.price!=null?'confirmed':'pending'}),'Cita reactivada');
+  $('m-save').onclick=async()=>done(await A('admin_update_appt',{p_id:a.id,p:{price:$('m-price').value,employee_id:$('m-emp').value,admin_notes:$('m-notes').value}}),'Changes saved');
+  if($('m-done'))$('m-done').onclick=async()=>done(await A('admin_set_status',{p_id:a.id,p_status:'completed'}),'Marked as completed');
+  if($('m-undo'))$('m-undo').onclick=async()=>done(await A('admin_set_status',{p_id:a.id,p_status:'confirmed'}),'Appointment confirmed');
+  if($('m-restore'))$('m-restore').onclick=async()=>done(await A('admin_set_status',{p_id:a.id,p_status:a.price!=null?'confirmed':'pending'}),'Appointment restored');
   if($('m-cancel'))$('m-cancel').onclick=async()=>{
-    if(!confirmBox('¿Cancelar solo esta cita?'))return;
-    const r=await A('admin_set_status',{p_id:a.id,p_status:'cancelled'});if(r.error)return toast('No se pudo cancelar');
-    await load();followUp(r,T.cancel(r),'Cita cancelada. ¿Avisar al cliente?');
+    if(!confirmBox('Cancel only this appointment?'))return;
+    const r=await A('admin_set_status',{p_id:a.id,p_status:'cancelled'});if(r.error)return toast('Could not cancel');
+    await load();followUp(r,T.cancel(r),'Appointment cancelled. Notify the customer?');
   };
   $('m-move').onclick=async()=>{
-    const d=$('m-day').value,t=$('m-time').value.slice(0,5);if(!d||!t)return toast('Elige fecha y hora');
-    const r=await A('admin_move',{p_id:a.id,p_day:d,p_time:t});if(r.error)return toast('No se pudo mover');
-    await load();followUp(r,T.moved(r),'Cita movida. ¿Avisar al cliente?');
+    const d=$('m-day').value,t=$('m-time').value.slice(0,5);if(!d||!t)return toast('Choose a date and time');
+    const r=await A('admin_move',{p_id:a.id,p_day:d,p_time:t});if(r.error)return toast('Could not move it');
+    await load();followUp(r,T.moved(r),'Appointment moved. Notify the customer?');
   };
-  if($('s-save'))$('s-save').onclick=async()=>done(await A('admin_series_update',{p_series:a.series_id,p:{price:$('s-price').value,employee_id:$('s-emp').value}}),'Serie actualizada');
-  if($('s-stop'))$('s-stop').onclick=async()=>{if(!confirmBox('¿Detener la serie? Se cancelan todas sus próximas limpiezas.'))return;done(await A('admin_series_update',{p_series:a.series_id,p:{active:false}}),'Serie detenida')};
+  if($('s-save'))$('s-save').onclick=async()=>done(await A('admin_series_update',{p_series:a.series_id,p:{price:$('s-price').value,employee_id:$('s-emp').value}}),'Series updated');
+  if($('s-stop'))$('s-stop').onclick=async()=>{if(!confirmBox('Stop the series? All their upcoming cleanings will be cancelled.'))return;done(await A('admin_series_update',{p_series:a.series_id,p:{active:false}}),'Series stopped')};
 }
 function confirmBox(m){return window.confirm(m)}
 function followUp(a,text,title){
   modal(`<h3>${title}</h3><div class="sec"><div class="msgbox"><textarea id="m-msg"></textarea></div>${sendBtns(/whatsapp/i.test(a.via||''))}
-   <div class="acts" style="margin-top:.6rem"><button class="btn b-line" id="m-skip">No avisar</button></div></div>`);
+   <div class="acts" style="margin-top:.6rem"><button class="btn b-line" id="m-skip">Don’t notify</button></div></div>`);
   const ta=$('m-msg');ta.value=text;wireSend(a.customer.phone,ta,async()=>{setTimeout(closeM,400);return true});$('m-skip').onclick=closeM;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cust]');if(b)openCustomer(b.dataset.cust)});
@@ -685,29 +685,29 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cust]');if
 // ---------- new appointment ----------
 function newAppt(day){
   const so=Object.entries(SVC).filter(([k])=>k!=='dog').map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-  modal(`<h3>Nueva cita</h3><p class="note">Para clientes que te contactan por teléfono o mensaje. Se guarda como confirmada.</p>
-   <div class="sec"><h4>Cliente</h4><div class="row">
-     <div class="fld"><label for="n-name">Nombre</label><input id="n-name"></div>
-     <div class="fld"><label for="n-phone">Teléfono</label><input id="n-phone" type="tel" placeholder="(317) 555-0123"></div></div>
-     <div class="row"><div class="fld"><label for="n-email">Correo (para recordatorio automático)</label><input id="n-email" type="email"></div>
-     <div class="fld"><label for="n-company">Empresa (opcional)</label><input id="n-company"></div></div>
-     <div class="row"><div class="fld"><label for="n-addr">Dirección</label><input id="n-addr"></div><div class="fld"><label for="n-zip">ZIP</label><input id="n-zip" inputmode="numeric" maxlength="5"></div></div></div>
-   <div class="sec"><h4>Limpieza</h4><div class="row">
-     <div class="fld"><label for="n-svc">Servicio</label><select id="n-svc">${so}</select></div>
-     <div class="fld"><label for="n-fq">Frecuencia</label><select id="n-fq">${Object.entries(FQ).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div></div>
-     <div class="row"><div class="fld"><label for="n-day">Fecha</label><input id="n-day" type="date" value="${day||addD(D.today,1)}"></div>
-     <div class="fld"><label for="n-time">Hora</label><input id="n-time" type="time" step="900" value="${(SET?.slots?.[0]?.t)||'08:00'}"></div></div>
-     <div class="row"><div class="fld"><label for="n-price">Precio (USD)</label><input id="n-price" type="number" min="0" step="0.01"></div>
-     <div class="fld"><label for="n-emp">Asignar a</label><select id="n-emp">${empOpts()}</select></div></div>
-     <div class="fld"><label for="n-notes">Notas internas</label><textarea id="n-notes" rows="2"></textarea></div>
-     <button class="btn b-navy" id="n-save">Guardar cita</button></div>`);
+  modal(`<h3>New appointment</h3><p class="note">For customers who contact you by phone or message. It is saved as confirmed.</p>
+   <div class="sec"><h4>Customer</h4><div class="row">
+     <div class="fld"><label for="n-name">Name</label><input id="n-name"></div>
+     <div class="fld"><label for="n-phone">Phone</label><input id="n-phone" type="tel" placeholder="(317) 555-0123"></div></div>
+     <div class="row"><div class="fld"><label for="n-email">Email (for the automatic reminder)</label><input id="n-email" type="email"></div>
+     <div class="fld"><label for="n-company">Company (optional)</label><input id="n-company"></div></div>
+     <div class="row"><div class="fld"><label for="n-addr">Address</label><input id="n-addr"></div><div class="fld"><label for="n-zip">ZIP</label><input id="n-zip" inputmode="numeric" maxlength="5"></div></div></div>
+   <div class="sec"><h4>Cleaning</h4><div class="row">
+     <div class="fld"><label for="n-svc">Service</label><select id="n-svc">${so}</select></div>
+     <div class="fld"><label for="n-fq">Frequency</label><select id="n-fq">${Object.entries(FQ).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div></div>
+     <div class="row"><div class="fld"><label for="n-day">Date</label><input id="n-day" type="date" value="${day||addD(D.today,1)}"></div>
+     <div class="fld"><label for="n-time">Time</label><input id="n-time" type="time" step="900" value="${(SET?.slots?.[0]?.t)||'08:00'}"></div></div>
+     <div class="row"><div class="fld"><label for="n-price">Price (USD)</label><input id="n-price" type="number" min="0" step="0.01"></div>
+     <div class="fld"><label for="n-emp">Assign to</label><select id="n-emp">${empOpts()}</select></div></div>
+     <div class="fld"><label for="n-notes">Internal notes</label><textarea id="n-notes" rows="2"></textarea></div>
+     <button class="btn b-navy" id="n-save">Save appointment</button></div>`);
   $('n-save').onclick=async()=>{
     const v=id=>$(id).value.trim();
-    if(v('n-name').length<2||v('n-phone').replace(/\D/g,'').length<10||!v('n-day')||!v('n-time'))return toast('Completa nombre, teléfono, fecha y hora');
+    if(v('n-name').length<2||v('n-phone').replace(/\D/g,'').length<10||!v('n-day')||!v('n-time'))return toast('Fill in name, phone, date and time');
     const r=await A('admin_create_appt',{p:{name:v('n-name'),phone:v('n-phone'),email:v('n-email'),company:v('n-company'),address:v('n-addr'),zip:v('n-zip'),
       service:v('n-svc'),frequency:v('n-fq'),day:v('n-day'),time:v('n-time').slice(0,5),price:v('n-price'),employee_id:v('n-emp'),admin_notes:v('n-notes')}});
-    if(r.error)return toast({price:'Revisa el precio',time:'Revisa la hora',day:'Revisa la fecha'}[r.error]||'Revisa los datos del cliente');
-    toast('Cita guardada');await load();followUp(r,T.confirm(r,r.price||0),'Cita guardada. ¿Enviar confirmación?');
+    if(r.error)return toast({price:'Check the price',time:'Check the time',day:'Check the date'}[r.error]||'Check the customer’s details');
+    toast('Appointment saved');await load();followUp(r,T.confirm(r,r.price||0),'Appointment saved. Send confirmation?');
   };
 }
 
@@ -723,8 +723,8 @@ const onDay=(a,ds)=>a.day===ds||(a.end_day&&a.day<ds&&ds<=a.end_day);
 function dayList(ds){const fe=$('wEmp').value;return (D.range||[]).filter(a=>onDay(a,ds)&&(!fe||String(a.employee_id)===fe)).sort((x,y)=>x.slot_time.localeCompare(y.slot_time))}
 function renderMonth(){
   if(!D)return;
-  $('mLabel').textContent=cap(pd(MONTH0).toLocaleDateString('es-MX',{month:'long',year:'numeric'}));
-  const blk=Object.fromEntries((D.blocked||[]).map(b=>[b.day,b.reason||'Bloqueado']));
+  $('mLabel').textContent=cap(pd(MONTH0).toLocaleDateString('en-US',{month:'long',year:'numeric'}));
+  const blk=Object.fromEntries((D.blocked||[]).map(b=>[b.day,b.reason||'Blocked']));
   const wd=(SET&&SET.work_days)||null, m=MONTH0.slice(0,7), g0=gridStart();
   let h='';
   for(let i=0;i<42;i++){
@@ -733,8 +733,8 @@ function renderMonth(){
     const L=dayList(ds),out=ds.slice(0,7)!==m,off=wd&&!wd.includes(d.getDay());
     const cls=['mday',out?'out':'',ds===D.today?'today':'',ds===SEL?'sel':'',blk[ds]?'blk':'',off&&!L.length?'off':''].join(' ');
     const chips=L.slice(0,3).map(a=>`<span class="mchip ${a.status}" data-ap="${a.id}"><i ${a.employee&&a.status!=='pending'?`style="background:${esc(a.employee.color)}"`:''}></i><span><b>${sTL(a)}</b> ${esc(first(a.customer.name))}</span></span>`).join('');
-    h+=`<button type="button" class="${cls}" data-day="${ds}" aria-label="${fES(ds)}${L.length?', '+L.length+' citas':''}">
-      <span class="n">${d.getDate()}</span>${blk[ds]?`<span class="bl">⛔ ${esc(blk[ds])}</span>`:''}${chips}${L.length>3?`<span class="more">+${L.length-3} más</span>`:''}
+    h+=`<button type="button" class="${cls}" data-day="${ds}" aria-label="${fES(ds)}${L.length?', '+L.length+(L.length===1?' appointment':' appointments'):''}">
+      <span class="n">${d.getDate()}</span>${blk[ds]?`<span class="bl">⛔ ${esc(blk[ds])}</span>`:''}${chips}${L.length>3?`<span class="more">+${L.length-3} more</span>`:''}
       <span class="dots">${L.slice(0,4).map(a=>`<i class="${a.status}"></i>`).join('')}</span></button>`;
   }
   $('mgrid').innerHTML=h;
@@ -745,9 +745,9 @@ function renderDayPanel(){
   const L=dayList(SEL),blk=(D.blocked||[]).find(b=>b.day===SEL);
   const total=L.filter(a=>a.status!=='pending').reduce((t,a)=>t+(Number(a.price)||0),0);
   $('dpanel').innerHTML=`<h3>${cap(fES(SEL))}</h3>
-    <p class="sub">${SEL===D.today?'Hoy · ':''}${L.length?`${L.length} cita${L.length>1?'s':''}${total?' · '+money(total):''}`:'Sin citas'}${blk?' · Día bloqueado: '+esc(blk.reason||''):''}</p>
-    ${L.length?L.map(a=>apRow(a)).join(''):`<p class="empty">No hay citas este día.</p>`}
-    ${SEL>=D.today?`<button class="btn b-navy" data-new="${SEL}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nueva cita este día</button>`:''}`;
+    <p class="sub">${SEL===D.today?'Today · ':''}${L.length?`${L.length} appointment${L.length>1?'s':''}${total?' · '+money(total):''}`:'No appointments'}${blk?' · Blocked day: '+esc(blk.reason||''):''}</p>
+    ${L.length?L.map(a=>apRow(a)).join(''):`<p class="empty">No appointments on this day.</p>`}
+    ${SEL>=D.today?`<button class="btn b-navy" data-new="${SEL}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>New appointment on this day</button>`:''}`;
 }
 $('mgrid').addEventListener('click',e=>{
   const c=e.target.closest('.mchip');if(c){const a=findAp(c.dataset.ap);if(a)openAppt(a);return}
@@ -762,24 +762,24 @@ $('mgrid').addEventListener('click',e=>{
 let cqT=null;$('cq').oninput=()=>{clearTimeout(cqT);cqT=setTimeout(loadCustomers,300)};
 async function loadCustomers(){
   const L=await A('admin_customers',{p_q:$('cq').value.trim()});
-  $('cList').innerHTML=L.length?L.map(c=>`<tr class="click" data-cust="${c.id}"><td><b style="font-weight:500">${esc(c.name)}</b>${c.company?`<br><span class="note">${esc(c.company)}</span>`:''}${c.recurring?' <span class="pill p-rec">Recurrente</span>':''}</td>
-    <td class="hm">${phoneFmt(c.phone)}</td><td class="hm">${c.visits}</td><td>${c.next?fESs(c.next):'—'}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Sin clientes todavía.</td></tr>';
+  $('cList').innerHTML=L.length?L.map(c=>`<tr class="click" data-cust="${c.id}"><td><b style="font-weight:500">${esc(c.name)}</b>${c.company?`<br><span class="note">${esc(c.company)}</span>`:''}${c.recurring?' <span class="pill p-rec">Recurring</span>':''}</td>
+    <td class="hm">${phoneFmt(c.phone)}</td><td class="hm">${c.visits}</td><td>${c.next?fESs(c.next):'—'}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">No customers yet.</td></tr>';
 }
 async function openCustomer(id){
   const r=await A('admin_customer',{p_id:Number(id)}),c=r.customer;
   const done=r.appointments.filter(a=>a.status==='completed');
-  modal(`<h3>${esc(c.name)}</h3><p class="note">${phoneFmt(c.phone)} · ${esc(c.email||'sin correo')}${c.company?' · '+esc(c.company):''}</p>
-   <div class="contact"><a class="btn b-line b-sm" href="tel:+1${c.phone}">Llamar</a><a class="btn b-line b-sm" href="sms:+1${c.phone}">SMS</a><a class="btn b-line b-sm" target="_blank" rel="noopener" href="https://wa.me/1${c.phone}">WhatsApp</a></div>
-   <div class="sec"><div class="kv" style="margin:0"><div><span>Limpiezas completadas</span>${done.length}</div><div><span>Total pagado</span>${money(done.reduce((s,a)=>s+Number(a.price||0),0))}</div>
-     <div><span>Series activas</span>${r.series.filter(s=>s.active).map(s=>FQ[s.frequency]+' · '+money(s.price)).join('<br>')||'—'}</div></div></div>
-   <div class="sec"><h4>Datos y notas</h4>
-     <div class="row"><div class="fld"><label for="c-addr">Dirección</label><input id="c-addr" value="${esc(c.address||'')}"></div><div class="fld"><label for="c-zip">ZIP</label><input id="c-zip" value="${esc(c.zip||'')}"></div></div>
-     <div class="row"><div class="fld"><label for="c-email">Correo</label><input id="c-email" value="${esc(c.email||'')}"></div><div class="fld"><label for="c-comp">Empresa</label><input id="c-comp" value="${esc(c.company||'')}"></div></div>
-     <div class="fld"><label for="c-notes">Notas (código de la puerta, mascotas, preferencias…)</label><textarea id="c-notes" rows="3">${esc(c.notes||'')}</textarea></div>
-     <button class="btn b-navy b-sm" id="c-save">Guardar</button></div>
-   <div class="sec"><h4>Historial</h4>${r.appointments.length?r.appointments.map(a=>apRow(a,{date:1})).join(''):'<p class="empty">Sin citas.</p>'}</div>`);
+  modal(`<h3>${esc(c.name)}</h3><p class="note">${phoneFmt(c.phone)} · ${esc(c.email||'no email')}${c.company?' · '+esc(c.company):''}</p>
+   <div class="contact"><a class="btn b-line b-sm" href="tel:+1${c.phone}">Call</a><a class="btn b-line b-sm" href="sms:+1${c.phone}">SMS</a><a class="btn b-line b-sm" target="_blank" rel="noopener" href="https://wa.me/1${c.phone}">WhatsApp</a></div>
+   <div class="sec"><div class="kv" style="margin:0"><div><span>Completed cleanings</span>${done.length}</div><div><span>Total paid</span>${money(done.reduce((s,a)=>s+Number(a.price||0),0))}</div>
+     <div><span>Active series</span>${r.series.filter(s=>s.active).map(s=>FQ[s.frequency]+' · '+money(s.price)).join('<br>')||'—'}</div></div></div>
+   <div class="sec"><h4>Details and notes</h4>
+     <div class="row"><div class="fld"><label for="c-addr">Address</label><input id="c-addr" value="${esc(c.address||'')}"></div><div class="fld"><label for="c-zip">ZIP</label><input id="c-zip" value="${esc(c.zip||'')}"></div></div>
+     <div class="row"><div class="fld"><label for="c-email">Email</label><input id="c-email" value="${esc(c.email||'')}"></div><div class="fld"><label for="c-comp">Company</label><input id="c-comp" value="${esc(c.company||'')}"></div></div>
+     <div class="fld"><label for="c-notes">Notes (door code, pets, preferences…)</label><textarea id="c-notes" rows="3">${esc(c.notes||'')}</textarea></div>
+     <button class="btn b-navy b-sm" id="c-save">Save</button></div>
+   <div class="sec"><h4>History</h4>${r.appointments.length?r.appointments.map(a=>apRow(a,{date:1})).join(''):'<p class="empty">No appointments.</p>'}</div>`);
   document.querySelectorAll('#modal .ap').forEach(el=>{const a=r.appointments.find(x=>x.id==el.dataset.ap);el.removeAttribute('data-ap');el.onclick=()=>openAppt(a)});
-  $('c-save').onclick=async()=>{const x=await A('admin_save_customer',{p_id:c.id,p:{address:$('c-addr').value,zip:$('c-zip').value,email:$('c-email').value,company:$('c-comp').value,notes:$('c-notes').value}});toast(x&&x.id?'Cliente guardado':'No se pudo guardar');if(VIEW==='cus')loadCustomers()};
+  $('c-save').onclick=async()=>{const x=await A('admin_save_customer',{p_id:c.id,p:{address:$('c-addr').value,zip:$('c-zip').value,email:$('c-email').value,company:$('c-comp').value,notes:$('c-notes').value}});toast(x&&x.id?'Customer saved':'Could not save');if(VIEW==='cus')loadCustomers()};
 }
 
 // ---------- settings ----------
@@ -787,64 +787,64 @@ async function loadSettings(){
   SET=await A('admin_settings');
   HRS={};[1,2,3,4,5,6,0].forEach(d=>{const h=(SET.hours||{})[d];HRS[d]={on:!!h,o:h?h.o:'08:00',c:h?h.c:'17:00'}});
   const du=Number(SET.duration_hours)||3,ds=[1,1.5,2,2.5,3,3.5,4,5,6,8];if(!ds.includes(du))ds.push(du);
-  $('durH').innerHTML=ds.sort((a,b)=>a-b).map(x=>`<option value="${x}" ${x===du?'selected':''}>${x===1?'1 hora':String(x).replace('.5',' y media').replace(/^(\d+)$/,'$1 horas').replace(/^(\d+) y media$/,(m,n)=>`${n} ${n==='1'?'hora':'horas'} y media`)}</option>`).join('');
+  $('durH').innerHTML=ds.sort((a,b)=>a-b).map(x=>`<option value="${x}" ${x===du?'selected':''}>${x===1?'1 hour':x+' hours'}</option>`).join('');
   $('capN').value=SET.cap||1;drawHrs();
   $('maxAhead').value=SET.max_days_ahead;$('minNotice').value=SET.min_notice_hours;
   renderBlocks();renderEmp();
 }
-// Horario por día: abre, cierra y las citas que salen de ahí
+// Weekly hours: open, close and the start times they produce
 let HRS={};
-const DAYF=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],WK=[1,2,3,4,5,6,0];
+const DAYF=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],WK=[1,2,3,4,5,6,0];
 const mins=t=>{const[h,m]=t.split(':').map(Number);return h*60+m},hhmm=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
 const h12=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return `${h}:${String(m).padStart(2,'0')}\u00a0${ap}`};
 const tOpts=v=>{const l=[];for(let n=300;n<=1380;n+=30)l.push(hhmm(n));if(!l.includes(v))l.push(v);return l.sort().map(t=>`<option value="${t}" ${t===v?'selected':''}>${h12(t)}</option>`).join('')};
 function daySlots(d){const h=HRS[d],du=Number($('durH').value)*60,r=[];if(h.on)for(let n=mins(h.o);n+du<=mins(h.c);n+=du)r.push(hhmm(n));return r}
 function drawHrs(){
   $('hrsRows').innerHTML=WK.map(d=>{const h=HRS[d],s=daySlots(d);
-    const see=!h.on?'':s.length?`<div class="hsee">Citas: <b>${s.map(h12).join(' · ')}</b></div>`:`<div class="hsee bad">${mins(h.c)<=mins(h.o)?'La hora de cierre debe ser después de la de abrir.':'En este horario no cabe ninguna limpieza.'}</div>`;
-    return `<div class="hrow${h.on?' on':''}"><label class="hday"><input type="checkbox" data-hd="${d}" ${h.on?'checked':''}>${DAYF[d]}</label>${h.on?`<div class="htime"><select data-ho="${d}" aria-label="${DAYF[d]}: abre">${tOpts(h.o)}</select><span>a</span><select data-hc="${d}" aria-label="${DAYF[d]}: cierra">${tOpts(h.c)}</select></div>`:'<div class="hoff">Cerrado</div>'}${see}</div>`}).join('');
+    const see=!h.on?'':s.length?`<div class="hsee">Start times: <b>${s.map(h12).join(' · ')}</b></div>`:`<div class="hsee bad">${mins(h.c)<=mins(h.o)?'Closing time must be after opening time.':'No cleaning fits in these hours.'}</div>`;
+    return `<div class="hrow${h.on?' on':''}"><label class="hday"><input type="checkbox" data-hd="${d}" ${h.on?'checked':''}>${DAYF[d]}</label>${h.on?`<div class="htime"><select data-ho="${d}" aria-label="${DAYF[d]}: opens">${tOpts(h.o)}</select><span>to</span><select data-hc="${d}" aria-label="${DAYF[d]}: closes">${tOpts(h.c)}</select></div>`:'<div class="hoff">Closed</div>'}${see}</div>`}).join('');
 }
 $('hrsRows').onchange=e=>{const x=e.target.dataset;if(x.hd)HRS[x.hd].on=e.target.checked;else if(x.ho)HRS[x.ho].o=e.target.value;else if(x.hc)HRS[x.hc].c=e.target.value;drawHrs()};
 $('durH').onchange=()=>drawHrs();
-$('copyHrs').onclick=()=>{const on=WK.filter(d=>HRS[d].on);if(!on.length)return toast('Marca al menos un día');on.forEach(d=>{HRS[d].o=HRS[on[0]].o;HRS[d].c=HRS[on[0]].c});drawHrs()};
+$('copyHrs').onclick=()=>{const on=WK.filter(d=>HRS[d].on);if(!on.length)return toast('Check at least one day');on.forEach(d=>{HRS[d].o=HRS[on[0]].o;HRS[d].c=HRS[on[0]].c});drawHrs()};
 $('saveSet').onclick=async()=>{
   const on=WK.filter(d=>HRS[d].on),bad=on.find(d=>!daySlots(d).length),cap=Number($('capN').value);
-  if(!on.length)return toast('Marca al menos un día');
-  if(bad!==undefined)return toast(`Revisa el horario del ${DAYF[bad].toLowerCase()}`);
-  if(!(cap>=1&&cap<=20))return toast('Pon cuántas limpiezas aceptas a la misma hora (1 a 20)');
+  if(!on.length)return toast('Check at least one day');
+  if(bad!==undefined)return toast(`Check the hours for ${DAYF[bad]}`);
+  if(!(cap>=1&&cap<=20))return toast('Enter how many cleanings you accept at the same time (1 to 20)');
   const hours=Object.fromEntries(on.map(d=>[d,{o:HRS[d].o,c:HRS[d].c}]));
   const r=await A('admin_save_settings',{p:{hours,duration_hours:Number($('durH').value),cap:Math.round(cap),max_days_ahead:Number($('maxAhead').value),min_notice_hours:Number($('minNotice').value)}});
-  toast(r.ok?'Horarios guardados. Tu página ya muestra los cambios.':'Revisa los horarios');if(r.ok)loadSettings();
+  toast(r.ok?'Hours saved. Your website already shows the changes.':'Check the hours');if(r.ok)loadSettings();
 };
 function renderBlocks(){
-  $('blkList').innerHTML=(SET.blocked||[]).length?SET.blocked.map(b=>`<span class="chip">${fESs(b.day)}${b.reason?' · '+esc(b.reason):''}<button data-unblock="${b.day}" aria-label="Desbloquear">×</button></span>`).join(''):'<p class="empty">No tienes días bloqueados.</p>';
-  document.querySelectorAll('[data-unblock]').forEach(b=>b.onclick=async()=>{await A('admin_block_day',{p_day:b.dataset.unblock,p_reason:'',p_block:false});toast('Día desbloqueado');loadSettings();load()});
+  $('blkList').innerHTML=(SET.blocked||[]).length?SET.blocked.map(b=>`<span class="chip">${fESs(b.day)}${b.reason?' · '+esc(b.reason):''}<button data-unblock="${b.day}" aria-label="Unblock">×</button></span>`).join(''):'<p class="empty">You have no blocked days.</p>';
+  document.querySelectorAll('[data-unblock]').forEach(b=>b.onclick=async()=>{await A('admin_block_day',{p_day:b.dataset.unblock,p_reason:'',p_block:false});toast('Day unblocked');loadSettings();load()});
 }
-$('addBlock').onclick=async()=>{if(!$('bDay').value)return toast('Elige una fecha');await A('admin_block_day',{p_day:$('bDay').value,p_reason:$('bWhy').value,p_block:true});$('bDay').value='';$('bWhy').value='';toast('Día bloqueado');loadSettings();load()};
+$('addBlock').onclick=async()=>{if(!$('bDay').value)return toast('Choose a date');await A('admin_block_day',{p_day:$('bDay').value,p_reason:$('bWhy').value,p_block:true});$('bDay').value='';$('bWhy').value='';toast('Day blocked');loadSettings();load()};
 function renderEmp(){
-  $('empList').innerHTML=(SET.employees||[]).length?SET.employees.map(e=>`<tr><td><span class="dot" style="background:${esc(e.color)}"></span>${esc(e.name)}${e.active?'':' <span class="pill p-cancelled">Inactivo</span>'}</td><td class="hm">${esc(e.phone||'')}</td><td style="text-align:right"><button class="btn b-line b-sm" data-emp="${e.id}">Editar</button></td></tr>`).join(''):'<tr><td class="empty">Agrega a tu primer empleado o equipo.</td></tr>';
+  $('empList').innerHTML=(SET.employees||[]).length?SET.employees.map(e=>`<tr><td><span class="dot" style="background:${esc(e.color)}"></span>${esc(e.name)}${e.active?'':' <span class="pill p-cancelled">Inactive</span>'}</td><td class="hm">${esc(e.phone||'')}</td><td style="text-align:right"><button class="btn b-line b-sm" data-emp="${e.id}">Edit</button></td></tr>`).join(''):'<tr><td class="empty">Add your first employee or team.</td></tr>';
   document.querySelectorAll('[data-emp]').forEach(b=>b.onclick=()=>empModal(SET.employees.find(e=>e.id==b.dataset.emp)));
 }
 $('addEmp').onclick=()=>empModal();
 function empModal(e){
-  modal(`<h3>${e?'Editar':'Agregar'} integrante</h3><div class="sec">
-    <div class="fld"><label for="e-name">Nombre o equipo</label><input id="e-name" value="${esc(e?.name||'')}" placeholder="María / Team A"></div>
-    <div class="row"><div class="fld"><label for="e-phone">Teléfono (opcional)</label><input id="e-phone" value="${esc(e?.phone||'')}"></div>
-    <div class="fld"><label for="e-color">Color en el calendario</label><input id="e-color" type="color" value="${esc(e?.color||'#4F7CAC')}" style="height:46px;padding:4px"></div></div>
-    ${e?`<label style="display:flex;gap:.5rem;align-items:center;font-weight:400;margin-bottom:1rem"><input id="e-act" type="checkbox" style="width:auto" ${e.active?'checked':''}>Activo</label>`:''}
-    <button class="btn b-navy" id="e-save">Guardar</button></div>`);
+  modal(`<h3>${e?'Edit':'Add'} team member</h3><div class="sec">
+    <div class="fld"><label for="e-name">Name or team</label><input id="e-name" value="${esc(e?.name||'')}" placeholder="Maria / Team A"></div>
+    <div class="row"><div class="fld"><label for="e-phone">Phone (optional)</label><input id="e-phone" value="${esc(e?.phone||'')}"></div>
+    <div class="fld"><label for="e-color">Calendar color</label><input id="e-color" type="color" value="${esc(e?.color||'#4F7CAC')}" style="height:46px;padding:4px"></div></div>
+    ${e?`<label style="display:flex;gap:.5rem;align-items:center;font-weight:400;margin-bottom:1rem"><input id="e-act" type="checkbox" style="width:auto" ${e.active?'checked':''}>Active</label>`:''}
+    <button class="btn b-navy" id="e-save">Save</button></div>`);
   $('e-save').onclick=async()=>{const r=await A('admin_save_employee',{p:{id:e?.id||'',name:$('e-name').value,phone:$('e-phone').value,color:$('e-color').value,active:e?$('e-act').checked:true}});
-    if(r.error)return toast('Escribe un nombre');toast('Guardado');closeM();loadSettings();load()};
+    if(r.error)return toast('Enter a name');toast('Saved');closeM();loadSettings();load()};
 }
 $('savePw').onclick=async()=>{
   const c=$('np0').value,a=$('np1').value,b=$('np2').value;
-  if(!c)return toast('Escribe tu contraseña actual');
-  if(a.length<8)return toast('Usa al menos 8 caracteres');if(a!==b)return toast('Las contraseñas no coinciden');
-  if(await sha('bii:'+c)!==H)return toast('La contraseña actual no es correcta');
-  if(a===c)return toast('La nueva debe ser distinta a la actual');
+  if(!c)return toast('Enter your current password');
+  if(a.length<8)return toast('Use at least 8 characters');if(a!==b)return toast('The passwords don’t match');
+  if(await sha('bii:'+c)!==H)return toast('The current password is not correct');
+  if(a===c)return toast('The new password must be different from the current one');
   const nh=await sha('bii:'+a);const r=await A('admin_change_password',{p_new:nh});
-  if(r.ok){H=nh;sessionStorage.setItem('bii_h',nh);$('np0').value=$('np1').value=$('np2').value='';toast('Contraseña actualizada')}
-  else toast('No se pudo cambiar la contraseña');
+  if(r.ok){H=nh;sessionStorage.setItem('bii_h',nh);$('np0').value=$('np1').value=$('np2').value='';toast('Password updated')}
+  else toast('Could not change the password');
 };
 
 // refresh every 2 minutes while open
